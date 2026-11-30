@@ -161,7 +161,9 @@ li,
   --tp-grey-1: #5f556a;
   --tp-grey-2: #a29f9f;
   --tp-grey-3: #f7f9f9;
-  --tp-theme-1: #FD4621;
+  --tp-theme-1: #144230;
+  --tp-theme-accent-1: #D2912A;
+  --tp-theme-accent-2: #B65920;
   --tp-border-1: rgba(17, 17, 17, 0.08);
 }
 
@@ -837,7 +839,7 @@ input[type=color] {
   font-size: 16px;
   letter-spacing: -0.02em;
   color: var(--tp-theme-1);
-  border: 1px solid rgba(253, 70, 33, 0.2);
+  border: 1px solid rgba(20, 66, 48, 0.2);
   border-radius: 39px;
   padding: 10px 21px;
   display: inline-block;
@@ -1633,7 +1635,7 @@ input[type=color] {
   font-size: 14px;
   text-transform: uppercase;
   color: var(--tp-theme-1);
-  border: 1px solid rgba(253, 70, 33, 0.1);
+  border: 1px solid rgba(20, 66, 48, 0.1);
   border-radius: 23px;
   line-height: 1;
   padding: 7px 16px;
@@ -7467,7 +7469,7 @@ td.today.active.start-date.active.end-date.available {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
-  box-shadow: 0 15px 20px 0 rgba(253, 70, 33, 0.05);
+  box-shadow: 0 15px 20px 0 rgba(20, 66, 48, 0.05);
   background: #fcf3de;
   border: 1px solid var(--tp-theme-1);
   border-radius: 50px;

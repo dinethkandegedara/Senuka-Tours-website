@@ -151,7 +151,7 @@
 .irs-bar {
     height: 6px; 
     top: 10px;
-    background: #FD4621;
+    background: #144230;
 }
 
 .irs-slider {
@@ -159,7 +159,7 @@
     width: 24px;
     height: 24px;
     border: 2px solid #fff;
-    background: #FD4621;
+    background: #144230;
     border-radius: 27px;
     -moz-border-radius: 27px;
     cursor: pointer;

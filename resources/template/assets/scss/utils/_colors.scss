@@ -13,7 +13,9 @@ $colors: (
         '3':#f7f9f9,
     ),
     'theme': (
-        '1': #FD4621,
+        '1': #144230,
+        'accent-1': #D2912A,
+        'accent-2': #B65920,
     ),
     'border': (
         '1': rgba(17, 17, 17, 0.08),
@@ -24,5 +26,7 @@ $colors: (
 
 $white : #ffffff;
 $black : #071516;
-$theme-primary : #FD4621;
+$theme-primary : #144230;
+$theme-accent-1 : #D2912A;
+$theme-accent-2 : #B65920;
 $border-primary : rgba(17, 17, 17, 0.08);
