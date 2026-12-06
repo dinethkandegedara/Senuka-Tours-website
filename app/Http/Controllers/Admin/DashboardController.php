@@ -31,7 +31,7 @@ class DashboardController extends Controller
                 'description' => 'Create, edit, and publish destination and travel articles.',
                 'slug' => 'manage_blog',
                 'icon' => 'fas fa-newspaper',
-                'route' => route('admin.modules.blog'),
+                'route' => route('admin.blog.index'),
             ];
         }
 

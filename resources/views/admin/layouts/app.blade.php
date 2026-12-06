@@ -345,9 +345,25 @@
             @endif
 
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_blog'))
-                <a href="{{ route('admin.modules.blog') }}" class="nav-link-admin {{ request()->routeIs('admin.modules.blog') ? 'active' : '' }}">
+                <a href="{{ route('admin.blog.index') }}" class="nav-link-admin {{ request()->routeIs('admin.blog.*') ? 'active' : '' }}">
                     <i class="fas fa-newspaper"></i> Blog Management
                 </a>
+                @if(request()->routeIs('admin.blog.*'))
+                    <div class="ps-4 mb-2">
+                        <a href="{{ route('admin.blog.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.blog.index') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-list-ul fs-8"></i> All Posts
+                        </a>
+                        <a href="{{ route('admin.blog.create') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.blog.create') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-pen-nib fs-8"></i> Add New Post
+                        </a>
+                        <a href="{{ route('admin.blog.categories.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.blog.categories.*') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-folder-tree fs-8"></i> Categories
+                        </a>
+                        <a href="{{ route('admin.blog.tags.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.blog.tags.*') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-tags fs-8"></i> Tags
+                        </a>
+                    </div>
+                @endif
             @endif
 
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_testimonials'))

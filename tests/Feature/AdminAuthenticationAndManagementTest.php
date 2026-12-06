@@ -176,7 +176,7 @@ class AdminAuthenticationAndManagementTest extends TestCase
         $this->actingAs($blogAdmin);
 
         // Can access blog module
-        $this->get(route('admin.modules.blog'))->assertStatus(200);
+        $this->get(route('admin.blog.index'))->assertStatus(200);
 
         // Cannot access tours module (403 Forbidden)
         $this->get(route('admin.modules.tours'))->assertStatus(403);
@@ -200,7 +200,7 @@ class AdminAuthenticationAndManagementTest extends TestCase
 
         $this->actingAs($superAdmin);
 
-        $this->get(route('admin.modules.blog'))->assertStatus(200);
+        $this->get(route('admin.blog.index'))->assertStatus(200);
         $this->get(route('admin.modules.tours'))->assertStatus(200);
         $this->get(route('admin.modules.testimonials'))->assertStatus(200);
     }
