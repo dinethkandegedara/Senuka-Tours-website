@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\TourCategoryController as AdminTourCategoryContro
 use App\Http\Controllers\Admin\TourController as AdminTourController;
 use App\Http\Controllers\Admin\TourInquiryController as AdminTourInquiryController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\TourInquiryController;
@@ -25,9 +26,8 @@ use Illuminate\Support\Facades\Route;
 | Public Frontend Routes
 |--------------------------------------------------------------------------
 */
-Route::get('/', function () {
-    return response()->file(public_path('index.html'));
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/index.html', fn () => redirect()->route('home', [], 301));
 
 // Public Storage Media Delivery (Uploaded blog & category images)
 Route::get('/media/{path}', [MediaController::class, 'show'])
@@ -49,6 +49,7 @@ Route::post('/tours/{slug}/inquire', [TourInquiryController::class, 'store'])
     ->name('tours.inquire');
 Route::get('/tours/{slug}', [TourController::class, 'show'])->name('tours.show');
 Route::get('/destinations', [TourController::class, 'destinationsIndex'])->name('destinations.index');
+Route::get('/destination.html', [TourController::class, 'destinationsIndex'])->name('destinations.html');
 Route::get('/destinations/{slug}', [TourController::class, 'destinationDetails'])->name('destinations.show');
 
 // Legacy HTML template URL redirects for seamless navigation compatibility
@@ -66,7 +67,7 @@ Route::get('/tour-details-2.html', function () {
         ? redirect()->route('tours.show', $latest->slug)
         : redirect()->route('tours.index');
 });
-Route::get('/city-details.html', fn () => redirect()->route('destinations.index', [], 301));
+Route::get('/city-details.html', fn () => redirect()->route('destinations.html', [], 301));
 
 /*
 |--------------------------------------------------------------------------
