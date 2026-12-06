@@ -182,7 +182,7 @@ class AdminAuthenticationAndManagementTest extends TestCase
         $this->get(route('admin.tours.index'))->assertStatus(403);
 
         // Cannot access testimonials module (403 Forbidden)
-        $this->get(route('admin.modules.testimonials'))->assertStatus(403);
+        $this->get(route('admin.testimonials.index'))->assertStatus(403);
     }
 
     /**
@@ -202,7 +202,7 @@ class AdminAuthenticationAndManagementTest extends TestCase
 
         $this->get(route('admin.blog.index'))->assertStatus(200);
         $this->get(route('admin.tours.index'))->assertStatus(200);
-        $this->get(route('admin.modules.testimonials'))->assertStatus(200);
+        $this->get(route('admin.testimonials.index'))->assertStatus(200);
     }
 
     /**

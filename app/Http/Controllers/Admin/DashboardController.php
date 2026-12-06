@@ -61,7 +61,7 @@ class DashboardController extends Controller
                 'description' => 'Review and manage verified customer feedback and ratings.',
                 'slug' => 'manage_testimonials',
                 'icon' => 'fas fa-comment-dots',
-                'route' => route('admin.modules.testimonials'),
+                'route' => route('admin.testimonials.index'),
             ];
         }
 

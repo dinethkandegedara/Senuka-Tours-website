@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\BlogTagController as AdminBlogTagController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
 use App\Http\Controllers\Admin\ModulePlaceholderController;
+use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Admin\TourCategoryController as AdminTourCategoryController;
 use App\Http\Controllers\Admin\TourController as AdminTourController;
 use App\Http\Controllers\Admin\TourInquiryController as AdminTourInquiryController;
@@ -29,6 +30,8 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/index.html', fn () => redirect()->route('home', [], 301));
+Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/about.html', [HomeController::class, 'about'])->name('about.html');
 
 // Public Storage Media Delivery (Uploaded blog & category images)
 Route::get('/media/{path}', [MediaController::class, 'show'])
@@ -191,8 +194,14 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
         Route::delete('/{inquiry}', [AdminTourInquiryController::class, 'destroy'])->name('admin.inquiries.destroy');
     });
 
-    // Permission-Protected Module Placeholders (Reserved for future phases)
-    Route::get('testimonials', [ModulePlaceholderController::class, 'testimonials'])
-        ->middleware('module.permission:manage_testimonials')
-        ->name('admin.modules.testimonials');
+    // Testimonial Management System (Protected by manage_testimonials permission; Super Admin bypasses automatically)
+    Route::prefix('testimonials')->middleware(['module.permission:manage_testimonials'])->group(function () {
+        Route::get('/', [AdminTestimonialController::class, 'index'])->name('admin.testimonials.index');
+        Route::get('/create', [AdminTestimonialController::class, 'create'])->name('admin.testimonials.create');
+        Route::post('/', [AdminTestimonialController::class, 'store'])->name('admin.testimonials.store');
+        Route::get('/{testimonial}/edit', [AdminTestimonialController::class, 'edit'])->name('admin.testimonials.edit');
+        Route::put('/{testimonial}', [AdminTestimonialController::class, 'update'])->name('admin.testimonials.update');
+        Route::patch('/{testimonial}/toggle-status', [AdminTestimonialController::class, 'toggleStatus'])->name('admin.testimonials.toggle-status');
+        Route::delete('/{testimonial}', [AdminTestimonialController::class, 'destroy'])->name('admin.testimonials.destroy');
+    });
 });

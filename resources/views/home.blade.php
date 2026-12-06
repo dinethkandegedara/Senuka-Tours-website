@@ -993,17 +993,17 @@
             <div class="row">
                <div class="col-xl-5 col-lg-6 mb-30">
                   <div class="tp-testimonial-two-title-wrap d-inline-block mb-35">
-                     <span class="tp-section-two-subtitle d-inline-block mb-10 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".3s">Our Tesimonial</span>
+                     <span class="tp-section-two-subtitle d-inline-block mb-10 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".3s" style="color: #D2912A;">Our Testimonials</span>
                      <h2 class="tp-section-title fw-600 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".5s">Smiles From Our Wonderful Travelers</h2>
                   </div>
                   <div class="tp-testimonial-two-navigation tp-bounce d-none d-lg-flex wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".7s">
-                     <button class="tp-testimonial-two-prev bounce">
+                     <button class="tp-testimonial-two-prev bounce" aria-label="Previous testimonial">
                         <svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                            <path d="M8.59948 14.6001C8.59948 14.6001 0.599623 9.44462 0.599609 7.60001C0.599596 5.7554 8.59961 0.600098 8.59961 0.600098" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                         <span></span>
                      </button>
-                     <button class="tp-testimonial-two-next bounce">
+                     <button class="tp-testimonial-two-next bounce" aria-label="Next testimonial">
                         <svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                            <path d="M0.599743 14.6001C0.599743 14.6001 8.5996 9.44462 8.59961 7.60001C8.59962 5.7554 0.599609 0.600098 0.599609 0.600098" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
@@ -1014,48 +1014,61 @@
                <div class="col-xl-7 col-lg-12">
                   <div class="swiper tp-testimonial-two-slider mb-30 ml-110 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".5s">
                      <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                           <div class="tp-testimonial-two-content p-relative">
-                              <div class="tp-testimonial-5-market mb-40">
-                                 <span class="fw-600 text-uppercase d-block ">reviewed On</span>
-                                 <img src="assets/img/testimonial/five/envato.png" alt="">
-                              </div>
-                              <p>â€œTurie made my vacation planning so simple!
-                                 From booking flights to finding hidden destinations,
-                                 everything felt effortless. The smart suggestions truly
-                                 fit my travel style â€” Iâ€™ll never plan another!</p>
-                              <div class="tp-testimonial-5-author">
-                                 <h2>Christian B.</h2>
-                                 <span>Mid-Level Developer</span>
+                        @forelse($testimonials as $t)
+                           <div class="swiper-slide">
+                              <div class="tp-testimonial-two-content p-relative">
+                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-25">
+                                    <div>
+                                       @for($s = 1; $s <= 5; $s++)
+                                          <i class="fas fa-star {{ $s <= $t->rating ? 'text-warning' : 'text-muted opacity-25' }}"></i>
+                                       @endfor
+                                    </div>
+                                    <span class="badge rounded-pill px-3 py-2" style="background: #ebf5f0; color: #144230; font-weight: 600;">
+                                       {{ $t->source ?: 'Verified Traveler' }}
+                                    </span>
+                                 </div>
+                                 <p>&ldquo;{{ $t->review }}&rdquo;</p>
+                                 <div class="tp-testimonial-5-author d-flex align-items-center gap-3 mt-20">
+                                    @if($t->avatar_url)
+                                       <img src="{{ $t->avatar_url }}" alt="{{ $t->customer_name }}" class="rounded-circle object-fit-cover border" style="width: 52px; height: 52px;">
+                                    @else
+                                       <div class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0" style="width: 52px; height: 52px; background: #144230; font-size: 16px;">
+                                          {{ $t->initials }}
+                                       </div>
+                                    @endif
+                                    <div>
+                                       <h2 class="mb-0">{{ $t->customer_name }}</h2>
+                                       <span>
+                                          {{ $t->customer_location ?: 'Sri Lanka Traveler' }}
+                                          @if($t->tour && !$t->tour->trashed())
+                                             &middot; <a href="{{ route('tours.show', $t->tour->slug) }}" class="text-decoration-none" style="color: #144230; font-weight: 600;">{{ $t->tour->title }}</a>
+                                          @endif
+                                       </span>
+                                    </div>
+                                 </div>
                               </div>
                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                           <div class="tp-testimonial-two-content p-relative">
-                              <div class="tp-testimonial-5-market mb-40">
-                                 <span class="fw-600 text-uppercase d-block ">reviewed On</span>
-                                 <img src="assets/img/testimonial/five/envato.png" alt="">
-                              </div>
-                              <p>â€œTurie made my vacation planning so simple!
-                                 From booking flights to finding hidden destinations,
-                                 everything felt effortless. The smart suggestions truly
-                                 fit my travel style â€” Iâ€™ll never plan another!</p>
-                              <div class="tp-testimonial-5-author">
-                                 <h2>Christian B.</h2>
-                                 <span>Mid-Level Developer</span>
+                        @empty
+                           <div class="swiper-slide">
+                              <div class="tp-testimonial-two-content p-relative">
+                                 <p>&ldquo;Senuka Tours crafted an unforgettable Sri Lanka journey for our family — warm local guides, handpicked stays, and effortless planning.&rdquo;</p>
+                                 <div class="tp-testimonial-5-author">
+                                    <h2>Verified Traveler</h2>
+                                    <span>Senuka Tours Guest</span>
+                                 </div>
                               </div>
                            </div>
-                        </div>
+                        @endforelse
                      </div>
                   </div>
                   <div class="tp-testimonial-two-navigation tp-bounce d-lg-none">
-                     <button class="tp-testimonial-two-prev bounce">
+                     <button class="tp-testimonial-two-prev bounce" aria-label="Previous testimonial">
                         <svg width="11" height="20" viewBox="0 0 11 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                            <path d="M10 1L1 10L10 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                         <span></span>
                      </button>
-                     <button class="tp-testimonial-two-next bounce">
+                     <button class="tp-testimonial-two-next bounce" aria-label="Next testimonial">
                         <svg width="11" height="20" viewBox="0 0 11 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                            <path d="M1 1L10 10L1 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>

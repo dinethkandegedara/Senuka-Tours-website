@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Activity;
 use App\Models\BlogPost;
 use App\Models\Destination;
+use App\Models\Testimonial;
 use App\Models\Tour;
 use App\Models\TourCategory;
 use Illuminate\Database\Eloquent\Builder;
@@ -63,6 +64,12 @@ class HomeController extends Controller
             ->limit(4)
             ->get();
 
+        // 5. Published Testimonials for the Home Page slider
+        $testimonials = Testimonial::with('tour')
+            ->published()
+            ->ordered()
+            ->get();
+
         return view('home', compact(
             'topDestinations',
             'topActivities',
@@ -70,7 +77,18 @@ class HomeController extends Controller
             'heroCategories',
             'offerTours',
             'shortTours',
-            'latestPosts'
+            'latestPosts',
+            'testimonials'
         ));
+    }
+
+    public function about(): View
+    {
+        $testimonials = Testimonial::with('tour')
+            ->published()
+            ->ordered()
+            ->get();
+
+        return view('about', compact('testimonials'));
     }
 }

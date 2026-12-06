@@ -437,7 +437,7 @@
             @endif
 
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_testimonials'))
-                <a href="{{ route('admin.modules.testimonials') }}" class="nav-link-admin {{ request()->routeIs('admin.modules.testimonials') ? 'active' : '' }}">
+                <a href="{{ route('admin.testimonials.index') }}" class="nav-link-admin {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
                     <i class="fas fa-comment-dots"></i> Testimonials
                 </a>
             @endif

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html class="no-js" lang="zxx">
 
 <head>
@@ -20,7 +20,7 @@
    <link rel="stylesheet" href="assets/css/range-slider.css">
    <link rel="stylesheet" href="assets/css/animate.css">
    <link rel="stylesheet" href="assets/css/spacing.css">
-   <link rel="stylesheet" href="assets/css/main.css">
+   <link rel="stylesheet" href="assets/css/main.css?v=3">
 </head>
 
 <body>
@@ -693,225 +693,60 @@
       <!-- tp-team-area-end -->
 
       <!-- tp-testimonial-area-start -->
-      <div class="tp-testimonial-area z-index-2 p-relative pt-110 pb-110" data-bg-color="#f7f9f9">
-         <img class="tp-testimonial-shape" src="assets/img/testimonial/shape.png" alt="">
-         <img class="tp-testimonial-shape-2" src="assets/img/testimonial/shape-2.png" alt="">
+      <div class="tp-testimonial-area z-index-2 p-relative tp-testimonial-ptb pt-120 pb-120" style="background: #f4f8f6;">
+         <img class="tp-testimonial-shape" src="{{ asset('assets/img/testimonial/shape.png') }}" alt="">
+         <img class="tp-testimonial-shape-2" src="{{ asset('assets/img/testimonial/shape-2.png') }}" alt="">
          <div class="container">
             <div class="row">
-               <div class="col-lg-12">
-                  <div class="tp-testimonial-section-title text-center mb-25">
-                     <span class="tp-section-subtitle d-inline-block mb-15 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".3s">Out Testimonial</span>
-                     <h2 class="tp-section-title fw-600 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".4s">Memorable journeys shared<br> by our travelers</h2>
+               <div class="col-12">
+                  <div class="tp-testimonial-section-title text-center mb-45">
+                     <span class="tp-section-subtitle d-inline-block mb-10" style="color: #D2912A;">Traveler Stories</span>
+                     <h2 class="tp-section-title fw-600">What Our Guests Say About Senuka Tours</h2>
                   </div>
-                  <div class="swiper tp-testimonial-slide wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".5s">
+                  <div class="swiper tp-testimonial-slide wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".3s">
                      <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                           <div class="tp-testimonial-item">
-                              <div class="tp-testimonial-rating mb-15">
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                              </div>
-                              <h3 class="tp-testimonial-title mb-20">Perfect travel website design</h3>
-                              <p class="mb-40">“This service has taken my business to a whole new
-                                 level. The design and functionality are both outstanding
-                                 and user friendly. The team consistently provided timely
-                                 support and exceeded my expectations.”</p>
-                              <div class="d-flex align-items-center">
-                                 <div class="tp-testimonial-user d-flex align-items-center mr-15">
-                                    <span class="tp-testimonial-qoute">
-                                       <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M15.9544 9.66589C15.4389 9.61447 14.3048 9.61447 14.3048 8.89269C14.3048 7.91349 15.7481 6.62482 18.0677 5.23299C18.7892 4.76894 20.2845 4.04748 20.2845 3.06796C20.2845 2.29475 19.7173 1.72787 18.5317 1.88245C17.3976 2.03702 15.6449 2.81022 13.3256 4.76894C10.9029 6.7794 8.63501 10.1299 8.63501 13.4287C8.63501 16.7793 10.9029 20.1298 14.5629 20.1298C17.5008 20.1298 20.0267 17.9134 20.0267 14.872C20.0264 12.5524 18.4286 9.87221 15.9544 9.66589Z" fill="white" />
-                                          <path d="M8.70862 8.21671C8.28524 7.99542 7.82087 7.85061 7.31972 7.80896C6.80425 7.75754 5.67015 7.75754 5.67015 7.03575C5.67015 6.05656 7.1134 4.76789 9.43301 3.37606C10.1548 2.91201 11.6495 2.19054 11.6495 1.21102C11.6495 0.437821 11.0822 -0.129064 9.89674 0.0255115C8.76264 0.180087 7.00992 0.95329 4.69063 2.91201C2.26819 4.92246 0 8.27301 0 11.5721C0 14.9227 2.26787 18.2732 5.92789 18.2732C6.7883 18.2732 7.61292 18.0819 8.34935 17.7366C7.62724 16.431 7.24227 14.9204 7.24227 13.4293C7.24259 11.5881 7.83551 9.80249 8.70862 8.21671Z" fill="white" />
-                                       </svg>
+                        @forelse($testimonials as $t)
+                           <div class="swiper-slide">
+                              <div class="tp-testimonial-item bg-white p-4 rounded-4 border shadow-sm h-100">
+                                 <div class="tp-testimonial-rating mb-15 d-flex align-items-center justify-content-between">
+                                    <div>
+                                       @for($s = 1; $s <= 5; $s++)
+                                          <i class="fas fa-star {{ $s <= $t->rating ? 'text-warning' : 'text-muted opacity-25' }}"></i>
+                                       @endfor
+                                    </div>
+                                    <span class="badge rounded-pill" style="background: #ebf5f0; color: #144230; font-size: 11.5px;">
+                                       {{ $t->source ?: 'Verified Traveler' }}
                                     </span>
-                                    <img src="assets/img/testimonial/avatar.png" alt="">
                                  </div>
-                                 <div class="tp-testimonial-avatar-info">
-                                    <h3 class="tp-testimonial-avatar-title">Michael Lewis</h3>
-                                    <span class="tp-testimonial-avatar-pos">Product Designer</span>
+                                 <h3 class="tp-testimonial-title fw-400 mb-25" style="font-size: 16.5px; line-height: 1.7;">
+                                    &ldquo;{{ $t->review }}&rdquo;
+                                 </h3>
+                                 <div class="tp-testimonial-author d-flex align-items-center gap-3">
+                                    <div class="tp-testimonial-author-thumb">
+                                       @if($t->avatar_url)
+                                          <img src="{{ $t->avatar_url }}" alt="{{ $t->customer_name }}" class="rounded-circle object-fit-cover border" style="width: 52px; height: 52px;">
+                                       @else
+                                          <div class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white" style="width: 52px; height: 52px; background: #144230; font-size: 16px;">
+                                             {{ $t->initials }}
+                                          </div>
+                                       @endif
+                                    </div>
+                                    <div class="tp-testimonial-author-content">
+                                       <h3 class="tp-testimonial-author-name fw-600 mb-0" style="font-size: 17px;">{{ $t->customer_name }}</h3>
+                                       <span class="tp-testimonial-author-designation small text-muted">{{ $t->customer_location ?: 'Sri Lanka Traveler' }}</span>
+                                    </div>
                                  </div>
                               </div>
                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                           <div class="tp-testimonial-item">
-                              <div class="tp-testimonial-rating mb-15">
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                              </div>
-                              <h3 class="tp-testimonial-title mb-20">Travel-friendly modern features</h3>
-                              <p class="mb-40">“This service has taken my business to a whole new
-                                 level. The design and functionality are both outstanding
-                                 and user friendly. The team consistently provided timely
-                                 support and exceeded my expectations.”</p>
-                              <div class="d-flex align-items-center">
-                                 <div class="tp-testimonial-user d-flex align-items-center mr-15">
-                                    <span class="tp-testimonial-qoute">
-                                       <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M15.9544 9.66589C15.4389 9.61447 14.3048 9.61447 14.3048 8.89269C14.3048 7.91349 15.7481 6.62482 18.0677 5.23299C18.7892 4.76894 20.2845 4.04748 20.2845 3.06796C20.2845 2.29475 19.7173 1.72787 18.5317 1.88245C17.3976 2.03702 15.6449 2.81022 13.3256 4.76894C10.9029 6.7794 8.63501 10.1299 8.63501 13.4287C8.63501 16.7793 10.9029 20.1298 14.5629 20.1298C17.5008 20.1298 20.0267 17.9134 20.0267 14.872C20.0264 12.5524 18.4286 9.87221 15.9544 9.66589Z" fill="white" />
-                                          <path d="M8.70862 8.21671C8.28524 7.99542 7.82087 7.85061 7.31972 7.80896C6.80425 7.75754 5.67015 7.75754 5.67015 7.03575C5.67015 6.05656 7.1134 4.76789 9.43301 3.37606C10.1548 2.91201 11.6495 2.19054 11.6495 1.21102C11.6495 0.437821 11.0822 -0.129064 9.89674 0.0255115C8.76264 0.180087 7.00992 0.95329 4.69063 2.91201C2.26819 4.92246 0 8.27301 0 11.5721C0 14.9227 2.26787 18.2732 5.92789 18.2732C6.7883 18.2732 7.61292 18.0819 8.34935 17.7366C7.62724 16.431 7.24227 14.9204 7.24227 13.4293C7.24259 11.5881 7.83551 9.80249 8.70862 8.21671Z" fill="white" />
-                                       </svg>
-                                    </span>
-                                    <img src="assets/img/testimonial/avatar-2.png" alt="">
-                                 </div>
-                                 <div class="tp-testimonial-avatar-info">
-                                    <h3 class="tp-testimonial-avatar-title">Michael Lewis</h3>
-                                    <span class="tp-testimonial-avatar-pos">Product Designer</span>
-                                 </div>
+                        @empty
+                           <div class="swiper-slide">
+                              <div class="tp-testimonial-item bg-white p-4 rounded-4 border shadow-sm">
+                                 <h3 class="tp-testimonial-title fw-400">&ldquo;An unforgettable Sri Lanka holiday with Senuka Tours!&rdquo;</h3>
                               </div>
                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                           <div class="tp-testimonial-item">
-                              <div class="tp-testimonial-rating mb-15">
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                              </div>
-                              <h3 class="tp-testimonial-title mb-20">Easy customization for travel</h3>
-                              <p class="mb-40">“This service has taken my business to a whole new
-                                 level. The design and functionality are both outstanding
-                                 and user friendly. The team consistently provided timely
-                                 support and exceeded my expectations.”</p>
-                              <div class="d-flex align-items-center">
-                                 <div class="tp-testimonial-user d-flex align-items-center mr-15">
-                                    <span class="tp-testimonial-qoute">
-                                       <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M15.9544 9.66589C15.4389 9.61447 14.3048 9.61447 14.3048 8.89269C14.3048 7.91349 15.7481 6.62482 18.0677 5.23299C18.7892 4.76894 20.2845 4.04748 20.2845 3.06796C20.2845 2.29475 19.7173 1.72787 18.5317 1.88245C17.3976 2.03702 15.6449 2.81022 13.3256 4.76894C10.9029 6.7794 8.63501 10.1299 8.63501 13.4287C8.63501 16.7793 10.9029 20.1298 14.5629 20.1298C17.5008 20.1298 20.0267 17.9134 20.0267 14.872C20.0264 12.5524 18.4286 9.87221 15.9544 9.66589Z" fill="white" />
-                                          <path d="M8.70862 8.21671C8.28524 7.99542 7.82087 7.85061 7.31972 7.80896C6.80425 7.75754 5.67015 7.75754 5.67015 7.03575C5.67015 6.05656 7.1134 4.76789 9.43301 3.37606C10.1548 2.91201 11.6495 2.19054 11.6495 1.21102C11.6495 0.437821 11.0822 -0.129064 9.89674 0.0255115C8.76264 0.180087 7.00992 0.95329 4.69063 2.91201C2.26819 4.92246 0 8.27301 0 11.5721C0 14.9227 2.26787 18.2732 5.92789 18.2732C6.7883 18.2732 7.61292 18.0819 8.34935 17.7366C7.62724 16.431 7.24227 14.9204 7.24227 13.4293C7.24259 11.5881 7.83551 9.80249 8.70862 8.21671Z" fill="white" />
-                                       </svg>
-                                    </span>
-                                    <img src="assets/img/testimonial/avatar-3.png" alt="">
-                                 </div>
-                                 <div class="tp-testimonial-avatar-info">
-                                    <h3 class="tp-testimonial-avatar-title">Michael Lewis</h3>
-                                    <span class="tp-testimonial-avatar-pos">Product Designer</span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                        <div class="swiper-slide">
-                           <div class="tp-testimonial-item">
-                              <div class="tp-testimonial-rating mb-15">
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                                 <span>
-                                    <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                       <path d="M8.4122 0L11.0116 5.26604L16.8244 6.11567L12.6183 10.2124L13.6109 16L8.4122 13.266L3.21346 16L4.2061 10.2124L0 6.11567L5.81283 5.26604L8.4122 0Z" fill="currentColor" />
-                                    </svg>
-                                 </span>
-                              </div>
-                              <h3 class="tp-testimonial-title mb-20">Perfect travel website design</h3>
-                              <p class="mb-40">“This service has taken my business to a whole new
-                                 level. The design and functionality are both outstanding
-                                 and user friendly. The team consistently provided timely
-                                 support and exceeded my expectations.”</p>
-                              <div class="d-flex align-items-center">
-                                 <div class="tp-testimonial-user d-flex align-items-center mr-15">
-                                    <span class="tp-testimonial-qoute">
-                                       <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                          <path d="M15.9544 9.66589C15.4389 9.61447 14.3048 9.61447 14.3048 8.89269C14.3048 7.91349 15.7481 6.62482 18.0677 5.23299C18.7892 4.76894 20.2845 4.04748 20.2845 3.06796C20.2845 2.29475 19.7173 1.72787 18.5317 1.88245C17.3976 2.03702 15.6449 2.81022 13.3256 4.76894C10.9029 6.7794 8.63501 10.1299 8.63501 13.4287C8.63501 16.7793 10.9029 20.1298 14.5629 20.1298C17.5008 20.1298 20.0267 17.9134 20.0267 14.872C20.0264 12.5524 18.4286 9.87221 15.9544 9.66589Z" fill="white" />
-                                          <path d="M8.70862 8.21671C8.28524 7.99542 7.82087 7.85061 7.31972 7.80896C6.80425 7.75754 5.67015 7.75754 5.67015 7.03575C5.67015 6.05656 7.1134 4.76789 9.43301 3.37606C10.1548 2.91201 11.6495 2.19054 11.6495 1.21102C11.6495 0.437821 11.0822 -0.129064 9.89674 0.0255115C8.76264 0.180087 7.00992 0.95329 4.69063 2.91201C2.26819 4.92246 0 8.27301 0 11.5721C0 14.9227 2.26787 18.2732 5.92789 18.2732C6.7883 18.2732 7.61292 18.0819 8.34935 17.7366C7.62724 16.431 7.24227 14.9204 7.24227 13.4293C7.24259 11.5881 7.83551 9.80249 8.70862 8.21671Z" fill="white" />
-                                       </svg>
-                                    </span>
-                                    <img src="assets/img/testimonial/avatar.png" alt="">
-                                 </div>
-                                 <div class="tp-testimonial-avatar-info">
-                                    <h3 class="tp-testimonial-avatar-title">Michael Lewis</h3>
-                                    <span class="tp-testimonial-avatar-pos">Product Designer</span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
+                        @endforelse
                      </div>
                   </div>
-                  <div class="tp-testimonial-pagination mt-10"></div>
                </div>
             </div>
          </div>
@@ -1357,3 +1192,4 @@
 </body>
 
 </html>
+

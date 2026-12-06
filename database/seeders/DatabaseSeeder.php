@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
             BlogSeeder::class,
             TourSeeder::class,
+            TestimonialSeeder::class,
         ]);
     }
 }
