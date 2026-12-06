@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\BlogTagController as AdminBlogTagController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
 use App\Http\Controllers\Admin\ModulePlaceholderController;
+use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Admin\TourCategoryController as AdminTourCategoryController;
 use App\Http\Controllers\Admin\TourController as AdminTourController;
@@ -20,7 +21,9 @@ use App\Http\Controllers\TourController;
 use App\Http\Controllers\TourInquiryController;
 use App\Models\BlogPost;
 use App\Models\Destination;
+use App\Models\SiteSetting;
 use App\Models\Tour;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -32,6 +35,13 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/index.html', fn () => redirect()->route('home', [], 301));
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/about.html', [HomeController::class, 'about'])->name('about.html');
+
+// Lightweight public config endpoint for static HTML pages (contact, faq, privacy-policy)
+Route::get('/whatsapp-widget-config', function () {
+    return response()->json(
+        Arr::only(SiteSetting::whatsappConfig(), ['enabled', 'label', 'url'])
+    );
+})->name('whatsapp.config');
 
 // Public Storage Media Delivery (Uploaded blog & category images)
 Route::get('/media/{path}', [MediaController::class, 'show'])
@@ -108,6 +118,10 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
             'destroy' => 'admin.users.destroy',
         ]);
         Route::patch('users/{user}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('admin.users.toggle-status');
+
+        // Site Settings: Floating WhatsApp Button
+        Route::get('settings/whatsapp', [SiteSettingController::class, 'editWhatsApp'])->name('admin.settings.whatsapp');
+        Route::put('settings/whatsapp', [SiteSettingController::class, 'updateWhatsApp'])->name('admin.settings.whatsapp.update');
     });
 
     // Blog Management System (Protected by manage_blog permission; Super Admin bypasses automatically)

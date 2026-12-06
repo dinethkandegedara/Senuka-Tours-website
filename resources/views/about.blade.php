@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html class="no-js" lang="zxx">
 
 <head>
@@ -1182,6 +1182,7 @@
    <script src="assets/js/ajax-form.js"></script>
    <script src="assets/js/slider-init.js"></script>
    <script src="assets/js/main.js"></script>
+   @include('partials.whatsapp-float')
 </body>
 
 </html>

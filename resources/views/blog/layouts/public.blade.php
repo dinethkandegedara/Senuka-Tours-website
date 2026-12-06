@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html class="no-js" lang="en">
 
 <head>
@@ -329,6 +329,7 @@
    <script src="{{ asset('assets/js/slider-init.js') }}"></script>
    <script src="{{ asset('assets/js/main.js') }}"></script>
    @stack('scripts')
+   @include('partials.whatsapp-float')
 </body>
 
 </html>

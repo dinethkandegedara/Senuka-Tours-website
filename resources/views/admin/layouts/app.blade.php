@@ -456,6 +456,9 @@
                 <a href="{{ route('admin.users.index') }}" class="nav-link-admin {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                     <i class="fas fa-users-cog"></i> Admin Users
                 </a>
+                <a href="{{ route('admin.settings.whatsapp') }}" class="nav-link-admin {{ request()->routeIs('admin.settings.whatsapp*') ? 'active' : '' }}">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Button
+                </a>
             @endif
         </div>
 
