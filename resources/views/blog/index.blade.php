@@ -37,7 +37,7 @@
                   @elseif(isset($activeTag) && $activeTag)
                      #{{ $activeTag->name }}
                   @else
-                     Blog Grid
+                     Blog
                   @endif
                </h1>
             </div>

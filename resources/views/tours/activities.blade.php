@@ -86,7 +86,7 @@
 
 @section('content')
 <!-- breadcrumb-area-start -->
-<div class="tp-breadcrumb-area tp-breadcrumb-ptb tp-breadcrumb-overly bg-position" data-background="{{ asset('assets/img/breadcrumb/bg-2.jpg') }}">
+<div class="tp-breadcrumb-area tp-breadcrumb-ptb tp-breadcrumb-overly bg-position" data-background="{{ asset('assets/img/breadcrumb/bg-4.jpg') }}">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-9 text-center">

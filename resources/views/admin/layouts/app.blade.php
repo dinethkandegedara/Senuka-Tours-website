@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Administration' }} - Senuka Tours Control Center</title>
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/logo/favicon.png') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,8 +72,13 @@
         }
 
         .sidebar-brand img {
-            height: 38px;
-            filter: brightness(0) invert(1);
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 4px;
+            border-radius: 10px;
+            flex-shrink: 0;
         }
 
         .sidebar-brand .brand-title {
@@ -361,7 +370,7 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="sidebar-brand">
-            <img src="{{ asset('assets/img/logo/logo.png') }}" alt="Senuka Tours">
+            <img src="{{ asset('assets/img/logo/logo-icon.png') }}?v=2" alt="Senuka Tours">
             <div>
                 <h1 class="brand-title">Senuka Tours</h1>
                 <span class="badge-tag">Control Center</span>

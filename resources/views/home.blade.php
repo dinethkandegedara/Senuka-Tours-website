@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html class="no-js" lang="zxx">
 
 <head>
@@ -9,7 +9,11 @@
    <meta name="viewport" content="width=device-width, initial-scale=1">
 
    <!-- Place favicon.ico in the root directory -->
-   <link rel="shortcut icon" type="image/x-icon" href="assets/img/logo/favicon.png">
+      <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+   <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+   <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+   <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
    <!-- CSS here -->
    <link rel="stylesheet" href="assets/css/bootstrap.css">
@@ -20,7 +24,7 @@
    <link rel="stylesheet" href="assets/css/range-slider.css">
    <link rel="stylesheet" href="assets/css/animate.css">
    <link rel="stylesheet" href="assets/css/spacing.css">
-   <link rel="stylesheet" href="assets/css/main.css?v=3">
+   <link rel="stylesheet" href="assets/css/main.css?v=5">
    <style>
       /* Senuka Tours — Home Tour Cards & Button Consistency */
       .tp-tour-item.senuka-tour-card {
@@ -363,7 +367,7 @@
    <div class="tp-offcanvas">
       <div class="tp-offcanvas-header mb-30">
          <div class="tp-offcanvas-logo">
-            <a href="index.html"><img width="108" src="assets/img/logo/logo.png" alt=""></a>
+            <a href="index.html"><img width="145" src="assets/img/logo/logo.png?v=3" alt=""></a>
          </div>
          <div class="tp-offcanvas-close">
             <button class="tp-offcanvas-close-button"><i class="fal fa-times"></i></button>
@@ -452,7 +456,7 @@
                   <div class="tp-header-left d-flex align-items-center">
                      <div class="tp-header-logo mr-35">
                         <a href="{{ route('home') }}">
-                           <img width="115" src="assets/img/logo/logo.png" alt="Senuka Tours">
+                           <img width="155" src="assets/img/logo/logo.png?v=3" alt="Senuka Tours">
                         </a>
                      </div>
                      <div class="tp-main-menu tp-menu-dropdown d-none d-xl-block">
@@ -496,17 +500,6 @@
                      </div>
                      <div class="tp-header-contact ml-10 d-none d-sm-block">
                         <a href="tel:(406)555-0120">(406) 555-0120</a>
-                     </div>
-                     <div class="tp-header-top-menu-item tp-header-login ml-10 d-none d-xl-block">
-                        <span class="tp-header-login-btn" id="tp-header-login-btn">
-                           <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M6.84473 8.18158C10.3622 8.18158 13.3237 10.6105 13.5391 13.7441L13.5361 13.8535C13.5034 14.097 13.2968 14.2697 13.0654 14.289L13.0645 14.29C12.7649 14.313 12.5416 14.0808 12.5195 13.8163V13.8144C12.3342 11.2383 9.85653 9.20209 6.84473 9.20209C3.81703 9.20222 1.34055 11.2545 1.1709 13.83V13.832C1.15142 14.0657 0.978315 14.2535 0.763672 14.2968L0.668945 14.3056H0.625V14.3046C0.335307 14.282 0.128516 14.0353 0.151367 13.7597C0.366927 10.6106 3.32725 8.18171 6.84473 8.18158Z" fill="currentColor" stroke="currentColor" stroke-width="0.3" />
-                              <path d="M6.84473 0.149597C8.94337 0.149833 10.6426 1.84973 10.6426 3.94843C10.6423 6.04692 8.94322 7.74604 6.84473 7.74628C4.74603 7.74628 3.04613 6.04707 3.0459 3.94843C3.0459 1.84958 4.74588 0.149597 6.84473 0.149597ZM6.84473 1.18573C5.32757 1.18573 4.08203 2.43127 4.08203 3.94843C4.08227 5.46538 5.32772 6.71014 6.84473 6.71014C8.36154 6.7099 9.60621 5.46524 9.60645 3.94843C9.60645 2.43141 8.36169 1.18597 6.84473 1.18573Z" fill="currentColor" stroke="currentColor" stroke-width="0.3" />
-                           </svg>
-                        </span>
-                        <ul>
-                            <li><a href="#"><i class="icon far fa-user"></i> My Account</a></li>
-                            </ul>
                      </div>
                      <div class="tp-header-toogle-wrapper d-xl-none ml-10">
                         <button class="tp-header-toogle">
@@ -876,7 +869,7 @@
          <img src="{{ asset('assets/img/offer/sri-lanka-adventure-banner.jpg') }}?v=2"
               alt="Sri Lanka Nine Arch Bridge Train Adventure"
               style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; z-index: 0;">
-         <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 32, 23, 0.86) 0%, rgba(12, 43, 31, 0.52) 52%, rgba(12, 43, 31, 0.14) 100%); z-index: 1;"></div>
+         <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.12) 100%); z-index: 1;"></div>
          <div class="container">
             <div class="row">
                <div class="col-xxl-7 col-xl-8 col-lg-10">
@@ -943,48 +936,56 @@
       </div>
       <!-- tp-tour-area-end -->
 
-      <!-- tp-offer-banner-area-start -->
+      <!-- tp-offer-banner-area-start (Dynamic Featured Tours) -->
+      @if($featuredBannerTours->isNotEmpty())
       <div class="tp-offer-banner-area pb-90" data-bg-color="#f7f6f9">
          <div class="container">
-            <div class="row">
-               <div class="col-lg-6 mb-30 wow fadeInLeft" data-wow-duration=".9s" data-wow-delay=".5s">
-                  <div class="tp-offer-3-banner fix tp-offer-banner-overly h-100 p-relative bg-position" data-background="assets/img/offer/3/banner.jpg">
-                     <div class="tp-offer-banner-content p-relative z-index-2">
-                        <span class="tp-offer-banner-subtitle mb-10 d-inline-block">
-                           <img src="assets/img/offer/offer.png" alt="">
-                        </span>
-                        <h2 class="tp-offer-banner-title fs-62 text-white fw-600 mb-15">50%</h2>
-                        <h2 class="tp-offer-banner-title fs-30 text-white fw-600">Letâ€™s Explore The world</h2>
-                        <div class="tp-offer-banner-location mb-20">
-                           <svg width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M12.75 6.75C12.75 11.4167 6.75 15.4167 6.75 15.4167C6.75 15.4167 0.75 11.4167 0.75 6.75C0.75 5.1587 1.38214 3.63258 2.50736 2.50736C3.63258 1.38214 5.1587 0.75 6.75 0.75C8.3413 0.75 9.86742 1.38214 10.9926 2.50736C12.1179 3.63258 12.75 5.1587 12.75 6.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                              <path d="M6.75 8.75C7.85457 8.75 8.75 7.85457 8.75 6.75C8.75 5.64543 7.85457 4.75 6.75 4.75C5.64543 4.75 4.75 5.64543 4.75 6.75C4.75 7.85457 5.64543 8.75 6.75 8.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                           </svg>
-                           <span>Bangkok. Thailand</span>
+            <div class="row g-4">
+               @foreach($featuredBannerTours as $ftIdx => $ft)
+                  @php
+                     $ftDest = $ft->destinations->first() ?: $ft->destination;
+                  @endphp
+                  <div class="col-lg-6 wow {{ $ftIdx === 0 ? 'fadeInLeft' : 'fadeInRight' }}" data-wow-duration=".9s" data-wow-delay=".3s">
+                     <div class="tp-offer-3-banner fix h-100 p-relative d-flex flex-column justify-content-end" style="min-height: 360px; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);">
+                        <img src="{{ $ft->featured_image_url }}" alt="{{ $ft->title }}"
+                             style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.48) 60%, rgba(0, 0, 0, 0.16) 100%); z-index: 1;"></div>
+                        <div class="tp-offer-banner-content p-relative" style="z-index: 2;">
+                           <div class="d-flex flex-wrap align-items-center gap-2 mb-15">
+                              <span class="badge rounded-pill px-3 py-2" style="background: #D2912A; color: #ffffff; font-size: 12px; font-weight: 700;">
+                                 <i class="fas fa-star me-1"></i> Featured Tour
+                              </span>
+                              @if($ft->has_discount)
+                                 <span class="badge rounded-pill px-3 py-2" style="background: #144230; color: #ffffff; font-size: 12px; font-weight: 700;">
+                                    Save {{ $ft->discount_percentage }}% Off
+                                 </span>
+                              @endif
+                           </div>
+                           <h2 class="tp-offer-banner-title text-white fw-600 mb-10" style="font-size: 28px; line-height: 1.3; max-width: 440px;">
+                              {{ $ft->title }}
+                           </h2>
+                           <div class="tp-offer-banner-location mb-15 text-white" style="opacity: 0.9;">
+                              <i class="fas fa-map-marker-alt me-1" style="color: #f6c976;"></i>
+                              <span>{{ $ftDest ? $ftDest->name : 'Sri Lanka' }} &middot; {{ $ft->duration_text }}</span>
+                           </div>
+                           <div class="d-flex flex-wrap align-items-center gap-3 mt-20">
+                              <a href="{{ route('tours.show', $ft->slug) }}" class="senuka-view-tour-btn px-4 py-2" style="font-size: 14px;">
+                                 <span>View Tour</span>
+                                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                              </a>
+                              <div class="text-white">
+                                 <span class="small d-block" style="opacity: 0.78; line-height: 1;">From</span>
+                                 <strong style="font-size: 18px; color: #f6c976;">{{ $ft->formatted_price }}</strong>
+                              </div>
+                           </div>
                         </div>
-                        <a href="tour-details-2.html" class="tp-btn">Booking Now</a>
                      </div>
                   </div>
-               </div>
-               <div class="col-lg-6 mb-30 wow fadeInRight" data-wow-duration=".9s" data-wow-delay=".5s">
-                  <div class="tp-offer-3-banner fix tp-offer-banner-overly h-100 p-relative bg-position" data-background="assets/img/offer/3/banner-2.jpg">
-                     <div class="tp-offer-banner-content p-relative z-index-2">
-                        <h2 class="tp-offer-banner-title fs-42 text-white fw-600 mb-25">Clerlying<br> Hotel</h2>
-                        <h2 class="tp-offer-banner-title fs-30 text-white fw-600">Get Hotels At 50% Off</h2>
-                        <div class="tp-offer-banner-location mb-20">
-                           <svg width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M12.75 6.75C12.75 11.4167 6.75 15.4167 6.75 15.4167C6.75 15.4167 0.75 11.4167 0.75 6.75C0.75 5.1587 1.38214 3.63258 2.50736 2.50736C3.63258 1.38214 5.1587 0.75 6.75 0.75C8.3413 0.75 9.86742 1.38214 10.9926 2.50736C12.1179 3.63258 12.75 5.1587 12.75 6.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                              <path d="M6.75 8.75C7.85457 8.75 8.75 7.85457 8.75 6.75C8.75 5.64543 7.85457 4.75 6.75 4.75C5.64543 4.75 4.75 5.64543 4.75 6.75C4.75 7.85457 5.64543 8.75 6.75 8.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                           </svg>
-                           <span>Bangkok. Thailand</span>
-                        </div>
-                        <a href="tour-details-2.html" class="tp-btn">Booking Now</a>
-                     </div>
-                  </div>
-               </div>
+               @endforeach
             </div>
          </div>
       </div>
+      @endif
       <!-- tp-offer-banner-area-end -->
 
       <!-- tp-testimonial-area-start -->
@@ -1197,7 +1198,7 @@
                      <div class="tp-footer-widget tp-footer-col-1 mb-30 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".3s">
                         <div class="tp-footer-logo mb-20">
                            <a href="index.html">
-                              <img width="112" src="assets/img/logo/logo.png" alt="">
+                              <img width="150" src="assets/img/logo/logo.png?v=3" alt="">
                            </a>
                         </div>
                         <p class="tp-footer-dec">This service has taken my business to a<br>
@@ -1321,6 +1322,9 @@
 </body>
 
 </html>
+
+
+
 
 
 

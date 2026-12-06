@@ -57,6 +57,14 @@ class HomeController extends Controller
             ->limit(4)
             ->get();
 
+        // 3b. 2 Featured published tours for the dual promo boxes
+        $featuredBannerTours = Tour::with(['category', 'destination', 'destinations'])
+            ->published()
+            ->featured()
+            ->orderByDesc('published_at')
+            ->limit(2)
+            ->get();
+
         // 4. Latest 4 published blog posts for the home page blog section
         $latestPosts = BlogPost::with(['author', 'category'])
             ->published()
@@ -77,6 +85,7 @@ class HomeController extends Controller
             'heroCategories',
             'offerTours',
             'shortTours',
+            'featuredBannerTours',
             'latestPosts',
             'testimonials'
         ));

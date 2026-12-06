@@ -68,22 +68,34 @@
             <!-- Tour Catalogue Grid -->
             <div class="col-xxl-9 col-xl-8 col-lg-12">
                 @if($featuredBannerTour)
-                <div class="tp-tour-dis-banner bg-position mb-40" data-background="{{ asset('assets/img/tour/dis-banner.jpg') }}">
-                    <div class="row justify-content-end">
-                        <div class="col-xxl-8 col-xl-12 col-lg-9">
-                            <div class="tp-tour-dis-wrap d-flex flex-wrap gap-2 justify-content-between align-items-center">
-                                <div class="d-flex align-items-center mb-10">
-                                    <div class="tp-tour-dis-content">
-                                        <span class="tp-tour-dis-subtitle">
-                                            {{ $featuredBannerTour->has_discount ? "Save {$featuredBannerTour->discount_percentage}% Off" : 'Featured Sri Lanka Experience' }}
-                                        </span>
-                                        <h3 class="tp-tour-dis-title tp-ff-inter fw-600 mb-0">{{ $featuredBannerTour->title }}</h3>
-                                    </div>
-                                </div>
-                                <div class="mb-10">
-                                    <a href="{{ route('tours.show', $featuredBannerTour->slug) }}" class="tp-btn tp-btn-black">Explore Tour</a>
-                                </div>
+                <div class="tp-tour-dis-banner p-relative mb-40 overflow-hidden" style="border-radius: 16px; padding: 28px 32px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);">
+                    <img src="{{ $featuredBannerTour->featured_image_url }}" alt="{{ $featuredBannerTour->title }}"
+                         style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0;">
+                    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.56) 60%, rgba(0, 0, 0, 0.30) 100%); z-index: 1;"></div>
+                    <div class="tp-tour-dis-wrap p-relative d-flex flex-wrap gap-3 justify-content-between align-items-center" style="z-index: 2;">
+                        <div class="tp-tour-dis-content">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="badge rounded-pill px-3 py-1" style="background: #D2912A; color: #ffffff; font-size: 11.5px; font-weight: 700;">
+                                    <i class="fas fa-star me-1"></i> Featured Tour
+                                </span>
+                                @if($featuredBannerTour->has_discount)
+                                    <span class="badge rounded-pill px-3 py-1" style="background: #144230; color: #ffffff; font-size: 11.5px; font-weight: 700;">
+                                        Save {{ $featuredBannerTour->discount_percentage }}% Off
+                                    </span>
+                                @endif
                             </div>
+                            <h3 class="tp-tour-dis-title tp-ff-inter fw-600 text-white mb-1" style="font-size: 22px;">
+                                {{ $featuredBannerTour->title }}
+                            </h3>
+                            <div class="small text-white" style="opacity: 0.88;">
+                                {{ $featuredBannerTour->duration_text }} &middot; From <strong style="color: #f6c976;">{{ $featuredBannerTour->formatted_price }}</strong>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="{{ route('tours.show', $featuredBannerTour->slug) }}" class="senuka-view-tour-btn px-4 py-2" style="background: linear-gradient(135deg, #D2912A 0%, #B65920 100%); font-size: 14px;">
+                                <span>Explore Tour</span>
+                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
                         </div>
                     </div>
                 </div>

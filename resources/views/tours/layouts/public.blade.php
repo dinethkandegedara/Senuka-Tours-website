@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html class="no-js" lang="en">
 
 <head>
@@ -24,7 +24,11 @@
    <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
    <meta property="og:image" content="{{ $ogImage ?? asset('assets/img/tour/01.jpg') }}">
 
-   <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/logo/favicon.png') }}">
+      <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+   <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
+   <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
+   <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+   <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
    <!-- CSS here -->
    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}">
@@ -35,7 +39,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=3">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=4">
    <style>
       /* Senuka Tours — Polished Tour Card Shadow, Title & View Tour Button */
       .tp-tour-item.senuka-tour-card {
@@ -218,7 +222,7 @@
    <div class="tp-offcanvas">
       <div class="tp-offcanvas-header mb-30">
          <div class="tp-offcanvas-logo">
-            <a href="{{ url('index.html') }}"><img width="108" src="{{ asset('assets/img/logo/logo.png') }}" alt="Senuka Tours"></a>
+            <a href="{{ url('index.html') }}"><img width="145" src="{{ asset('assets/img/logo/logo.png') }}?v=2" alt="Senuka Tours"></a>
          </div>
          <div class="tp-offcanvas-close">
             <button class="tp-offcanvas-close-button"><i class="fal fa-times"></i></button>
@@ -268,7 +272,7 @@
                   <div class="tp-header-left d-flex align-items-center">
                      <div class="tp-header-logo mr-60">
                         <a href="{{ url('index.html') }}">
-                           <img width="115" src="{{ asset('assets/img/logo/logo.png') }}" alt="Senuka Tours">
+                           <img width="155" src="{{ asset('assets/img/logo/logo.png') }}?v=2" alt="Senuka Tours">
                         </a>
                      </div>
                      <div class="tp-main-menu tp-menu-dropdown d-none d-xl-block">
@@ -341,7 +345,7 @@
                      <div class="tp-footer-widget tp-footer-col-1 mb-30">
                         <div class="tp-footer-logo mb-20">
                            <a href="{{ url('index.html') }}">
-                              <img width="112" src="{{ asset('assets/img/logo/logo.png') }}" alt="Senuka Tours">
+                              <img width="150" src="{{ asset('assets/img/logo/logo.png') }}?v=2" alt="Senuka Tours">
                            </a>
                         </div>
                         <p class="tp-footer-dec">Curated Sri Lanka cultural, wildlife, hill-country, and coastal tours crafted by local specialists.</p>
@@ -434,3 +438,5 @@
 </body>
 
 </html>
+
+
