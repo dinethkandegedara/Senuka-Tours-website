@@ -1,4 +1,4 @@
-<div class="tp-tour-item mb-50">
+<div class="tp-tour-item senuka-tour-card">
     <div class="tp-tour-thumb p-relative fix">
         <a href="{{ route('tours.show', $tour->slug) }}" class="image">
             <img src="{{ $tour->featured_image_url }}" alt="{{ $tour->title }}" style="height: 240px; width: 100%; object-fit: cover;">
@@ -38,13 +38,21 @@
             <a href="{{ route('tours.show', $tour->slug) }}">{{ $tour->title }}</a>
         </h3>
         <div class="tp-tour-info">
-            @if($tour->destination)
+            @php
+                $cardDestinations = $tour->relationLoaded('destinations') && $tour->destinations->isNotEmpty()
+                    ? $tour->destinations
+                    : ($tour->destination ? collect([$tour->destination]) : collect());
+            @endphp
+            @if($cardDestinations->isNotEmpty())
                 <span>
                     <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M9.49961 7.04985C9.49961 8.40295 8.40271 9.49985 7.04961 9.49985C5.69651 9.49985 4.59961 8.40295 4.59961 7.04985C4.59961 5.69675 5.69651 4.59985 7.04961 4.59985C8.40271 4.59985 9.49961 5.69675 9.49961 7.04985Z" stroke="currentColor" stroke-width="1.5" />
                         <path d="M7.04951 0.75C10.4587 0.75 13.349 3.57287 13.349 6.99757C13.349 10.4768 10.4116 12.9183 7.69836 14.5786C7.50063 14.6908 7.27702 14.7498 7.04951 14.7498C6.822 14.7498 6.59839 14.6908 6.40066 14.5786C3.68746 12.9183 0.75 10.4768 0.75 6.99757C0.75 3.57287 3.64036 0.75 7.04951 0.75Z" stroke="currentColor" stroke-width="1.5" />
                     </svg>
-                    <a href="{{ route('destinations.show', $tour->destination->slug) }}" class="text-reset">{{ $tour->destination->name }}</a>
+                    <a href="{{ route('tours.destination', $cardDestinations->first()->slug) }}" class="text-reset">{{ $cardDestinations->first()->name }}</a>
+                    @if($cardDestinations->count() > 1)
+                        <span class="text-muted small">+{{ $cardDestinations->count() - 1 }}</span>
+                    @endif
                 </span>
             @endif
             <span>
@@ -78,7 +86,12 @@
                 </div>
             </div>
             <div class="tp-tour-btn">
-                <a href="{{ route('tours.show', $tour->slug) }}" class="tp-btn-sm fw-500 tp-ff-inter">View Tour</a>
+                <a href="{{ route('tours.show', $tour->slug) }}" class="senuka-view-tour-btn">
+                    <span>View Tour</span>
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             </div>
         </div>
     </div>

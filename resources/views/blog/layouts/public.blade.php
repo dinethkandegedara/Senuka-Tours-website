@@ -110,7 +110,7 @@
             <ul>
                <li><a href="{{ url('index.html') }}">Home</a></li>
                <li><a href="{{ route('tours.index') }}">Tours</a></li>
-               <li><a href="{{ url('city-details.html') }}">Destinations</a></li>
+               <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
                <li><a href="{{ url('about.html') }}">About Us</a></li>
                <li class="active"><a href="{{ route('blog.index') }}">Blog</a></li>
                <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -130,7 +130,7 @@
       <div class="tp-offcanvas-info mb-50">
          <h3 class="tp-offcanvas-title">Information</h3>
          <span><a href="tel:(406)555-0120">(406) 555-0120</a></span>
-         <span><a href="mailto:hello@senukatours.com">hello@senukatours.com</a></span>
+         <span><a href="mailto:info@senukatours.lk">info@senukatours.lk</a></span>
          <span><a href="{{ url('contact.html') }}">Colombo, Sri Lanka</a></span>
       </div>
    </div>
@@ -154,7 +154,7 @@
                            <ul>
                               <li><a href="{{ url('index.html') }}">Home</a></li>
                               <li><a href="{{ route('tours.index') }}">Tours</a></li>
-                              <li><a href="{{ url('city-details.html') }}">Destinations</a></li>
+                              <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
                               <li><a href="{{ url('about.html') }}">About Us</a></li>
                               <li class="active"><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>

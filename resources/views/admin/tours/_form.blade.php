@@ -16,6 +16,10 @@
     $curStatus = old('status', $isEdit ? $tour->status : 'draft');
     $selCat = old('category_id', $isEdit ? $tour->category_id : '');
     $selDest = old('destination_id', $isEdit ? $tour->destination_id : '');
+    $selDestIds = collect(old('destination_ids', $isEdit
+        ? ($tour->destinations->isNotEmpty() ? $tour->destinations->pluck('id')->all() : ($tour->destination_id ? [$tour->destination_id] : []))
+        : []
+    ))->map(fn ($id) => (int) $id)->all();
     $curCurr = old('currency', $isEdit ? $tour->currency : 'LKR');
     $curPL = old('price_label', $isEdit ? $tour->price_label : 'per_person');
     $selDiff = old('difficulty', $isEdit ? $tour->difficulty : '');
@@ -515,16 +519,25 @@
                             @error('category_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-md-6">
-                            <label for="destination_id" class="field-label">
-                                <span>Primary Destination</span>
-                                <a href="{{ route('admin.tour-destinations.index') }}" target="_blank" class="small text-decoration-none">Manage</a>
+                            <label class="field-label">
+                                <span>Tour Destinations (Locations)</span>
+                                <a href="{{ route('admin.tour-destinations.index') }}" target="_blank" class="small text-decoration-none">Manage Locations</a>
                             </label>
-                            <select id="destination_id" name="destination_id" class="form-select">
-                                <option value="">Choose a destination (optional)...</option>
-                                @foreach($destinations as $dest)
-                                    <option value="{{ $dest->id }}" {{ (string) $selDest === (string) $dest->id ? 'selected' : '' }}>{{ $dest->name }}</option>
-                                @endforeach
-                            </select>
+                            <div class="border rounded-3 p-2 bg-light" style="max-height: 155px; overflow-y: auto;">
+                                <div class="d-flex flex-wrap gap-2" id="destinationsCheckboxGroup">
+                                    @foreach($destinations as $dest)
+                                        @php $checkedDest = in_array((int) $dest->id, $selDestIds, true); @endphp
+                                        <label class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill border bg-white small" style="cursor: pointer;">
+                                            <input type="checkbox" name="destination_ids[]" value="{{ $dest->id }}"
+                                                   data-dest-name="{{ $dest->name }}"
+                                                   class="form-check-input mt-0 dest-checkbox"
+                                                   {{ $checkedDest ? 'checked' : '' }}>
+                                            <span>{{ $dest->name }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                            <div class="field-hint">Select all Sri Lanka locations visited on this tour.</div>
                         </div>
                     </div>
 
@@ -1343,7 +1356,10 @@
 
         // Category & Destination
         const catText = catSel && catSel.value ? catSel.options[catSel.selectedIndex].text : 'Category';
-        const destText = destSel && destSel.value ? destSel.options[destSel.selectedIndex].text : 'Sri Lanka';
+        const checkedDests = Array.from(document.querySelectorAll('.dest-checkbox:checked')).map(c => c.dataset.destName);
+        const destText = checkedDests.length > 0
+            ? (checkedDests.length > 2 ? `${checkedDests[0]}, ${checkedDests[1]} +${checkedDests.length - 2}` : checkedDests.join(', '))
+            : 'Sri Lanka';
         document.getElementById('liveCardCategory').textContent = catText;
         document.getElementById('liveCardDest').textContent = destText;
 
@@ -1405,11 +1421,12 @@
         setChecklist('chk-days', days >= 1);
     }
 
-    ['excerpt', 'category_id', 'destination_id', 'duration_days', 'duration_nights', 'duration_label', 'currency', 'price_label', 'regular_price', 'discounted_price', 'seo_title', 'meta_description'].forEach(id => {
+    ['excerpt', 'category_id', 'duration_days', 'duration_nights', 'duration_label', 'currency', 'price_label', 'regular_price', 'discounted_price', 'seo_title', 'meta_description'].forEach(id => {
         const el = document.getElementById(id);
         el?.addEventListener('input', updateLivePreviews);
         el?.addEventListener('change', updateLivePreviews);
     });
+    document.querySelectorAll('.dest-checkbox').forEach(cb => cb.addEventListener('change', updateLivePreviews));
 
     // Status change highlight
     const statusSel = document.getElementById('status');

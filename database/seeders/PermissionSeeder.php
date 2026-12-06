@@ -24,6 +24,11 @@ class PermissionSeeder extends Seeder
                 'description' => 'Can view, create, edit, and delete tours and destinations.',
             ],
             [
+                'name' => 'Tour Inquiry Management',
+                'slug' => 'manage_inquiries',
+                'description' => 'Can view and manage customer tour inquiries, statuses, and internal notes.',
+            ],
+            [
                 'name' => 'Testimonial Management',
                 'slug' => 'manage_testimonials',
                 'description' => 'Can manage client reviews and testimonials.',

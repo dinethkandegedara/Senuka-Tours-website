@@ -220,6 +220,27 @@
             padding: 24px;
         }
 
+        /* Global subtle thin gray border for all admin form fields */
+        .form-control,
+        .form-select,
+        .input-group-text {
+            border: 1px solid #d1d5db !important;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .form-check-input {
+            border: 1px solid #cbd5e1 !important;
+        }
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(20, 66, 48, 0.10) !important;
+        }
+        .form-control.is-invalid,
+        .form-select.is-invalid,
+        .form-check-input.is-invalid {
+            border-color: var(--danger) !important;
+        }
+
         /* Buttons */
         .btn-brand {
             background-color: var(--primary);
@@ -358,6 +379,20 @@
                         </a>
                     </div>
                 @endif
+            @endif
+
+            @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_inquiries'))
+                @php
+                    $newInquiriesCount = \Illuminate\Support\Facades\Schema::hasTable('tour_inquiries')
+                        ? \App\Models\TourInquiry::where('status', 'new')->count()
+                        : 0;
+                @endphp
+                <a href="{{ route('admin.inquiries.index') }}" class="nav-link-admin justify-content-between {{ request()->routeIs('admin.inquiries.*') ? 'active' : '' }}">
+                    <span><i class="fas fa-envelope-open-text me-2"></i> Tour Inquiries</span>
+                    @if($newInquiriesCount > 0)
+                        <span class="badge rounded-pill bg-warning text-dark" style="font-size: 0.7rem;">{{ $newInquiriesCount }}</span>
+                    @endif
+                </a>
             @endif
 
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_blog'))

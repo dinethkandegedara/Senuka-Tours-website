@@ -36,6 +36,102 @@
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
+   <style>
+      /* Senuka Tours — Polished Tour Card Title & View Tour Button */
+      .tp-tour-item.senuka-tour-card {
+         display: flex;
+         flex-direction: column;
+         height: calc(100% - 30px);
+         margin-bottom: 30px !important;
+         background: #ffffff;
+         border-radius: 16px;
+         border: 1px solid #eef1f0;
+         overflow: hidden;
+         transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .tp-tour-item.senuka-tour-card:hover {
+         transform: translateY(-4px);
+         box-shadow: 0 14px 32px rgba(20, 66, 48, 0.10);
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-content {
+         display: flex;
+         flex-direction: column;
+         flex: 1 1 auto;
+         padding: 20px 20px 22px;
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-title {
+         font-size: 19px;
+         line-height: 1.38;
+         min-height: 2.76em;
+         max-height: 2.76em;
+         display: -webkit-box;
+         -webkit-line-clamp: 2;
+         -webkit-box-orient: vertical;
+         overflow: hidden;
+         margin-bottom: 12px !important;
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-title a {
+         color: #0e1f18;
+         transition: color 0.2s ease;
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-title a:hover {
+         color: #144230;
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-footer {
+         margin-top: auto;
+         padding-top: 16px;
+         border-top: 1px solid #edf2ef;
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 12px;
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-price {
+         min-width: 0;
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-new-price {
+         font-size: 17px;
+         color: #144230;
+         white-space: nowrap;
+      }
+      .tp-tour-item.senuka-tour-card .tp-tour-suffix {
+         font-size: 12px;
+         color: #6b7280;
+         display: block;
+         line-height: 1.2;
+      }
+      .senuka-view-tour-btn {
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         gap: 7px;
+         padding: 10px 18px;
+         border-radius: 999px;
+         background: linear-gradient(135deg, #144230 0%, #1c5c43 100%);
+         color: #ffffff !important;
+         font-family: 'Inter', sans-serif;
+         font-size: 13.5px;
+         font-weight: 600;
+         letter-spacing: 0.01em;
+         white-space: nowrap;
+         flex-shrink: 0;
+         text-decoration: none !important;
+         box-shadow: 0 4px 12px rgba(20, 66, 48, 0.22);
+         transition: all 0.22s ease;
+      }
+      .senuka-view-tour-btn svg {
+         transition: transform 0.22s ease;
+      }
+      .senuka-view-tour-btn:hover {
+         background: linear-gradient(135deg, #D2912A 0%, #B65920 100%);
+         color: #ffffff !important;
+         box-shadow: 0 6px 16px rgba(182, 89, 32, 0.28);
+         transform: translateY(-1px);
+      }
+      .senuka-view-tour-btn:hover svg {
+         transform: translateX(3px);
+      }
+   </style>
    @stack('styles')
 </head>
 
@@ -107,7 +203,7 @@
             <ul>
                <li><a href="{{ url('index.html') }}">Home</a></li>
                <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
-               <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ url('city-details.html') }}">Destinations</a></li>
+               <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ route('destinations.index') }}">Destinations</a></li>
                <li><a href="{{ url('about.html') }}">About Us</a></li>
                <li><a href="{{ route('blog.index') }}">Blog</a></li>
                <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -117,7 +213,7 @@
       <div class="tp-offcanvas-info mb-50">
          <h3 class="tp-offcanvas-title">Information</h3>
          <span><a href="tel:(406)555-0120">(406) 555-0120</a></span>
-         <span><a href="mailto:hello@senukatours.com">hello@senukatours.com</a></span>
+         <span><a href="mailto:info@senukatours.lk">info@senukatours.lk</a></span>
          <span><a href="{{ url('contact.html') }}">Colombo, Sri Lanka</a></span>
       </div>
    </div>
@@ -142,7 +238,7 @@
                            <ul>
                               <li><a href="{{ url('index.html') }}">Home</a></li>
                               <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
-                              <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ url('city-details.html') }}">Destinations</a></li>
+                              <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ route('destinations.index') }}">Destinations</a></li>
                               <li><a href="{{ url('about.html') }}">About Us</a></li>
                               <li><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -244,7 +340,7 @@
                            <ul>
                               <li><a href="{{ route('tours.index') }}">Tour Packages</a></li>
                               <li><a href="{{ route('blog.index') }}">Travel Guides & Tips</a></li>
-                              <li><a href="{{ url('city-details.html') }}">Destinations</a></li>
+                              <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
                            </ul>
                         </div>
                      </div>

@@ -45,6 +45,16 @@ class DashboardController extends Controller
             ];
         }
 
+        if ($user->isSuperAdmin() || $user->hasPermission('manage_inquiries')) {
+            $data['accessibleModules'][] = [
+                'title' => 'Tour Inquiries',
+                'description' => 'Review customer tour inquiries, update lead statuses, and log internal notes.',
+                'slug' => 'manage_inquiries',
+                'icon' => 'fas fa-envelope-open-text',
+                'route' => route('admin.inquiries.index'),
+            ];
+        }
+
         if ($user->isSuperAdmin() || $user->hasPermission('manage_testimonials')) {
             $data['accessibleModules'][] = [
                 'title' => 'Testimonial Management',

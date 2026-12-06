@@ -56,35 +56,20 @@
                 <!-- LEFT CONTENT COLUMN -->
                 <div class="col-lg-7">
                     <div class="tp-tour-details-content">
-                        <div class="d-flex flex-wrap gap-2 mb-15">
-                            @if($tour->category)
+                        @if($tour->category)
+                            <div class="d-flex flex-wrap gap-2 mb-15">
                                 <a href="{{ route('tours.category', $tour->category->slug) }}" class="badge rounded-pill text-decoration-none px-3 py-2" style="background: #ebf5f0; color: #144230; font-weight: 600;">
                                     {{ $tour->category->name }}
                                 </a>
-                            @endif
-                            @if($tour->destination)
-                                <a href="{{ route('destinations.show', $tour->destination->slug) }}" class="badge rounded-pill text-decoration-none px-3 py-2" style="background: #fef3c7; color: #92400e; font-weight: 600;">
-                                    {{ $tour->destination->name }}
-                                </a>
-                            @endif
-                        </div>
-
-                        <h1 class="tp-tour-details-title fw-600 mb-30">{{ $tour->title }}</h1>
-
-                        <!-- Duration & Destination Strip -->
-                        <div class="tp-tour-details-destination d-flex align-items-center flex-wrap gap-3 tp-tour-details-border pb-30 mb-35">
-                            <span class="tp-tour-details-destination-badge mr-15">{{ $tour->short_duration_badge }}</span>
-                            <div class="tp-tour-details-destination-list">
-                                <ul>
-                                    <li>
-                                        <span class="tp-tour-details-destination-count fw-600 lh-1 mr-10">{{ $tour->duration_days }}</span>
-                                        <div class="lh-1">
-                                            <span class="tp-tour-details-destination-route fw-400 lh-1 d-inline-block">Days in</span>
-                                            <h3 class="tp-tour-details-destination-city fw-500 lh-1 mb-0">{{ $tour->destination?->name ?? 'Sri Lanka' }}</h3>
-                                        </div>
-                                    </li>
-                                </ul>
                             </div>
+                        @endif
+
+                        <h1 class="tp-tour-details-title fw-600 mb-25">{{ $tour->title }}</h1>
+
+                        <!-- Duration Badge -->
+                        <div class="tp-tour-details-destination d-flex align-items-center flex-wrap gap-3 tp-tour-details-border pb-25 mb-35">
+                            <span class="tp-tour-details-destination-badge">{{ $tour->short_duration_badge }}</span>
+                            <span class="text-muted fw-500">{{ $tour->duration_text }}</span>
                         </div>
 
                         <!-- Key Info Specs -->
@@ -284,8 +269,20 @@
 
                             <ul class="list-unstyled mb-25 small text-muted">
                                 <li class="mb-2 d-flex justify-content-between"><span>Duration:</span><strong class="text-dark">{{ $tour->duration_text }}</strong></li>
-                                @if($tour->destination)
-                                    <li class="mb-2 d-flex justify-content-between"><span>Destination:</span><strong class="text-dark">{{ $tour->destination->name }}</strong></li>
+                                @php
+                                    $showDestinations = $tour->relationLoaded('destinations') && $tour->destinations->isNotEmpty()
+                                        ? $tour->destinations
+                                        : ($tour->destination ? collect([$tour->destination]) : collect());
+                                @endphp
+                                @if($showDestinations->isNotEmpty())
+                                    <li class="mb-2 pb-2 border-bottom">
+                                        <span class="d-block mb-1">Destinations:</span>
+                                        <div class="text-dark fw-semibold" style="line-height: 1.65;">
+                                            @foreach($showDestinations as $d)
+                                                <a href="{{ route('tours.destination', $d->slug) }}" class="text-decoration-none" style="color: #144230;">{{ $d->name }}</a>@if(!$loop->last)<span class="text-muted mx-1">&middot;</span>@endif
+                                            @endforeach
+                                        </div>
+                                    </li>
                                 @endif
                                 @if($tour->category)
                                     <li class="mb-2 d-flex justify-content-between"><span>Tour Category:</span><strong class="text-dark">{{ $tour->category->name }}</strong></li>
@@ -295,7 +292,106 @@
                                 @endif
                             </ul>
 
-                            <a href="{{ url('contact.html') }}" class="tp-btn tp-btn-xl w-100 text-center d-block">Inquire About This Tour</a>
+                            <!-- Tour Inquiry Form -->
+                            <div id="tourInquirySection" class="pt-3 border-top">
+                                <div class="mb-3">
+                                    <h4 class="fw-600 mb-1" style="font-size: 20px; color: #144230;">Inquire About This Tour</h4>
+                                    <p class="small text-muted mb-2">
+                                        Inquiring for: <strong class="text-dark">{{ $tour->title }}</strong>
+                                    </p>
+                                </div>
+
+                                @if(session('inquiry_success'))
+                                    <div class="alert alert-success small rounded-3 mb-3">{{ session('inquiry_success') }}</div>
+                                @endif
+
+                                <div id="inquiryAlertBox" class="alert d-none small rounded-3 mb-3" role="alert"></div>
+
+                                @if(!($isPreview ?? false))
+                                <form id="tourInquiryForm" method="POST" action="{{ route('tours.inquire', $tour->slug) }}" novalidate>
+                                    @csrf
+                                    {{-- Honeypot field for spam protection --}}
+                                    <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+                                        <label for="website_url">Website</label>
+                                        <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="inq_name" class="form-label small fw-semibold mb-1">Full Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="inq_name" name="name" value="{{ old('name') }}" required maxlength="160"
+                                               class="form-control @error('name') is-invalid @enderror" placeholder="Your full name">
+                                        <div class="invalid-feedback" data-error="name">@error('name'){{ $message }}@enderror</div>
+                                    </div>
+
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-sm-6">
+                                            <label for="inq_email" class="form-label small fw-semibold mb-1">Email Address <span class="text-danger">*</span></label>
+                                            <input type="email" id="inq_email" name="email" value="{{ old('email') }}" required maxlength="180"
+                                                   class="form-control @error('email') is-invalid @enderror" placeholder="you@example.com">
+                                            <div class="invalid-feedback" data-error="email">@error('email'){{ $message }}@enderror</div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label for="inq_phone" class="form-label small fw-semibold mb-1">Phone / WhatsApp <span class="text-danger">*</span></label>
+                                            <input type="text" id="inq_phone" name="phone" value="{{ old('phone') }}" required maxlength="50"
+                                                   class="form-control @error('phone') is-invalid @enderror" placeholder="+94 77 123 4567">
+                                            <div class="invalid-feedback" data-error="phone">@error('phone'){{ $message }}@enderror</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-sm-6">
+                                            <label for="inq_travel_date" class="form-label small fw-semibold mb-1">Preferred Travel Date</label>
+                                            <input type="date" id="inq_travel_date" name="travel_date" value="{{ old('travel_date') }}" min="{{ now()->format('Y-m-d') }}"
+                                                   class="form-control @error('travel_date') is-invalid @enderror">
+                                            <div class="invalid-feedback" data-error="travel_date">@error('travel_date'){{ $message }}@enderror</div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label for="inq_travellers" class="form-label small fw-semibold mb-1">No. of Travellers</label>
+                                            <input type="number" id="inq_travellers" name="travellers" value="{{ old('travellers') }}" min="1" max="100"
+                                                   class="form-control @error('travellers') is-invalid @enderror" placeholder="e.g. 2">
+                                            <div class="invalid-feedback" data-error="travellers">@error('travellers'){{ $message }}@enderror</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="inq_contact_method" class="form-label small fw-semibold mb-1">Preferred Contact Method <span class="text-danger">*</span></label>
+                                        <select id="inq_contact_method" name="contact_method" required class="form-select @error('contact_method') is-invalid @enderror">
+                                            @foreach(\App\Models\TourInquiry::CONTACT_METHODS as $key => $label)
+                                                <option value="{{ $key }}" {{ old('contact_method', 'whatsapp') === $key ? 'selected' : '' }}>{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="invalid-feedback" data-error="contact_method">@error('contact_method'){{ $message }}@enderror</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="inq_message" class="form-label small fw-semibold mb-1">Additional Message</label>
+                                        <textarea id="inq_message" name="message" rows="3" maxlength="2000"
+                                                  class="form-control @error('message') is-invalid @enderror"
+                                                  placeholder="Tell us about hotel preferences, airport pickup, children, or custom stops...">{{ old('message') }}</textarea>
+                                        <div class="invalid-feedback" data-error="message">@error('message'){{ $message }}@enderror</div>
+                                    </div>
+
+                                    <div class="form-check mb-3">
+                                        <input type="checkbox" id="inq_consent" name="consent" value="1" required
+                                               class="form-check-input @error('consent') is-invalid @enderror" {{ old('consent') ? 'checked' : '' }}>
+                                        <label for="inq_consent" class="form-check-label small text-muted">
+                                            I agree to be contacted by Senuka Tours regarding this tour inquiry. <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="invalid-feedback" data-error="consent">@error('consent'){{ $message }}@enderror</div>
+                                    </div>
+
+                                    <button type="submit" id="btnSubmitInquiry" class="senuka-view-tour-btn w-100 py-3" style="font-size: 15px;">
+                                        <span id="inquiryBtnText">Send Tour Inquiry</span>
+                                        <span id="inquiryBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                    </button>
+                                    <p class="text-center text-muted mt-2 mb-0" style="font-size: 12px;">
+                                        No payment required — submitting an inquiry is not a confirmed booking.
+                                    </p>
+                                </form>
+                                @else
+                                    <div class="alert alert-info small mb-0">Inquiry submission is disabled while viewing in Admin Preview Mode.</div>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -323,3 +419,79 @@
 </div>
 @endif
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('tourInquiryForm');
+    if (!form) return;
+
+    const btn = document.getElementById('btnSubmitInquiry');
+    const btnText = document.getElementById('inquiryBtnText');
+    const spinner = document.getElementById('inquiryBtnSpinner');
+    const alertBox = document.getElementById('inquiryAlertBox');
+    let submitting = false;
+
+    function clearErrors() {
+        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+        form.querySelectorAll('[data-error]').forEach(el => el.textContent = '');
+        alertBox.className = 'alert d-none small rounded-3 mb-3';
+        alertBox.textContent = '';
+    }
+
+    function showAlert(type, message) {
+        alertBox.className = `alert alert-${type} small rounded-3 mb-3`;
+        alertBox.textContent = message;
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (submitting) return;
+
+        clearErrors();
+        submitting = true;
+        btn.disabled = true;
+        btnText.textContent = 'Sending Inquiry...';
+        spinner.classList.remove('d-none');
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                body: new FormData(form),
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (response.ok && data.success) {
+                showAlert('success', data.message || 'Thank you! Your inquiry has been received.');
+                form.reset();
+            } else if (response.status === 422 && data.errors) {
+                Object.entries(data.errors).forEach(([field, messages]) => {
+                    const input = form.querySelector(`[name="${field}"]`);
+                    const errEl = form.querySelector(`[data-error="${field}"]`);
+                    if (input) input.classList.add('is-invalid');
+                    if (errEl) errEl.textContent = messages[0] || '';
+                });
+                showAlert('danger', 'Please review the highlighted fields and try again.');
+            } else if (response.status === 429) {
+                showAlert('warning', 'Too many inquiry attempts. Please wait a minute before trying again.');
+            } else {
+                showAlert('danger', data.message || 'Unable to submit your inquiry right now. Please try again.');
+            }
+        } catch (err) {
+            showAlert('danger', 'Network error while sending your inquiry. Please check your connection and try again.');
+        } finally {
+            submitting = false;
+            btn.disabled = false;
+            btnText.textContent = 'Send Tour Inquiry';
+            spinner.classList.add('d-none');
+        }
+    });
+});
+</script>
+@endpush

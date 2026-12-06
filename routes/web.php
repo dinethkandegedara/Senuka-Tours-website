@@ -10,9 +10,11 @@ use App\Http\Controllers\Admin\DestinationController as AdminDestinationControll
 use App\Http\Controllers\Admin\ModulePlaceholderController;
 use App\Http\Controllers\Admin\TourCategoryController as AdminTourCategoryController;
 use App\Http\Controllers\Admin\TourController as AdminTourController;
+use App\Http\Controllers\Admin\TourInquiryController as AdminTourInquiryController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\TourController;
+use App\Http\Controllers\TourInquiryController;
 use App\Models\BlogPost;
 use App\Models\Destination;
 use App\Models\Tour;
@@ -42,7 +44,11 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 Route::get('/tours/category/{slug}', [TourController::class, 'category'])->name('tours.category');
 Route::get('/tours/destination/{slug}', [TourController::class, 'destination'])->name('tours.destination');
+Route::post('/tours/{slug}/inquire', [TourInquiryController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('tours.inquire');
 Route::get('/tours/{slug}', [TourController::class, 'show'])->name('tours.show');
+Route::get('/destinations', [TourController::class, 'destinationsIndex'])->name('destinations.index');
 Route::get('/destinations/{slug}', [TourController::class, 'destinationDetails'])->name('destinations.show');
 
 // Legacy HTML template URL redirects for seamless navigation compatibility
@@ -60,12 +66,7 @@ Route::get('/tour-details-2.html', function () {
         ? redirect()->route('tours.show', $latest->slug)
         : redirect()->route('tours.index');
 });
-Route::get('/city-details.html', function () {
-    $dest = Destination::active()->orderBy('name')->first();
-    return $dest
-        ? redirect()->route('destinations.show', $dest->slug)
-        : redirect()->route('tours.index');
-});
+Route::get('/city-details.html', fn () => redirect()->route('destinations.index', [], 301));
 
 /*
 |--------------------------------------------------------------------------
@@ -167,6 +168,14 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
             Route::put('/{destination}', [AdminDestinationController::class, 'update'])->name('admin.tour-destinations.update');
             Route::delete('/{destination}', [AdminDestinationController::class, 'destroy'])->name('admin.tour-destinations.destroy');
         });
+    });
+
+    // Tour Inquiries Management (Protected strictly by manage_inquiries permission; Super Admin bypasses automatically)
+    Route::prefix('inquiries')->middleware(['module.permission:manage_inquiries'])->group(function () {
+        Route::get('/', [AdminTourInquiryController::class, 'index'])->name('admin.inquiries.index');
+        Route::get('/{inquiry}', [AdminTourInquiryController::class, 'show'])->name('admin.inquiries.show');
+        Route::put('/{inquiry}', [AdminTourInquiryController::class, 'update'])->name('admin.inquiries.update');
+        Route::delete('/{inquiry}', [AdminTourInquiryController::class, 'destroy'])->name('admin.inquiries.destroy');
     });
 
     // Permission-Protected Module Placeholders (Reserved for future phases)

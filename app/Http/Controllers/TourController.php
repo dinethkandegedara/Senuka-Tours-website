@@ -44,15 +44,36 @@ class TourController extends Controller
     }
 
     /**
+     * Public Destinations Grid Page (/destinations) — clicking any location filters tours for that location.
+     */
+    public function destinationsIndex(): View
+    {
+        $destinations = Destination::active()
+            ->withCount(['tours as published_tours_count' => fn (Builder $q) => $q->published()])
+            ->orderBy('name')
+            ->get();
+
+        return view('tours.destinations', [
+            'destinations' => $destinations,
+            'seoTitle' => 'Sri Lanka Destinations | Explore Tour Locations | Senuka Tours',
+            'metaDescription' => 'Browse iconic Sri Lanka travel destinations—Kandy, Sigiriya, Ella, Yala, Mirissa, Trincomalee, Nuwara Eliya, and more—and filter tours by location.',
+            'canonicalUrl' => route('destinations.index'),
+        ]);
+    }
+
+    /**
      * Dynamic Destination Details Page (/destinations/{slug}) displaying destination info & published tours.
      */
     public function destinationDetails(string $slug): View
     {
         $destination = Destination::active()->where('slug', $slug)->firstOrFail();
 
-        $tours = Tour::with(['category', 'destination'])
+        $tours = Tour::with(['category', 'destination', 'destinations'])
             ->published()
-            ->where('destination_id', $destination->id)
+            ->where(function (Builder $q) use ($destination) {
+                $q->where('destination_id', $destination->id)
+                    ->orWhereHas('destinations', fn (Builder $dq) => $dq->where('destinations.id', $destination->id));
+            })
             ->orderByDesc('is_featured')
             ->orderByDesc('published_at')
             ->get();
@@ -84,7 +105,7 @@ class TourController extends Controller
      */
     public function show(string $slug): View|RedirectResponse
     {
-        $tour = Tour::with(['category', 'destination', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs'])
+        $tour = Tour::with(['category', 'destination', 'destinations', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs'])
             ->published()
             ->where('slug', $slug)
             ->first();
@@ -141,7 +162,7 @@ class TourController extends Controller
             $globalMaxPrice = $globalMinPrice + 100000;
         }
 
-        $query = Tour::with(['category', 'destination', 'images'])
+        $query = Tour::with(['category', 'destination', 'destinations', 'images'])
             ->published();
 
         if ($activeCategory) {
@@ -151,9 +172,15 @@ class TourController extends Controller
         }
 
         if ($activeDestination) {
-            $query->where('destination_id', $activeDestination->id);
+            $query->where(function (Builder $q) use ($activeDestination) {
+                $q->where('destination_id', $activeDestination->id)
+                    ->orWhereHas('destinations', fn (Builder $dq) => $dq->where('destinations.id', $activeDestination->id));
+            });
         } elseif (!empty($selectedDestinations)) {
-            $query->whereHas('destination', fn (Builder $q) => $q->whereIn('slug', $selectedDestinations));
+            $query->where(function (Builder $q) use ($selectedDestinations) {
+                $q->whereHas('destination', fn (Builder $dq) => $dq->whereIn('slug', $selectedDestinations))
+                    ->orWhereHas('destinations', fn (Builder $dq) => $dq->whereIn('slug', $selectedDestinations));
+            });
         }
 
         if ($search !== '') {
@@ -161,7 +188,8 @@ class TourController extends Controller
                 $q->where('title', 'like', "%{$search}%")
                     ->orWhere('excerpt', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%")
-                    ->orWhereHas('destination', fn (Builder $dq) => $dq->where('name', 'like', "%{$search}%"));
+                    ->orWhereHas('destination', fn (Builder $dq) => $dq->where('name', 'like', "%{$search}%"))
+                    ->orWhereHas('destinations', fn (Builder $dq) => $dq->where('name', 'like', "%{$search}%"));
             });
         }
 

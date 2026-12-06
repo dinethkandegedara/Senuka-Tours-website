@@ -356,6 +356,21 @@ class TourSeeder extends Seeder
             ],
         ];
 
+        $multiDestinationsMap = [
+            'sri-lanka-cultural-heritage-tour' => ['kandy', 'sigiriya-dambulla', 'colombo'],
+            'ella-adventure-and-hiking-tour' => ['ella', 'nuwara-eliya'],
+            'yala-wildlife-safari-tour' => ['yala', 'mirissa-galle'],
+            'southern-beach-holiday' => ['mirissa-galle', 'colombo'],
+            'kandy-and-nuwara-eliya-scenic-tour' => ['nuwara-eliya', 'kandy'],
+            'knuckles-mountain-trekking-tour' => ['knuckles-range', 'kandy'],
+            'sigiriya-and-dambulla-heritage-tour' => ['sigiriya-dambulla', 'kandy'],
+            'trincomalee-coastal-escape' => ['trincomalee', 'sigiriya-dambulla'],
+            'sinharaja-rainforest-exploration' => ['sinharaja', 'mirissa-galle'],
+            'sri-lankan-food-and-culture-experience' => ['colombo'],
+            'colombo-city-exploration' => ['colombo'],
+            'complete-sri-lanka-highlights-tour' => ['sigiriya-dambulla', 'kandy', 'nuwara-eliya', 'ella', 'yala', 'mirissa-galle', 'colombo'],
+        ];
+
         foreach ($toursData as $index => $item) {
             $existing = Tour::withTrashed()->where('slug', $item['slug'])->first();
 
@@ -396,6 +411,11 @@ class TourSeeder extends Seeder
             } else {
                 $tour = Tour::create(array_merge(['slug' => $item['slug']], $attrs));
             }
+
+            // Sync multi-destinations pivot idempotently
+            $destSlugs = $multiDestinationsMap[$item['slug']] ?? [$item['destination']];
+            $syncDestIds = array_values(array_filter(array_map(fn ($s) => $destMap[$s] ?? null, $destSlugs)));
+            $tour->destinations()->sync($syncDestIds);
 
             // Sync relational child tables idempotently
             $tour->images()->delete();

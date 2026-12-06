@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
@@ -14,7 +15,13 @@ class Destination extends Model
 
     protected $fillable = ['name', 'slug', 'description', 'image', 'status'];
 
-    public function tours(): HasMany
+    public function tours(): BelongsToMany
+    {
+        return $this->belongsToMany(Tour::class, 'destination_tour', 'destination_id', 'tour_id')
+            ->withTimestamps();
+    }
+
+    public function primaryTours(): HasMany
     {
         return $this->hasMany(Tour::class, 'destination_id');
     }

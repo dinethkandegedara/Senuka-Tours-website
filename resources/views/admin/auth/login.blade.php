@@ -80,6 +80,20 @@
             margin-bottom: 6px;
         }
 
+        .form-control,
+        .form-select {
+            border: 1px solid #d1d5db !important;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .form-check-input {
+            border: 1px solid #cbd5e1 !important;
+        }
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(20, 66, 48, 0.10) !important;
+        }
+
         .input-group-custom {
             position: relative;
         }

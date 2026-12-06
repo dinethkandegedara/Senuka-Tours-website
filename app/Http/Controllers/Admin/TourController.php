@@ -128,9 +128,22 @@ class TourController extends Controller
                 ? $this->imageService->store($request->file('featured_image'), 'tours/featured')
                 : null;
 
+            $destinationIds = collect($validated['destination_ids'] ?? [])
+                ->filter()
+                ->map(fn ($id) => (int) $id)
+                ->unique()
+                ->values()
+                ->all();
+
+            if (empty($destinationIds) && !empty($validated['destination_id'])) {
+                $destinationIds = [(int) $validated['destination_id']];
+            }
+
+            $primaryDestinationId = $destinationIds[0] ?? ($validated['destination_id'] ?? null);
+
             $tour = Tour::create([
                 'category_id' => $validated['category_id'],
-                'destination_id' => $validated['destination_id'] ?? null,
+                'destination_id' => $primaryDestinationId,
                 'author_id' => $validated['author_id'] ?? Auth::id(),
                 'title' => $validated['title'],
                 'slug' => $slug,
@@ -163,6 +176,7 @@ class TourController extends Controller
                 'published_at' => $publishedAt,
             ]);
 
+            $tour->destinations()->sync($destinationIds);
             $this->syncGalleryImages($request, $tour);
             $this->syncItinerary($request, $tour);
             $this->syncSimpleList($tour, 'inclusions', $request->input('inclusions', []));
@@ -188,7 +202,7 @@ class TourController extends Controller
      */
     public function show(Tour $tour): View
     {
-        $tour->load(['category', 'destination', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
+        $tour->load(['category', 'destination', 'destinations', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
 
         return view('admin.tours.show', compact('tour'));
     }
@@ -198,7 +212,7 @@ class TourController extends Controller
      */
     public function edit(Tour $tour): View
     {
-        $tour->load(['itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
+        $tour->load(['destinations', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
         $categories = TourCategory::orderBy('name')->get();
         $destinations = Destination::orderBy('name')->get();
         $authors = User::where('status', 'active')
@@ -249,9 +263,22 @@ class TourController extends Controller
                 );
             }
 
+            $destinationIds = collect($validated['destination_ids'] ?? [])
+                ->filter()
+                ->map(fn ($id) => (int) $id)
+                ->unique()
+                ->values()
+                ->all();
+
+            if (empty($destinationIds) && !empty($validated['destination_id'])) {
+                $destinationIds = [(int) $validated['destination_id']];
+            }
+
+            $primaryDestinationId = $destinationIds[0] ?? ($validated['destination_id'] ?? null);
+
             $tour->update([
                 'category_id' => $validated['category_id'],
-                'destination_id' => $validated['destination_id'] ?? null,
+                'destination_id' => $primaryDestinationId,
                 'author_id' => $validated['author_id'] ?? $tour->author_id,
                 'title' => $validated['title'],
                 'slug' => $newSlug,
@@ -293,6 +320,7 @@ class TourController extends Controller
                 );
             }
 
+            $tour->destinations()->sync($destinationIds);
             $this->syncGalleryImages($request, $tour);
             $this->syncItinerary($request, $tour);
             $this->syncSimpleList($tour, 'inclusions', $request->input('inclusions', []));
@@ -427,6 +455,8 @@ class TourController extends Controller
             'description' => ['required', 'string'],
             'category_id' => ['required', 'integer', 'exists:tour_categories,id'],
             'destination_id' => ['nullable', 'integer', 'exists:destinations,id'],
+            'destination_ids' => ['nullable', 'array'],
+            'destination_ids.*' => ['integer', 'exists:destinations,id'],
             'author_id' => ['nullable', 'integer', 'exists:users,id'],
             'featured_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'remove_featured_image' => ['nullable', 'boolean'],

@@ -63,14 +63,24 @@
                     <tbody>
                         @forelse($destinations as $dest)
                             <tr>
-                                <td class="ps-4 fw-semibold text-dark">{{ $dest->name }}</td>
-                                <td><code>/destinations/{{ $dest->slug }}</code></td>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="{{ $dest->image_url ?: asset('assets/img/tour/01.jpg') }}" alt="{{ $dest->name }}" class="rounded-3 border object-fit-cover" style="width: 54px; height: 40px;">
+                                        <div>
+                                            <div class="fw-semibold text-dark">{{ $dest->name }}</div>
+                                            @if($dest->description)
+                                                <div class="text-muted fs-8 text-truncate" style="max-width: 220px;">{{ $dest->description }}</div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><code>/tours/destination/{{ $dest->slug }}</code></td>
                                 <td><span class="badge bg-light text-dark border">{{ $dest->tours_count }} ({{ $dest->published_tours_count }} live)</span></td>
                                 <td><span class="status-badge {{ $dest->isActive() ? 'status-active' : 'status-inactive' }}">{{ ucfirst($dest->status) }}</span></td>
                                 <td class="text-end pe-4">
                                     <div class="d-inline-flex gap-1">
                                         @if($dest->isActive())
-                                            <a href="{{ route('destinations.show', $dest->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fas fa-external-link-alt"></i></a>
+                                            <a href="{{ route('tours.destination', $dest->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="View filtered tours"><i class="fas fa-external-link-alt"></i></a>
                                         @endif
                                         <a href="{{ route('admin.tour-destinations.edit', $dest) }}" class="btn btn-sm btn-outline-primary"><i class="fas fa-pencil"></i></a>
                                         <form method="POST" action="{{ route('admin.tour-destinations.destroy', $dest) }}" class="d-inline" onsubmit="return confirm('Delete destination \'{{ addslashes($dest->name) }}\'?');">
