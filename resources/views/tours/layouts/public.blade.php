@@ -1,0 +1,301 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta http-equiv="x-ua-compatible" content="ie=edge">
+   <title>{{ $seoTitle ?? 'Sri Lanka Tours | Senuka Tours' }}</title>
+   <meta name="description" content="{{ $metaDescription ?? 'Explore curated Sri Lanka tour packages, cultural heritage circuits, wildlife safaris, hill-country treks, and coastal holidays with Senuka Tours.' }}">
+   @if(!empty($metaKeywords))
+   <meta name="keywords" content="{{ $metaKeywords }}">
+   @endif
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   @if(!empty($isPreview))
+   <meta name="robots" content="noindex, nofollow">
+   @else
+   <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
+   @endif
+
+   <!-- Open Graph -->
+   <meta property="og:site_name" content="Senuka Tours">
+   <meta property="og:type" content="{{ $ogType ?? 'website' }}">
+   <meta property="og:title" content="{{ $ogTitle ?? ($seoTitle ?? 'Sri Lanka Tours | Senuka Tours') }}">
+   <meta property="og:description" content="{{ $ogDescription ?? ($metaDescription ?? '') }}">
+   <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
+   <meta property="og:image" content="{{ $ogImage ?? asset('assets/img/tour/01.jpg') }}">
+
+   <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/img/logo/favicon.png') }}">
+
+   <!-- CSS here -->
+   <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/swiper-bundle.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/magnific-popup.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/font-awesome-pro.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/daterangepicker.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
+   @stack('styles')
+</head>
+
+<body>
+   @if(!empty($isPreview))
+   <div style="background: #144230; color: #fff; padding: 10px 20px; font-size: 14px; position: sticky; top: 0; z-index: 9999; border-bottom: 3px solid #D2912A;">
+      <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+         <div>
+            <strong><i class="fas fa-eye me-1"></i> Administrator Tour Preview Mode</strong>
+            <span class="ms-2 badge bg-warning text-dark">Status: {{ ucfirst($tour->display_status ?? 'Draft') }}</span>
+            <span class="ms-2 opacity-75 d-none d-md-inline">Draft and scheduled tours remain hidden from public visitors.</span>
+         </div>
+         <div class="d-flex gap-2">
+            @if(!empty($tour?->id))
+               <a href="{{ route('admin.tours.edit', $tour) }}" class="btn btn-sm btn-light fw-semibold py-1 px-3">Back to Editor</a>
+            @endif
+            <a href="{{ route('admin.tours.index') }}" class="btn btn-sm btn-outline-light py-1 px-3">All Tours</a>
+         </div>
+      </div>
+   </div>
+   @endif
+
+   <!-- preloader-here start -->
+   <div id="loading">
+      <div class="loader">
+         <div class="plane">
+            <img src="{{ asset('assets/img/preloader/fly.png') }}" class="plane-img" alt="Loading">
+         </div>
+         <div class="earth-wrapper">
+            <div class="earth"></div>
+         </div>
+      </div>
+   </div>
+   <!-- preloader-here end -->
+
+   <!-- back to top start -->
+   <div class="back-to-top-wrapper">
+      <button id="back_to_top" type="button" class="back-to-top-btn">
+         <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 6L6 1L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+         </svg>
+      </button>
+   </div>
+   <!-- back to top end -->
+
+   <!-- tp-offcanvas start -->
+   <div class="tp-offcanvas">
+      <div class="tp-offcanvas-header mb-30">
+         <div class="tp-offcanvas-logo">
+            <a href="{{ url('index.html') }}"><img width="108" src="{{ asset('assets/img/logo/logo.png') }}" alt="Senuka Tours"></a>
+         </div>
+         <div class="tp-offcanvas-close">
+            <button class="tp-offcanvas-close-button"><i class="fal fa-times"></i></button>
+         </div>
+      </div>
+      <div class="tp-header-search p-relative mb-30">
+         <form action="{{ route('tours.index') }}" method="GET">
+            <input class="tp-input" type="text" name="search" value="{{ request('search') }}" placeholder="Search Sri Lanka tours...">
+            <button class="tp-header-search-btn" type="submit">
+               <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.64267 10.7857C8.48288 10.7857 10.7853 8.48318 10.7853 5.64286C10.7853 2.80254 8.48288 0.5 5.64267 0.5C2.80245 0.5 0.5 2.80254 0.5 5.64286C0.5 8.48318 2.80245 10.7857 5.64267 10.7857Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M12.5 12.5L9.92871 9.92857" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+               </svg>
+            </button>
+         </form>
+      </div>
+      <div class="tp-offcanvas-menu mb-50">
+         <nav>
+            <ul>
+               <li><a href="{{ url('index.html') }}">Home</a></li>
+               <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
+               <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ url('city-details.html') }}">Destinations</a></li>
+               <li><a href="{{ url('about.html') }}">About Us</a></li>
+               <li><a href="{{ route('blog.index') }}">Blog</a></li>
+               <li><a href="{{ url('contact.html') }}">Contact</a></li>
+            </ul>
+         </nav>
+      </div>
+      <div class="tp-offcanvas-info mb-50">
+         <h3 class="tp-offcanvas-title">Information</h3>
+         <span><a href="tel:(406)555-0120">(406) 555-0120</a></span>
+         <span><a href="mailto:hello@senukatours.com">hello@senukatours.com</a></span>
+         <span><a href="{{ url('contact.html') }}">Colombo, Sri Lanka</a></span>
+      </div>
+   </div>
+   <div class="tp-offcanvas-overlay"></div>
+   <!-- tp-offcanvas end -->
+
+   @yield('before_header')
+
+   <header class="tp-header-height">
+      <div id="header-sticky" class="tp-header-blur tp-header-area {{ $headerExtraClass ?? '' }} tp-header-lg-ptb">
+         <div class="container">
+            <div class="row align-items-center">
+               <div class="col-xl-7 col-6">
+                  <div class="tp-header-left d-flex align-items-center">
+                     <div class="tp-header-logo mr-60">
+                        <a href="{{ url('index.html') }}">
+                           <img width="115" src="{{ asset('assets/img/logo/logo.png') }}" alt="Senuka Tours">
+                        </a>
+                     </div>
+                     <div class="tp-main-menu tp-menu-dropdown d-none d-xl-block">
+                        <nav class="tp-mobile-menu-active">
+                           <ul>
+                              <li><a href="{{ url('index.html') }}">Home</a></li>
+                              <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
+                              <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ url('city-details.html') }}">Destinations</a></li>
+                              <li><a href="{{ url('about.html') }}">About Us</a></li>
+                              <li><a href="{{ route('blog.index') }}">Blog</a></li>
+                              <li><a href="{{ url('contact.html') }}">Contact</a></li>
+                           </ul>
+                        </nav>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-xl-5 col-6">
+                  <div class="tp-header-option d-flex align-items-center justify-content-end">
+                     <div class="tp-header-search p-relative d-none d-xl-block">
+                        <form action="{{ route('tours.index') }}" method="GET">
+                           @if(empty(request('search')))
+                           <div class="tp-header-typing-wrap">
+                              <span class="typed-text"></span>
+                              <div class="typed-strings d-none">
+                                 <span>Kandy</span>
+                                 <span>Ella</span>
+                                 <span>Yala Safari</span>
+                                 <span>Sigiriya</span>
+                                 <span>Mirissa</span>
+                                 <span>Trincomalee</span>
+                              </div>
+                           </div>
+                           @endif
+                           <input class="tp-input" type="text" name="search" value="{{ request('search') }}" placeholder="Search for">
+                           <button class="tp-header-search-btn" type="submit">
+                              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                 <path d="M5.64267 10.7857C8.48288 10.7857 10.7853 8.48318 10.7853 5.64286C10.7853 2.80254 8.48288 0.5 5.64267 0.5C2.80245 0.5 0.5 2.80254 0.5 5.64286C0.5 8.48318 2.80245 10.7857 5.64267 10.7857Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                                 <path d="M12.5 12.5L9.92871 9.92857" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+                           </button>
+                        </form>
+                     </div>
+                     <div class="tp-header-contact ml-10 d-none d-sm-block">
+                        <a href="tel:(406)555-0120">(406) 555-0120</a>
+                     </div>
+                     <div class="tp-header-toogle-wrapper d-xl-none ml-10">
+                        <button class="tp-header-toogle">
+                           <span></span>
+                           <span></span>
+                        </button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </header>
+
+   <main>
+      @yield('content')
+   </main>
+
+   <footer>
+      <div class="tp-footer-area tp-footer-two z-index-2">
+         <div class="container">
+            <div class="tp-footer-widget-wrap pt-95 pb-70">
+               <div class="row">
+                  <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-6 col-sm-6">
+                     <div class="tp-footer-widget tp-footer-col-1 mb-30">
+                        <div class="tp-footer-logo mb-20">
+                           <a href="{{ url('index.html') }}">
+                              <img width="112" src="{{ asset('assets/img/logo/logo.png') }}" alt="Senuka Tours">
+                           </a>
+                        </div>
+                        <p class="tp-footer-dec">Curated Sri Lanka cultural, wildlife, hill-country, and coastal tours crafted by local specialists.</p>
+                     </div>
+                  </div>
+                  <div class="col-xxl-2 col-xl-2 col-lg-4 col-md-6 col-sm-6">
+                     <div class="tp-footer-widget tp-footer-col-2 mb-30">
+                        <h3 class="tp-footer-widget-title fw-600 mb-15">Company</h3>
+                        <div class="tp-footer-widget-menu">
+                           <ul>
+                              <li><a href="{{ url('about.html') }}">About Us</a></li>
+                              <li><a href="{{ route('tours.index') }}">Tours</a></li>
+                              <li><a href="{{ route('blog.index') }}">Blog</a></li>
+                              <li><a href="{{ url('contact.html') }}">Contact</a></li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xxl-2 col-xl-2 col-lg-4 col-md-4 col-sm-6">
+                     <div class="tp-footer-widget tp-footer-col-3 mb-30">
+                        <h3 class="tp-footer-widget-title fw-600 mb-15">Useful Links</h3>
+                        <div class="tp-footer-widget-menu">
+                           <ul>
+                              <li><a href="{{ url('privacy-policy.html') }}">Privacy Policy</a></li>
+                              <li><a href="{{ url('faq.html') }}">FAQ</a></li>
+                              <li><a href="{{ url('contact.html') }}">Contact Us</a></li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xxl-3 col-xl-2 col-lg-4 col-md-4 col-sm-6">
+                     <div class="tp-footer-widget tp-footer-col-4 mb-30">
+                        <h3 class="tp-footer-widget-title fw-600 mb-15">Services</h3>
+                        <div class="tp-footer-widget-menu">
+                           <ul>
+                              <li><a href="{{ route('tours.index') }}">Tour Packages</a></li>
+                              <li><a href="{{ route('blog.index') }}">Travel Guides & Tips</a></li>
+                              <li><a href="{{ url('city-details.html') }}">Destinations</a></li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xxl-2 col-xl-3 col-lg-4 col-md-4 col-sm-6">
+                     <div class="tp-footer-widget tp-footer-col-5 mb-30">
+                        <h3 class="tp-footer-widget-title fw-600 mb-15">Contact</h3>
+                        <div class="tp-footer-contact">
+                           <a href="{{ url('contact.html') }}" class="location mb-20 d-inline-block">Colombo, Sri Lanka</a>
+                           <span class="support d-block mb-10">Support :</span>
+                           <a href="tel:+(704)555-0127" class="phone">+(704) 555-0127</a>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <div class="tp-copyright-wrap pt-25 pb-15">
+               <div class="row align-items-center">
+                  <div class="col-lg-5">
+                     <div class="tp-copyright-text">
+                        <p class="tp-ff-inter mb-5">{{ date('Y') }} <a href="{{ url('index.html') }}">Senuka Tours</a> © All rights reserved</p>
+                     </div>
+                  </div>
+                  <div class="col-lg-7">
+                     <div class="tp-copyright-payment d-flex flex-wrap align-items-center justify-content-lg-end">
+                        <p class="fw-600 mb-5">Payment Channels :</p>
+                        <a href="#"><img src="{{ asset('assets/img/footer/payment.png') }}" alt="Payments"></a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </footer>
+
+   <!-- JS here -->
+   <script src="{{ asset('assets/js/vendor/jquery.js') }}"></script>
+   <script src="{{ asset('assets/js/bootstrap-bundle.js') }}"></script>
+   <script src="{{ asset('assets/js/swiper-bundle.js') }}"></script>
+   <script src="{{ asset('assets/js/magnific-popup.js') }}"></script>
+   <script src="{{ asset('assets/js/nice-select.js') }}"></script>
+   <script src="{{ asset('assets/js/purecounter.js') }}"></script>
+   <script src="{{ asset('assets/js/moment.min.js') }}"></script>
+   <script src="{{ asset('assets/js/daterangepicker.js') }}"></script>
+   <script src="{{ asset('assets/js/btnloadmore.js') }}"></script>
+   <script src="{{ asset('assets/js/typed.js') }}"></script>
+   <script src="{{ asset('assets/js/wow.min.js') }}"></script>
+   <script src="{{ asset('assets/js/ajax-form.js') }}"></script>
+   <script src="{{ asset('assets/js/slider-init.js') }}"></script>
+   <script src="{{ asset('assets/js/main.js') }}"></script>
+   @stack('scripts')
+</body>
+
+</html>

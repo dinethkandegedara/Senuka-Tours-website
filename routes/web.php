@@ -6,10 +6,16 @@ use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryContro
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
 use App\Http\Controllers\Admin\BlogTagController as AdminBlogTagController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
 use App\Http\Controllers\Admin\ModulePlaceholderController;
+use App\Http\Controllers\Admin\TourCategoryController as AdminTourCategoryController;
+use App\Http\Controllers\Admin\TourController as AdminTourController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\TourController;
 use App\Models\BlogPost;
+use App\Models\Destination;
+use App\Models\Tour;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -32,6 +38,13 @@ Route::get('/blog/category/{slug}', [BlogController::class, 'category'])->name('
 Route::get('/blog/tag/{slug}', [BlogController::class, 'tag'])->name('blog.tag');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
+// Dynamic Public Tour & Destination Routes (ordered before {slug} to prevent conflicts)
+Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
+Route::get('/tours/category/{slug}', [TourController::class, 'category'])->name('tours.category');
+Route::get('/tours/destination/{slug}', [TourController::class, 'destination'])->name('tours.destination');
+Route::get('/tours/{slug}', [TourController::class, 'show'])->name('tours.show');
+Route::get('/destinations/{slug}', [TourController::class, 'destinationDetails'])->name('destinations.show');
+
 // Legacy HTML template URL redirects for seamless navigation compatibility
 Route::get('/blog.html', fn () => redirect()->route('blog.index', [], 301));
 Route::get('/blog-details.html', function () {
@@ -39,6 +52,19 @@ Route::get('/blog-details.html', function () {
     return $latest
         ? redirect()->route('blog.show', $latest->slug)
         : redirect()->route('blog.index');
+});
+Route::get('/tour-grid-sidebar.html', fn () => redirect()->route('tours.index', [], 301));
+Route::get('/tour-details-2.html', function () {
+    $latest = Tour::published()->orderByDesc('published_at')->first();
+    return $latest
+        ? redirect()->route('tours.show', $latest->slug)
+        : redirect()->route('tours.index');
+});
+Route::get('/city-details.html', function () {
+    $dest = Destination::active()->orderBy('name')->first();
+    return $dest
+        ? redirect()->route('destinations.show', $dest->slug)
+        : redirect()->route('tours.index');
 });
 
 /*
@@ -109,11 +135,41 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
         Route::get('/posts/{post}/preview', [AdminBlogPostController::class, 'preview'])->name('admin.blog.preview');
     });
 
-    // Permission-Protected Module Placeholders (Reserved for future phases)
-    Route::get('tours', [ModulePlaceholderController::class, 'tours'])
-        ->middleware('module.permission:manage_tours')
-        ->name('admin.modules.tours');
+    // Tour Management System (Protected by manage_tours permission; Super Admin bypasses automatically)
+    Route::middleware(['module.permission:manage_tours'])->group(function () {
+        Route::prefix('tours')->group(function () {
+            Route::get('/', [AdminTourController::class, 'index'])->name('admin.tours.index');
+            Route::get('/slug-generate', [AdminTourController::class, 'generateSlug'])->name('admin.tours.slug');
+            Route::post('/upload-image', [AdminTourController::class, 'uploadEditorImage'])->name('admin.tours.upload-image');
+            Route::get('/create', [AdminTourController::class, 'create'])->name('admin.tours.create');
+            Route::post('/', [AdminTourController::class, 'store'])->name('admin.tours.store');
+            Route::get('/{tour}', [AdminTourController::class, 'show'])->name('admin.tours.show');
+            Route::get('/{tour}/edit', [AdminTourController::class, 'edit'])->name('admin.tours.edit');
+            Route::put('/{tour}', [AdminTourController::class, 'update'])->name('admin.tours.update');
+            Route::patch('/{tour}/toggle-publish', [AdminTourController::class, 'togglePublish'])->name('admin.tours.toggle-publish');
+            Route::delete('/{tour}', [AdminTourController::class, 'destroy'])->name('admin.tours.destroy');
+            Route::get('/{tour}/preview', [AdminTourController::class, 'preview'])->name('admin.tours.preview');
+        });
 
+        Route::prefix('tour-categories')->group(function () {
+            Route::get('/', [AdminTourCategoryController::class, 'index'])->name('admin.tour-categories.index');
+            Route::get('/create', [AdminTourCategoryController::class, 'create'])->name('admin.tour-categories.create');
+            Route::post('/', [AdminTourCategoryController::class, 'store'])->name('admin.tour-categories.store');
+            Route::get('/{category}/edit', [AdminTourCategoryController::class, 'edit'])->name('admin.tour-categories.edit');
+            Route::put('/{category}', [AdminTourCategoryController::class, 'update'])->name('admin.tour-categories.update');
+            Route::delete('/{category}', [AdminTourCategoryController::class, 'destroy'])->name('admin.tour-categories.destroy');
+        });
+
+        Route::prefix('tour-destinations')->group(function () {
+            Route::get('/', [AdminDestinationController::class, 'index'])->name('admin.tour-destinations.index');
+            Route::post('/', [AdminDestinationController::class, 'store'])->name('admin.tour-destinations.store');
+            Route::get('/{destination}/edit', [AdminDestinationController::class, 'edit'])->name('admin.tour-destinations.edit');
+            Route::put('/{destination}', [AdminDestinationController::class, 'update'])->name('admin.tour-destinations.update');
+            Route::delete('/{destination}', [AdminDestinationController::class, 'destroy'])->name('admin.tour-destinations.destroy');
+        });
+    });
+
+    // Permission-Protected Module Placeholders (Reserved for future phases)
     Route::get('testimonials', [ModulePlaceholderController::class, 'testimonials'])
         ->middleware('module.permission:manage_testimonials')
         ->name('admin.modules.testimonials');

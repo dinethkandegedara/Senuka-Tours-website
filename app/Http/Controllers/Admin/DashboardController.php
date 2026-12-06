@@ -41,7 +41,7 @@ class DashboardController extends Controller
                 'description' => 'Manage tour packages, itineraries, pricing, and locations.',
                 'slug' => 'manage_tours',
                 'icon' => 'fas fa-map-marked-alt',
-                'route' => route('admin.modules.tours'),
+                'route' => route('admin.tours.index'),
             ];
         }
 

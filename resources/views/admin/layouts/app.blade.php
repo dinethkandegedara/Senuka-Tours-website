@@ -339,9 +339,25 @@
             <div class="sidebar-section-label">Management Modules</div>
 
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_tours'))
-                <a href="{{ route('admin.modules.tours') }}" class="nav-link-admin {{ request()->routeIs('admin.modules.tours') ? 'active' : '' }}">
+                <a href="{{ route('admin.tours.index') }}" class="nav-link-admin {{ request()->routeIs('admin.tours.*', 'admin.tour-categories.*', 'admin.tour-destinations.*') ? 'active' : '' }}">
                     <i class="fas fa-map-marked-alt"></i> Tour Management
                 </a>
+                @if(request()->routeIs('admin.tours.*', 'admin.tour-categories.*', 'admin.tour-destinations.*'))
+                    <div class="ps-4 mb-2">
+                        <a href="{{ route('admin.tours.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.tours.index') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-list-ul fs-8"></i> All Tours
+                        </a>
+                        <a href="{{ route('admin.tours.create') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.tours.create') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-plus-circle fs-8"></i> Add New Tour
+                        </a>
+                        <a href="{{ route('admin.tour-categories.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.tour-categories.*') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-folder-tree fs-8"></i> Tour Categories
+                        </a>
+                        <a href="{{ route('admin.tour-destinations.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.tour-destinations.*') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-location-dot fs-8"></i> Destinations
+                        </a>
+                    </div>
+                @endif
             @endif
 
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_blog'))

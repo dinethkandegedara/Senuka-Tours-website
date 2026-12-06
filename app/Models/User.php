@@ -90,6 +90,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Tours authored by this user.
+     */
+    public function tours(): HasMany
+    {
+        return $this->hasMany(Tour::class, 'author_id');
+    }
+
+    /**
      * Assign permissions by slugs or IDs
      */
     public function syncPermissionSlugs(array $slugs): void
