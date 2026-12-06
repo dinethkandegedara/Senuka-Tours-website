@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html class="no-js" lang="zxx">
 
 <head>
@@ -20,7 +20,7 @@
    <link rel="stylesheet" href="assets/css/range-slider.css">
    <link rel="stylesheet" href="assets/css/animate.css">
    <link rel="stylesheet" href="assets/css/spacing.css">
-   <link rel="stylesheet" href="assets/css/main.css">
+   <link rel="stylesheet" href="assets/css/main.css?v=3">
    <style>
       /* Senuka Tours — Home Tour Cards & Button Consistency */
       .tp-tour-item.senuka-tour-card {
@@ -30,13 +30,15 @@
          margin-bottom: 30px !important;
          background: #ffffff;
          border-radius: 16px;
-         border: 1px solid #eef1f0;
+         border: 1px solid #cbd5e1 !important;
+         box-shadow: 0 6px 22px rgba(15, 23, 42, 0.09) !important;
          overflow: hidden;
-         transition: transform 0.25s ease, box-shadow 0.25s ease;
+         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       }
       .tp-tour-item.senuka-tour-card:hover {
          transform: translateY(-4px);
-         box-shadow: 0 14px 32px rgba(20, 66, 48, 0.10);
+         border-color: #94a3b8 !important;
+         box-shadow: 0 16px 36px rgba(20, 66, 48, 0.16) !important;
       }
       .tp-tour-item.senuka-tour-card .tp-tour-content {
          display: flex;
@@ -238,7 +240,40 @@
          flex-shrink: 0;
          min-width: 34px;
       }
-      /* Uniform Blog Card Image Height */
+      /* Uniform Blog Card Image Height, Border, Shadow & Excerpt */
+      .tp-blog-5-item.senuka-blog-card {
+         background: #ffffff;
+         border: 1px solid #cbd5e1 !important;
+         border-radius: 16px;
+         padding: 14px 14px 18px;
+         box-shadow: 0 6px 22px rgba(15, 23, 42, 0.09) !important;
+         height: calc(100% - 30px);
+         margin-bottom: 30px !important;
+         display: flex;
+         flex-direction: column;
+         transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      }
+      .tp-blog-5-item.senuka-blog-card:hover {
+         transform: translateY(-4px);
+         border-color: #94a3b8 !important;
+         box-shadow: 0 16px 34px rgba(20, 66, 48, 0.14) !important;
+      }
+      .tp-blog-5-item.senuka-blog-card .tp-blog-5-content {
+         display: flex;
+         flex-direction: column;
+         flex: 1 1 auto;
+         padding: 0 4px;
+      }
+      .tp-blog-5-excerpt {
+         font-size: 13.5px;
+         line-height: 1.6;
+         color: #64748b;
+         margin: 8px 0 14px;
+         display: -webkit-box;
+         -webkit-line-clamp: 3;
+         -webkit-box-orient: vertical;
+         overflow: hidden;
+      }
       .tp-blog-5-thumb {
          border-radius: 14px;
          overflow: hidden;
@@ -260,6 +295,37 @@
          overflow: hidden;
          min-height: 2.75em;
          line-height: 1.38;
+      }
+      /* Keep home header fully visible on one crisp line above hero */
+      header.tp-header-height {
+         height: auto !important;
+         position: relative;
+         z-index: 999;
+      }
+      #header-sticky.tp-header-5 {
+         position: relative;
+         z-index: 999;
+         background: #ffffff;
+         padding-top: 16px;
+         padding-bottom: 16px;
+      }
+      #header-sticky.tp-header-5.header-sticky {
+         position: fixed;
+      }
+      .tp-header-5 .tp-main-menu ul {
+         display: flex;
+         align-items: center;
+         flex-wrap: nowrap;
+         gap: 24px;
+         margin: 0;
+         padding: 0;
+      }
+      .tp-header-5 .tp-main-menu ul li {
+         margin: 0 !important;
+      }
+      .tp-header-5 .tp-main-menu ul li a {
+         white-space: nowrap;
+         padding: 10px 0 !important;
       }
    </style>
 </head>
@@ -382,44 +448,44 @@
       <div id="header-sticky" class="tp-header-area tp-header-lg-ptb tp-header-5 tp-header-blur">
          <div class="container">
             <div class="row align-items-center">
-               <div class="col-xl-7 col-6">
+               <div class="col-xl-8 col-6">
                   <div class="tp-header-left d-flex align-items-center">
-                     <div class="tp-header-logo mr-60">
-                        <a href="index.html">
-                           <img width="115" src="assets/img/logo/logo.png" alt="">
+                     <div class="tp-header-logo mr-35">
+                        <a href="{{ route('home') }}">
+                           <img width="115" src="assets/img/logo/logo.png" alt="Senuka Tours">
                         </a>
                      </div>
                      <div class="tp-main-menu tp-menu-dropdown d-none d-xl-block">
                         <nav class="tp-mobile-menu-active">
-<ul>
-                               <li class="active"><a href="index.html">Home</a></li>
-                               <li><a href="tours">Tours</a></li>
-                               <li><a href="destination.html">Destinations</a></li>
-               <li><a href="activities.html">Activities</a></li>
-                               <li><a href="about.html">About Us</a></li>
-                               <li><a href="blog">Blog</a></li>
-                               <li><a href="contact.html">Contact</a></li>
-                            </ul>
-                         </nav>
+                           <ul>
+                              <li class="active"><a href="{{ route('home') }}">Home</a></li>
+                              <li><a href="{{ route('tours.index') }}">Tours</a></li>
+                              <li><a href="{{ url('destination.html') }}">Destinations</a></li>
+                              <li><a href="{{ url('activities.html') }}">Activities</a></li>
+                              <li><a href="{{ url('about.html') }}">About Us</a></li>
+                              <li><a href="{{ route('blog.index') }}">Blog</a></li>
+                              <li><a href="{{ url('contact.html') }}">Contact</a></li>
+                           </ul>
+                        </nav>
                      </div>
                   </div>
                </div>
-               <div class="col-xl-5 col-6">
+               <div class="col-xl-4 col-6">
                   <div class="tp-header-option d-flex align-items-center justify-content-end">
                      <div class="tp-header-search p-relative d-none d-xl-block">
-                        <form action="#">
+                        <form action="{{ route('tours.index') }}" method="GET">
                            <div class="tp-header-typing-wrap">
                               <span class="typed-text"></span>
                               <div class="typed-strings d-none">
-                                 <span>Singapore</span>
-                                 <span>Maldives</span>
-                                 <span>Dubai</span>
-                                 <span>Thailand</span>
-                                 <span>Vietnam</span>
-                                 <span>Kashmir</span>
+                                 <span>Kandy</span>
+                                 <span>Ella</span>
+                                 <span>Yala Safari</span>
+                                 <span>Sigiriya</span>
+                                 <span>Mirissa</span>
+                                 <span>Trincomalee</span>
                               </div>
                            </div>
-                           <input class="tp-input" type="text" placeholder="Search for">
+                           <input class="tp-input" type="text" name="search" placeholder="Search for">
                            <button class="tp-header-search-btn" type="submit">
                               <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                                  <path d="M5.64267 10.7857C8.48288 10.7857 10.7853 8.48318 10.7853 5.64286C10.7853 2.80254 8.48288 0.5 5.64267 0.5C2.80245 0.5 0.5 2.80254 0.5 5.64286C0.5 8.48318 2.80245 10.7857 5.64267 10.7857Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
@@ -1004,99 +1070,61 @@
 
       
 
-      <!-- tp-destination-area-start -->
-      <div class="tp-destination-area tp-tour-ptb pt-130 pb-120 p-relative z-index-2">
-         <div class="swiper tp-destination-7-slider mb-15 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".5s">
+      <!-- tp-activities-carousel-start -->
+      <div class="tp-destination-area tp-tour-ptb pt-110 pb-100 p-relative z-index-2">
+         <div class="container mb-35">
+            <div class="row align-items-end">
+               <div class="col-lg-8">
+                  <span class="tp-section-two-subtitle d-inline-block mb-10" style="color: #D2912A;">Things To Do in Sri Lanka</span>
+                  <h2 class="tp-section-title fw-600 mb-0">Explore By Activity</h2>
+               </div>
+               <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                  <a href="{{ url('activities.html') }}" class="tp-btn-solid">
+                     View All Activities
+                     <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.89648 5.06116H0.749851" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M6.16925 9.37216C6.16925 9.37216 10.2344 6.19706 10.2344 5.06102C10.2344 3.92499 6.16918 0.75 6.16918 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                     </svg>
+                  </a>
+               </div>
+            </div>
+         </div>
+         <div class="swiper tp-destination-7-slider mb-15 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".35s">
             <div class="swiper-wrapper slide-transtion">
-               <div class="swiper-slide">
-                  <div class="tp-tour-dayfilter-item tp-destination-7-item p-relative mb-30">
-                     <div class="tp-destination-one-thumb tp-tour-dayfilter-thumb p-relative fix">
-                        <img class="w-100" src="assets/img/destination/saven/thumb.jpg" alt="">
-                        <div class="tp-destination-one-content tp-destination-content">
-                           <div class="tp-destination-one-left">
-                              <h2 class="tp-destination-title common-underline mb-0"><a href="#">Urban Explore</a></h2>
+               @foreach($topActivities as $activity)
+                  <div class="swiper-slide">
+                     <div class="tp-tour-dayfilter-item tp-destination-7-item p-relative mb-30">
+                        <div class="tp-destination-one-thumb tp-tour-dayfilter-thumb p-relative fix" style="border-radius: 16px; overflow: hidden;">
+                           <img class="w-100" src="{{ $activity->image_url ?: asset('assets/img/tour/02.jpg') }}" alt="{{ $activity->name }}" style="height: 430px; object-fit: cover;">
+                           <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,30,22,0.05) 40%, rgba(10,30,22,0.82) 100%); pointer-events: none;"></div>
+                           <div class="tp-destination-one-content tp-destination-content" style="z-index: 2;">
+                              <div class="tp-destination-one-left">
+                                 <span class="d-block small mb-1" style="color: #f6c976; font-weight: 600;">
+                                    {{ $activity->published_tours_count }} {{ \Illuminate\Support\Str::plural('Tour', $activity->published_tours_count) }}
+                                 </span>
+                                 <h2 class="tp-destination-title common-underline mb-0">
+                                    <a href="{{ route('tours.activity', $activity->slug) }}">{{ $activity->name }}</a>
+                                 </h2>
+                              </div>
                            </div>
-                        </div>
-                        <div class="tp-bounce">
-                           <a href="#" class="tp-destination-two-btn">
-                              <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                 <path d="M11.4922 5.8927H0.900117" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                 <path d="M7.17626 10.8854C7.17626 10.8854 11.8838 7.20828 11.8838 5.89264C11.8838 4.57699 7.17618 0.900024 7.17618 0.900024" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                              </svg>
-                              <span></span>
-                           </a>
+                           <div class="tp-bounce" style="z-index: 2;">
+                              <a href="{{ route('tours.activity', $activity->slug) }}" class="tp-destination-two-btn" aria-label="Explore {{ $activity->name }}">
+                                 <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M11.4922 5.8927H0.900117" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M7.17626 10.8854C7.17626 10.8854 11.8838 7.20828 11.8838 5.89264C11.8838 4.57699 7.17618 0.900024 7.17618 0.900024" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                 </svg>
+                                 <span></span>
+                              </a>
+                           </div>
                         </div>
                      </div>
                   </div>
-               </div>
-               <div class="swiper-slide">
-                  <div class="tp-tour-dayfilter-item tp-destination-7-item p-relative mb-30">
-                     <div class="tp-destination-one-thumb tp-tour-dayfilter-thumb p-relative fix">
-                        <img class="w-100" src="assets/img/destination/saven/thumb-2.jpg" alt="">
-                        <div class="tp-destination-one-content tp-destination-content">
-                           <div class="tp-destination-one-left">
-                              <h2 class="tp-destination-title common-underline mb-0"><a href="#">City Highlights</a></h2>
-                           </div>
-                        </div>
-                        <div class="tp-bounce">
-                           <a href="#" class="tp-destination-two-btn">
-                              <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                 <path d="M11.4922 5.8927H0.900117" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                 <path d="M7.17626 10.8854C7.17626 10.8854 11.8838 7.20828 11.8838 5.89264C11.8838 4.57699 7.17618 0.900024 7.17618 0.900024" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                              </svg>
-                              <span></span>
-                           </a>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <div class="swiper-slide">
-                  <div class="tp-tour-dayfilter-item tp-destination-7-item p-relative mb-30">
-                     <div class="tp-destination-one-thumb tp-tour-dayfilter-thumb p-relative fix">
-                        <img class="w-100" src="assets/img/destination/saven/thumb-3.jpg" alt="">
-                        <div class="tp-destination-one-content tp-destination-content">
-                           <div class="tp-destination-one-left">
-                              <h2 class="tp-destination-title common-underline mb-0"><a href="#">Historic Streets</a></h2>
-                           </div>
-                        </div>
-                        <div class="tp-bounce">
-                           <a href="#" class="tp-destination-two-btn">
-                              <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                 <path d="M11.4922 5.8927H0.900117" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                 <path d="M7.17626 10.8854C7.17626 10.8854 11.8838 7.20828 11.8838 5.89264C11.8838 4.57699 7.17618 0.900024 7.17618 0.900024" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                              </svg>
-                              <span></span>
-                           </a>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <div class="swiper-slide">
-                  <div class="tp-tour-dayfilter-item tp-destination-7-item p-relative mb-30">
-                     <div class="tp-destination-one-thumb tp-tour-dayfilter-thumb p-relative fix">
-                        <img class="w-100" src="assets/img/destination/saven/thumb-4.jpg" alt="">
-                        <div class="tp-destination-one-content tp-destination-content">
-                           <div class="tp-destination-one-left">
-                              <h2 class="tp-destination-title common-underline mb-0"><a href="#">Modern Marvels</a></h2>
-                           </div>
-                        </div>
-                        <div class="tp-bounce">
-                           <a href="#" class="tp-destination-two-btn">
-                              <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                 <path d="M11.4922 5.8927H0.900117" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                 <path d="M7.17626 10.8854C7.17626 10.8854 11.8838 7.20828 11.8838 5.89264C11.8838 4.57699 7.17618 0.900024 7.17618 0.900024" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                              </svg>
-                              <span></span>
-                           </a>
-                        </div>
-                     </div>
-                  </div>
-               </div>
+               @endforeach
             </div>
          </div>
          <div class="tp-destination-5-pagination"></div>
       </div>
-      <!-- tp-destination-area-end -->
+      <!-- tp-activities-carousel-end -->
 
       <!-- tp-blog-area-start -->
       <div class="tp-blog-area pt-80 pb-90">
@@ -1110,8 +1138,8 @@
                </div>
                @forelse($latestPosts as $bIdx => $post)
                   <div class="col-xl-3 col-md-6 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".{{ 2 + ($bIdx * 2) }}s">
-                     <div class="tp-blog-5-item mb-40">
-                        <div class="tp-blog-5-thumb mb-20">
+                     <div class="tp-blog-5-item senuka-blog-card">
+                        <div class="tp-blog-5-thumb mb-15">
                            <a href="{{ route('blog.show', $post->slug) }}">
                               <img class="w-100" src="{{ $post->featured_image_url }}" alt="{{ $post->title }}">
                            </a>
@@ -1121,9 +1149,15 @@
                               <span>{{ optional($post->published_at)->format('M d, Y') }}</span>
                               <span>{{ $post->author?->name ?? 'Senuka Tours' }}</span>
                            </div>
-                           <h2 class="tp-blog-5-title fw-600">
+                           <h2 class="tp-blog-5-title fw-600 mb-0">
                               <a href="{{ route('blog.show', $post->slug) }}" class="common-underline">{{ $post->title }}</a>
                            </h2>
+                           <p class="tp-blog-5-excerpt">
+                              {{ \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($post->excerpt ?: $post->content))), 120) }}
+                           </p>
+                           <a href="{{ route('blog.show', $post->slug) }}" class="mt-auto small fw-semibold text-decoration-none" style="color: #144230;">
+                              Read More <i class="fas fa-arrow-right ms-1"></i>
+                           </a>
                         </div>
                      </div>
                   </div>

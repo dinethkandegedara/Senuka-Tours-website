@@ -35,9 +35,9 @@
    <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=3">
    <style>
-      /* Senuka Tours — Polished Tour Card Title & View Tour Button */
+      /* Senuka Tours — Polished Tour Card Shadow, Title & View Tour Button */
       .tp-tour-item.senuka-tour-card {
          display: flex;
          flex-direction: column;
@@ -45,13 +45,50 @@
          margin-bottom: 30px !important;
          background: #ffffff;
          border-radius: 16px;
-         border: 1px solid #eef1f0;
+         border: 1px solid #cbd5e1 !important;
+         box-shadow: 0 6px 22px rgba(15, 23, 42, 0.09) !important;
          overflow: hidden;
-         transition: transform 0.25s ease, box-shadow 0.25s ease;
+         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       }
       .tp-tour-item.senuka-tour-card:hover {
          transform: translateY(-4px);
-         box-shadow: 0 14px 32px rgba(20, 66, 48, 0.10);
+         border-color: #94a3b8 !important;
+         box-shadow: 0 16px 36px rgba(20, 66, 48, 0.16) !important;
+      }
+      /* Tour Page Filter Sidebar — Visible Dividers & Checkboxes */
+      .tp-filter-sidebar {
+         background: #ffffff;
+         border: 1px solid #cbd5e1;
+         border-radius: 16px;
+         padding: 22px 20px;
+         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      }
+      .tp-filter-sidebar .tp-filter-item {
+         border-bottom: 1px solid #cbd5e1 !important;
+         padding-bottom: 18px !important;
+         margin-bottom: 18px !important;
+      }
+      .tp-filter-sidebar .tp-filter-item:last-of-type {
+         border-bottom: none !important;
+      }
+      .tp-filter-sidebar .tp-filter-search input.tp-input {
+         border: 1px solid #94a3b8 !important;
+         border-radius: 8px;
+      }
+      .tp-filter-checkbox ul li label::after {
+         z-index: 1 !important;
+         border: 1.5px solid #64748b !important;
+         background-color: #ffffff !important;
+         border-radius: 4px !important;
+      }
+      .tp-filter-checkbox ul li input:checked ~ label::after {
+         background-color: #144230 !important;
+         border-color: #144230 !important;
+      }
+      .tp-filter-checkbox ul li label::before {
+         z-index: 2 !important;
+         border: none !important;
+         background: transparent !important;
       }
       .tp-tour-item.senuka-tour-card .tp-tour-content {
          display: flex;

@@ -36,7 +36,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=3">
    @stack('styles')
 </head>
 

@@ -21,10 +21,10 @@
             --accent-terra: #B65920;
             --sidebar-bg: #0c2b1f;
             --surface: #ffffff;
-            --bg-body: #f4f6f8;
+            --bg-body: #edf1f5;
             --text-main: #1f2937;
             --text-muted: #6b7280;
-            --border: #e5e7eb;
+            --border: #cbd5e1;
             --danger: #dc2626;
             --success: #16a34a;
         }
@@ -194,17 +194,21 @@
         }
 
         /* UI Cards */
-        .card-box {
+        .card-box,
+        .builder-card,
+        .tour-editor-topbar,
+        .tour-tabs-nav {
             background-color: var(--surface);
-            border: 1px solid var(--border);
+            border: 1px solid #cbd5e1 !important;
             border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07) !important;
             margin-bottom: 24px;
         }
 
-        .card-header-box {
+        .card-header-box,
+        .builder-card-head {
             padding: 18px 24px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #cbd5e1 !important;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -220,20 +224,32 @@
             padding: 24px;
         }
 
-        /* Global subtle thin gray border for all admin form fields */
+        .admin-topbar {
+            border-bottom: 1px solid #cbd5e1 !important;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+        .table > :not(caption) > * > * {
+            border-bottom-color: #d5dde5 !important;
+        }
+        .border { border-color: #cbd5e1 !important; }
+        .border-top { border-top-color: #cbd5e1 !important; }
+        .border-bottom { border-bottom-color: #cbd5e1 !important; }
+        hr { border-color: #cbd5e1 !important; opacity: 1 !important; }
+
+        /* Global crisp gray border for all admin form fields */
         .form-control,
         .form-select,
         .input-group-text {
-            border: 1px solid #d1d5db !important;
+            border: 1px solid #b6c0cc !important;
             transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
         .form-check-input {
-            border: 1px solid #cbd5e1 !important;
+            border: 1px solid #94a3b8 !important;
         }
         .form-control:focus,
         .form-select:focus {
             border-color: var(--primary) !important;
-            box-shadow: 0 0 0 3px rgba(20, 66, 48, 0.10) !important;
+            box-shadow: 0 0 0 3px rgba(20, 66, 48, 0.14) !important;
         }
         .form-control.is-invalid,
         .form-select.is-invalid,
