@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html class="no-js" lang="zxx">
 
 <head>
@@ -320,6 +320,7 @@
                <li><a href="index.html">Home</a></li>
                <li><a href="tours">Tours</a></li>
                <li><a href="destination.html">Destinations</a></li>
+               <li><a href="activities.html">Activities</a></li>
                <li><a href="about.html">About Us</a></li>
                <li><a href="blog">Blog</a></li>
                <li><a href="contact.html">Contact</a></li>
@@ -394,6 +395,7 @@
                                <li class="active"><a href="index.html">Home</a></li>
                                <li><a href="tours">Tours</a></li>
                                <li><a href="destination.html">Destinations</a></li>
+               <li><a href="activities.html">Activities</a></li>
                                <li><a href="about.html">About Us</a></li>
                                <li><a href="blog">Blog</a></li>
                                <li><a href="contact.html">Contact</a></li>
@@ -555,55 +557,50 @@
       
 
       <!-- tp-about-area-start -->
-      <!-- Dark Sri Lanka Experiences Section (Moved After About Us) -->
+      <!-- Dark Sri Lanka Experiences Section -->
       <section class="senuka-exp-dark">
          <div class="container">
-            <div class="row justify-content-center mb-50">
-               <div class="col-lg-7 text-center">
+            <div class="row align-items-end mb-45">
+               <div class="col-lg-8">
                   <span class="tp-section-two-subtitle d-inline-block mb-10" style="color: #f6c976;">Sri Lanka Experiences</span>
-                  <h2 class="tp-section-title fw-600 text-white mb-15">Unforgettable Island Activities</h2>
-                  <p class="mb-0" style="color: rgba(255, 255, 255, 0.78);">
-                     Discover Sri Lanka's richest adventures — from misty mountain railways and wild leopard safaris to sacred UNESCO cities and coral bays.
+                  <h2 class="tp-section-title fw-600 text-white mb-10">Unforgettable Island Activities</h2>
+                  <p class="mb-0" style="color: rgba(255, 255, 255, 0.78); max-width: 600px;">
+                     Discover Sri Lanka's richest experiences — click any activity to browse all tours featuring it.
                   </p>
+               </div>
+               <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                  <a href="{{ url('activities.html') }}" class="senuka-view-tour-btn px-4 py-3" style="background: linear-gradient(135deg, #D2912A 0%, #B65920 100%); font-size: 14px;">
+                     <span>View All Activities</span>
+                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
                </div>
             </div>
             <div class="row g-4">
-               <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".2s">
-                  <a href="{{ route('tours.category', 'wildlife-safaris') }}" class="text-decoration-none d-block h-100">
-                     <div class="senuka-exp-card">
-                        <span class="senuka-exp-icon"><i class="fas fa-paw"></i></span>
-                        <h4 class="text-white fw-600 mb-10" style="font-size: 19px;">Wildlife Jeep Safaris</h4>
-                        <p class="small mb-0" style="color: rgba(255, 255, 255, 0.76); line-height: 1.65;">Track wild Sri Lankan leopards, elephants &amp; sloth bears in Yala and Udawalawe.</p>
-                     </div>
-                  </a>
-               </div>
-               <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".35s">
-                  <a href="{{ route('tours.category', 'adventure-tours') }}" class="text-decoration-none d-block h-100">
-                     <div class="senuka-exp-card">
-                        <span class="senuka-exp-icon"><i class="fas fa-mountain"></i></span>
-                        <h4 class="text-white fw-600 mb-10" style="font-size: 19px;">Hill Country &amp; Treks</h4>
-                        <p class="small mb-0" style="color: rgba(255, 255, 255, 0.76); line-height: 1.65;">Ride the scenic Kandy-to-Ella train and hike misty tea trails &amp; Knuckles ridges.</p>
-                     </div>
-                  </a>
-               </div>
-               <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".5s">
-                  <a href="{{ route('tours.category', 'cultural-tours') }}" class="text-decoration-none d-block h-100">
-                     <div class="senuka-exp-card">
-                        <span class="senuka-exp-icon"><i class="fas fa-landmark"></i></span>
-                        <h4 class="text-white fw-600 mb-10" style="font-size: 19px;">Ancient Heritage Sites</h4>
-                        <p class="small mb-0" style="color: rgba(255, 255, 255, 0.76); line-height: 1.65;">Climb Sigiriya Lion Rock and explore sacred UNESCO temples in Kandy &amp; Dambulla.</p>
-                     </div>
-                  </a>
-               </div>
-               <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".65s">
-                  <a href="{{ route('tours.category', 'beach-holidays') }}" class="text-decoration-none d-block h-100">
-                     <div class="senuka-exp-card">
-                        <span class="senuka-exp-icon"><i class="fas fa-umbrella-beach"></i></span>
-                        <h4 class="text-white fw-600 mb-10" style="font-size: 19px;">Beaches &amp; Coral Reefs</h4>
-                        <p class="small mb-0" style="color: rgba(255, 255, 255, 0.76); line-height: 1.65;">Relax on Mirissa &amp; Nilaveli bays, surf Weligama, and snorkel Pigeon Island.</p>
-                     </div>
-                  </a>
-               </div>
+               @forelse($topActivities->take(4) as $aIdx => $activity)
+                  <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-duration=".9s" data-wow-delay=".{{ 2 + ($aIdx * 2) }}s">
+                     <a href="{{ route('tours.activity', $activity->slug) }}" class="text-decoration-none d-block h-100">
+                        <div class="senuka-exp-card p-0 overflow-hidden text-start d-flex flex-column">
+                           <div class="position-relative" style="height: 185px; overflow: hidden;">
+                              <img src="{{ $activity->image_url ?: asset('assets/img/tour/02.jpg') }}" alt="{{ $activity->name }}" class="w-100 h-100" style="object-fit: cover;">
+                              <span class="position-absolute top-0 end-0 m-3 badge rounded-pill" style="background: rgba(20, 66, 48, 0.92); color: #f6c976; font-size: 11.5px; padding: 6px 11px;">
+                                 {{ $activity->published_tours_count }} {{ \Illuminate\Support\Str::plural('Tour', $activity->published_tours_count) }}
+                              </span>
+                           </div>
+                           <div class="p-4 d-flex flex-column flex-grow-1">
+                              <h4 class="text-white fw-600 mb-2" style="font-size: 18px;">{{ $activity->name }}</h4>
+                              @if($activity->description)
+                                 <p class="small mb-3" style="color: rgba(255, 255, 255, 0.76); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{ $activity->description }}</p>
+                              @endif
+                              <span class="mt-auto small fw-semibold" style="color: #f6c976;">
+                                 Explore Tours <i class="fas fa-arrow-right ms-1"></i>
+                              </span>
+                           </div>
+                        </div>
+                     </a>
+                  </div>
+               @empty
+                  <div class="col-12 text-center text-white-50 py-4">No activities available yet.</div>
+               @endforelse
             </div>
          </div>
       </section>
@@ -1277,6 +1274,7 @@
 </body>
 
 </html>
+
 
 
 

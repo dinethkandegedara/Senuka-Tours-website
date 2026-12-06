@@ -2,7 +2,7 @@
     'seoTitle' => $seoTitle,
     'metaDescription' => $metaDescription,
     'canonicalUrl' => $canonicalUrl,
-    'activeNav' => $activeDestination ? 'destinations' : 'tours',
+    'activeNav' => !empty($activeActivity) ? 'activities' : ($activeDestination ? 'destinations' : 'tours'),
 ])
 
 @section('before_header')
@@ -31,6 +31,8 @@
                             {{ $activeCategory->name }}
                         @elseif($activeDestination)
                             {{ $activeDestination->name }} Tours
+                        @elseif(!empty($activeActivity))
+                            {{ $activeActivity->name }}
                         @else
                             Travellers' picks
                         @endif

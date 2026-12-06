@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Activity;
 use App\Models\Destination;
 use App\Models\Tour;
 use App\Models\TourCategory;
@@ -97,9 +98,10 @@ class TourController extends Controller
     {
         $categories = TourCategory::orderBy('name')->get();
         $destinations = Destination::orderBy('name')->get();
+        $activities = Activity::orderBy('name')->get();
         $authors = User::where('status', 'active')->orderBy('name')->get(['id', 'name', 'role']);
 
-        return view('admin.tours.create', compact('categories', 'destinations', 'authors'));
+        return view('admin.tours.create', compact('categories', 'destinations', 'activities', 'authors'));
     }
 
     /**
@@ -176,7 +178,15 @@ class TourController extends Controller
                 'published_at' => $publishedAt,
             ]);
 
+            $activityIds = collect($validated['activity_ids'] ?? [])
+                ->filter()
+                ->map(fn ($id) => (int) $id)
+                ->unique()
+                ->values()
+                ->all();
+
             $tour->destinations()->sync($destinationIds);
+            $tour->activities()->sync($activityIds);
             $this->syncGalleryImages($request, $tour);
             $this->syncItinerary($request, $tour);
             $this->syncSimpleList($tour, 'inclusions', $request->input('inclusions', []));
@@ -202,7 +212,7 @@ class TourController extends Controller
      */
     public function show(Tour $tour): View
     {
-        $tour->load(['category', 'destination', 'destinations', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
+        $tour->load(['category', 'destination', 'destinations', 'activities', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
 
         return view('admin.tours.show', compact('tour'));
     }
@@ -212,15 +222,16 @@ class TourController extends Controller
      */
     public function edit(Tour $tour): View
     {
-        $tour->load(['destinations', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
+        $tour->load(['destinations', 'activities', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs']);
         $categories = TourCategory::orderBy('name')->get();
         $destinations = Destination::orderBy('name')->get();
+        $activities = Activity::orderBy('name')->get();
         $authors = User::where('status', 'active')
             ->orWhere('id', $tour->author_id)
             ->orderBy('name')
             ->get(['id', 'name', 'role']);
 
-        return view('admin.tours.edit', compact('tour', 'categories', 'destinations', 'authors'));
+        return view('admin.tours.edit', compact('tour', 'categories', 'destinations', 'activities', 'authors'));
     }
 
     /**
@@ -320,7 +331,15 @@ class TourController extends Controller
                 );
             }
 
+            $activityIds = collect($validated['activity_ids'] ?? [])
+                ->filter()
+                ->map(fn ($id) => (int) $id)
+                ->unique()
+                ->values()
+                ->all();
+
             $tour->destinations()->sync($destinationIds);
+            $tour->activities()->sync($activityIds);
             $this->syncGalleryImages($request, $tour);
             $this->syncItinerary($request, $tour);
             $this->syncSimpleList($tour, 'inclusions', $request->input('inclusions', []));
@@ -457,6 +476,8 @@ class TourController extends Controller
             'destination_id' => ['nullable', 'integer', 'exists:destinations,id'],
             'destination_ids' => ['nullable', 'array'],
             'destination_ids.*' => ['integer', 'exists:destinations,id'],
+            'activity_ids' => ['nullable', 'array'],
+            'activity_ids.*' => ['integer', 'exists:activities,id'],
             'author_id' => ['nullable', 'integer', 'exists:users,id'],
             'featured_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'remove_featured_image' => ['nullable', 'boolean'],

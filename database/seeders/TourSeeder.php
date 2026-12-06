@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Activity;
 use App\Models\Destination;
 use App\Models\Tour;
 use App\Models\TourCategory;
@@ -66,6 +67,23 @@ class TourSeeder extends Seeder
         foreach ($destinations as $dest) {
             $model = Destination::updateOrCreate(['slug' => $dest['slug']], array_merge($dest, ['status' => 'active']));
             $destMap[$dest['slug']] = $model->id;
+        }
+
+        $activities = [
+            ['name' => 'Wildlife Safaris', 'slug' => 'wildlife-safaris', 'description' => 'Ethical 4x4 jeep game drives to spot wild Sri Lankan leopards, elephants, and sloth bears.', 'image' => 'assets/img/tour/03.jpg'],
+            ['name' => 'Scenic Train Rides', 'slug' => 'scenic-train-rides', 'description' => 'Iconic hill-country rail journeys crossing Nine Arch Bridge and emerald tea estates.', 'image' => 'assets/img/tour/02.jpg'],
+            ['name' => 'Mountain Trekking', 'slug' => 'mountain-trekking', 'description' => 'Guided ridge hikes across Ella Rock, Little Adam\'s Peak, and the Knuckles cloud forests.', 'image' => 'assets/img/tour/06.jpg'],
+            ['name' => 'Cultural & Temple Visits', 'slug' => 'cultural-temple-visits', 'description' => 'Explore UNESCO heritage fortresses, sacred Buddhist temples, and ancient royal capitals.', 'image' => 'assets/img/tour/01.jpg'],
+            ['name' => 'Beach & Snorkeling', 'slug' => 'beach-snorkeling', 'description' => 'Sun-drenched golden bays, surfing lessons, and Pigeon Island coral reef snorkeling.', 'image' => 'assets/img/tour/04.jpg'],
+            ['name' => 'Tea Plantation Tours', 'slug' => 'tea-plantation-tours', 'description' => 'Walk lush highland estates, tour working Ceylon tea factories, and enjoy fresh tastings.', 'image' => 'assets/img/tour/05.jpg'],
+            ['name' => 'Rainforest Birdwatching', 'slug' => 'rainforest-birdwatching', 'description' => 'Guided naturalist walks through Sinharaja biosphere trails to spot endemic Sri Lankan birds.', 'image' => 'assets/img/tour/09.jpg'],
+            ['name' => 'Cooking & Street Food', 'slug' => 'cooking-street-food', 'description' => 'Spice market walks, hands-on clay-pot curry classes, and Colombo sunset street snacks.', 'image' => 'assets/img/tour/10.jpg'],
+        ];
+
+        $actMap = [];
+        foreach ($activities as $act) {
+            $model = Activity::updateOrCreate(['slug' => $act['slug']], array_merge($act, ['status' => 'active']));
+            $actMap[$act['slug']] = $model->id;
         }
 
         $toursData = [
@@ -371,6 +389,21 @@ class TourSeeder extends Seeder
             'complete-sri-lanka-highlights-tour' => ['sigiriya-dambulla', 'kandy', 'nuwara-eliya', 'ella', 'yala', 'mirissa-galle', 'colombo'],
         ];
 
+        $multiActivitiesMap = [
+            'sri-lanka-cultural-heritage-tour' => ['cultural-temple-visits', 'cooking-street-food'],
+            'ella-adventure-and-hiking-tour' => ['mountain-trekking', 'scenic-train-rides', 'tea-plantation-tours'],
+            'yala-wildlife-safari-tour' => ['wildlife-safaris'],
+            'southern-beach-holiday' => ['beach-snorkeling', 'cultural-temple-visits'],
+            'kandy-and-nuwara-eliya-scenic-tour' => ['tea-plantation-tours', 'scenic-train-rides', 'cultural-temple-visits'],
+            'knuckles-mountain-trekking-tour' => ['mountain-trekking', 'rainforest-birdwatching'],
+            'sigiriya-and-dambulla-heritage-tour' => ['cultural-temple-visits', 'wildlife-safaris'],
+            'trincomalee-coastal-escape' => ['beach-snorkeling', 'cultural-temple-visits'],
+            'sinharaja-rainforest-exploration' => ['rainforest-birdwatching', 'mountain-trekking'],
+            'sri-lankan-food-and-culture-experience' => ['cooking-street-food', 'cultural-temple-visits'],
+            'colombo-city-exploration' => ['cultural-temple-visits', 'cooking-street-food'],
+            'complete-sri-lanka-highlights-tour' => ['cultural-temple-visits', 'scenic-train-rides', 'wildlife-safaris', 'beach-snorkeling', 'tea-plantation-tours'],
+        ];
+
         foreach ($toursData as $index => $item) {
             $existing = Tour::withTrashed()->where('slug', $item['slug'])->first();
 
@@ -416,6 +449,11 @@ class TourSeeder extends Seeder
             $destSlugs = $multiDestinationsMap[$item['slug']] ?? [$item['destination']];
             $syncDestIds = array_values(array_filter(array_map(fn ($s) => $destMap[$s] ?? null, $destSlugs)));
             $tour->destinations()->sync($syncDestIds);
+
+            // Sync multi-activities pivot idempotently
+            $actSlugs = $multiActivitiesMap[$item['slug']] ?? [];
+            $syncActIds = array_values(array_filter(array_map(fn ($s) => $actMap[$s] ?? null, $actSlugs)));
+            $tour->activities()->sync($syncActIds);
 
             // Sync relational child tables idempotently
             $tour->images()->delete();

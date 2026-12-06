@@ -360,10 +360,10 @@
             <div class="sidebar-section-label">Management Modules</div>
 
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_tours'))
-                <a href="{{ route('admin.tours.index') }}" class="nav-link-admin {{ request()->routeIs('admin.tours.*', 'admin.tour-categories.*', 'admin.tour-destinations.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.tours.index') }}" class="nav-link-admin {{ request()->routeIs('admin.tours.*', 'admin.tour-categories.*', 'admin.tour-destinations.*', 'admin.tour-activities.*') ? 'active' : '' }}">
                     <i class="fas fa-map-marked-alt"></i> Tour Management
                 </a>
-                @if(request()->routeIs('admin.tours.*', 'admin.tour-categories.*', 'admin.tour-destinations.*'))
+                @if(request()->routeIs('admin.tours.*', 'admin.tour-categories.*', 'admin.tour-destinations.*', 'admin.tour-activities.*'))
                     <div class="ps-4 mb-2">
                         <a href="{{ route('admin.tours.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.tours.index') ? 'text-warning fw-semibold' : '' }}">
                             <i class="fas fa-list-ul fs-8"></i> All Tours
@@ -376,6 +376,9 @@
                         </a>
                         <a href="{{ route('admin.tour-destinations.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.tour-destinations.*') ? 'text-warning fw-semibold' : '' }}">
                             <i class="fas fa-location-dot fs-8"></i> Destinations
+                        </a>
+                        <a href="{{ route('admin.tour-activities.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.tour-activities.*') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-person-hiking fs-8"></i> Activities
                         </a>
                     </div>
                 @endif

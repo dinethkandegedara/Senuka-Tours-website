@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\BlogPost;
 use App\Models\Destination;
 use App\Models\Tour;
@@ -15,6 +16,14 @@ class HomeController extends Controller
     {
         // 1. Top 8 active destinations sorted by most published tours first (home section only)
         $topDestinations = Destination::active()
+            ->withCount(['tours as published_tours_count' => fn (Builder $q) => $q->published()])
+            ->orderByDesc('published_tours_count')
+            ->orderBy('name')
+            ->limit(8)
+            ->get();
+
+        // 1b. Top 8 active activities sorted by most published tours first (home section)
+        $topActivities = Activity::active()
             ->withCount(['tours as published_tours_count' => fn (Builder $q) => $q->published()])
             ->orderByDesc('published_tours_count')
             ->orderBy('name')
@@ -56,6 +65,7 @@ class HomeController extends Controller
 
         return view('home', compact(
             'topDestinations',
+            'topActivities',
             'heroDestinations',
             'heroCategories',
             'offerTours',

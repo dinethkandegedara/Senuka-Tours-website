@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityController as AdminActivityController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
@@ -44,6 +45,7 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 Route::get('/tours/category/{slug}', [TourController::class, 'category'])->name('tours.category');
 Route::get('/tours/destination/{slug}', [TourController::class, 'destination'])->name('tours.destination');
+Route::get('/tours/activity/{slug}', [TourController::class, 'activity'])->name('tours.activity');
 Route::post('/tours/{slug}/inquire', [TourInquiryController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('tours.inquire');
@@ -51,6 +53,8 @@ Route::get('/tours/{slug}', [TourController::class, 'show'])->name('tours.show')
 Route::get('/destinations', [TourController::class, 'destinationsIndex'])->name('destinations.index');
 Route::get('/destination.html', [TourController::class, 'destinationsIndex'])->name('destinations.html');
 Route::get('/destinations/{slug}', [TourController::class, 'destinationDetails'])->name('destinations.show');
+Route::get('/activities', [TourController::class, 'activitiesIndex'])->name('activities.index');
+Route::get('/activities.html', [TourController::class, 'activitiesIndex'])->name('activities.html');
 
 // Legacy HTML template URL redirects for seamless navigation compatibility
 Route::get('/blog.html', fn () => redirect()->route('blog.index', [], 301));
@@ -168,6 +172,14 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
             Route::get('/{destination}/edit', [AdminDestinationController::class, 'edit'])->name('admin.tour-destinations.edit');
             Route::put('/{destination}', [AdminDestinationController::class, 'update'])->name('admin.tour-destinations.update');
             Route::delete('/{destination}', [AdminDestinationController::class, 'destroy'])->name('admin.tour-destinations.destroy');
+        });
+
+        Route::prefix('tour-activities')->group(function () {
+            Route::get('/', [AdminActivityController::class, 'index'])->name('admin.tour-activities.index');
+            Route::post('/', [AdminActivityController::class, 'store'])->name('admin.tour-activities.store');
+            Route::get('/{activity}/edit', [AdminActivityController::class, 'edit'])->name('admin.tour-activities.edit');
+            Route::put('/{activity}', [AdminActivityController::class, 'update'])->name('admin.tour-activities.update');
+            Route::delete('/{activity}', [AdminActivityController::class, 'destroy'])->name('admin.tour-activities.destroy');
         });
     });
 

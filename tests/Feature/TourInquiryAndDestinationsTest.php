@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Mail\TourInquiryAdminNotification;
 use App\Mail\TourInquiryCustomerAcknowledgement;
+use App\Models\Activity;
 use App\Models\Destination;
 use App\Models\Permission;
 use App\Models\Tour;
@@ -140,6 +141,61 @@ class TourInquiryAndDestinationsTest extends TestCase
         $this->get(route('tours.destination', 'yala'))
             ->assertStatus(200)
             ->assertSee('Highlands to Safari Circuit');
+    }
+
+    public function test_activities_admin_crud_multi_activity_tours_and_public_filtering(): void
+    {
+        Storage::fake('public');
+
+        $admin = $this->createAdmin('admin', ['manage_tours']);
+        $category = TourCategory::create(['name' => 'Adventure', 'slug' => 'adventure', 'status' => 'active']);
+        $this->actingAs($admin);
+
+        // Admin creates activity with image
+        $this->post(route('admin.tour-activities.store'), [
+            'name' => 'Whale Watching',
+            'slug' => 'whale-watching',
+            'description' => 'Spot blue whales off Mirissa.',
+            'image' => UploadedFile::fake()->image('whale.jpg', 800, 600),
+            'status' => 'active',
+        ])->assertRedirect(route('admin.tour-activities.index'));
+
+        $whale = Activity::where('slug', 'whale-watching')->firstOrFail();
+        $this->assertNotNull($whale->image);
+        Storage::disk('public')->assertExists($whale->image);
+
+        $trek = Activity::create(['name' => 'Mountain Trekking', 'slug' => 'mountain-trekking', 'status' => 'active']);
+
+        // Create tour linked to both activities
+        $this->post(route('admin.tours.store'), [
+            'title' => 'Coast to Peaks Experience',
+            'excerpt' => 'Whale watching and mountain trekking.',
+            'description' => '<p>Combined Sri Lanka adventure.</p>',
+            'category_id' => $category->id,
+            'activity_ids' => [$whale->id, $trek->id],
+            'duration_days' => 4,
+            'duration_nights' => 3,
+            'regular_price' => 175000,
+            'currency' => 'LKR',
+            'price_label' => 'per_person',
+            'status' => 'published',
+        ])->assertSessionHasNoErrors()->assertRedirect();
+
+        $tour = Tour::where('slug', 'coast-to-peaks-experience')->firstOrFail();
+        $this->assertCount(2, $tour->activities);
+
+        // Public /activities and /activities.html display activities with filter links
+        $this->get('/activities')
+            ->assertStatus(200)
+            ->assertSee('Whale Watching')
+            ->assertSee(route('tours.activity', 'whale-watching'));
+
+        $this->get('/activities.html')->assertStatus(200)->assertSee('Mountain Trekking');
+
+        // Filtering by activity returns the associated tour
+        $this->get(route('tours.activity', 'whale-watching'))
+            ->assertStatus(200)
+            ->assertSee('Coast to Peaks Experience');
     }
 
     public function test_public_tour_inquiry_submission_saves_with_correct_tour_and_sends_both_emails(): void

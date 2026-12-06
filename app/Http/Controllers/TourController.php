@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
 use App\Models\Destination;
 use App\Models\Tour;
 use App\Models\TourCategory;
@@ -41,6 +42,34 @@ class TourController extends Controller
         $activeDestination = Destination::active()->where('slug', $slug)->firstOrFail();
 
         return $this->renderCatalogue($request, null, $activeDestination);
+    }
+
+    /**
+     * Activity-filtered Tour Catalogue (/tours/activity/{slug}).
+     */
+    public function activity(Request $request, string $slug): View
+    {
+        $activeActivity = Activity::active()->where('slug', $slug)->firstOrFail();
+
+        return $this->renderCatalogue($request, null, null, $activeActivity);
+    }
+
+    /**
+     * Public Activities Grid Page (/activities & /activities.html).
+     */
+    public function activitiesIndex(): View
+    {
+        $activities = Activity::active()
+            ->withCount(['tours as published_tours_count' => fn (Builder $q) => $q->published()])
+            ->orderBy('name')
+            ->get();
+
+        return view('tours.activities', [
+            'activities' => $activities,
+            'seoTitle' => 'Sri Lanka Tour Activities & Experiences | Senuka Tours',
+            'metaDescription' => 'Browse Sri Lanka wildlife safaris, scenic train rides, mountain treks, cultural heritage visits, beach snorkeling, tea tours, and culinary experiences.',
+            'canonicalUrl' => route('activities.index'),
+        ]);
     }
 
     /**
@@ -105,7 +134,7 @@ class TourController extends Controller
      */
     public function show(string $slug): View|RedirectResponse
     {
-        $tour = Tour::with(['category', 'destination', 'destinations', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs'])
+        $tour = Tour::with(['category', 'destination', 'destinations', 'activities', 'author', 'itinerary', 'images', 'inclusions', 'exclusions', 'highlights', 'faqs'])
             ->published()
             ->where('slug', $slug)
             ->first();
@@ -130,11 +159,16 @@ class TourController extends Controller
         ]);
     }
 
-    private function renderCatalogue(Request $request, ?TourCategory $activeCategory = null, ?Destination $activeDestination = null): View
-    {
+    private function renderCatalogue(
+        Request $request,
+        ?TourCategory $activeCategory = null,
+        ?Destination $activeDestination = null,
+        ?Activity $activeActivity = null
+    ): View {
         $search = trim((string) $request->query('search', ''));
         $selectedCategories = array_filter((array) $request->query('categories', []));
         $selectedDestinations = array_filter((array) $request->query('destinations', []));
+        $selectedActivities = array_filter((array) $request->query('activities', []));
         $selectedDurations = array_filter((array) $request->query('durations', []));
         $selectedDifficulties = array_filter((array) $request->query('difficulty', []));
         $featuredOnly = $request->boolean('featured');
@@ -181,6 +215,12 @@ class TourController extends Controller
                 $q->whereHas('destination', fn (Builder $dq) => $dq->whereIn('slug', $selectedDestinations))
                     ->orWhereHas('destinations', fn (Builder $dq) => $dq->whereIn('slug', $selectedDestinations));
             });
+        }
+
+        if ($activeActivity) {
+            $query->whereHas('activities', fn (Builder $aq) => $aq->where('activities.id', $activeActivity->id));
+        } elseif (!empty($selectedActivities)) {
+            $query->whereHas('activities', fn (Builder $aq) => $aq->whereIn('slug', $selectedActivities));
         }
 
         if ($search !== '') {
@@ -245,6 +285,10 @@ class TourController extends Controller
             $seoTitle = "{$activeDestination->name} Tours | Sri Lanka Packages | Senuka Tours";
             $metaDescription = $activeDestination->description ?: "Discover top tours and itineraries in {$activeDestination->name} with Senuka Tours.";
             $canonicalUrl = route('tours.destination', $activeDestination->slug);
+        } elseif ($activeActivity) {
+            $seoTitle = "{$activeActivity->name} Tours | Sri Lanka Experiences | Senuka Tours";
+            $metaDescription = $activeActivity->description ?: "Explore Sri Lanka tour packages featuring {$activeActivity->name} with Senuka Tours.";
+            $canonicalUrl = route('tours.activity', $activeActivity->slug);
         } else {
             $seoTitle = $search !== ''
                 ? "Tour Search: \"{$search}\" | Senuka Tours"
@@ -259,6 +303,7 @@ class TourController extends Controller
             'destinations' => $destinations,
             'activeCategory' => $activeCategory,
             'activeDestination' => $activeDestination,
+            'activeActivity' => $activeActivity,
             'search' => $search,
             'selectedCategories' => $selectedCategories,
             'selectedDestinations' => $selectedDestinations,

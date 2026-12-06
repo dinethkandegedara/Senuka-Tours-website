@@ -204,6 +204,7 @@
                <li><a href="{{ url('index.html') }}">Home</a></li>
                <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
                <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ route('destinations.index') }}">Destinations</a></li>
+               <li class="{{ ($activeNav ?? '') === 'activities' ? 'active' : '' }}"><a href="{{ route('activities.index') }}">Activities</a></li>
                <li><a href="{{ url('about.html') }}">About Us</a></li>
                <li><a href="{{ route('blog.index') }}">Blog</a></li>
                <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -239,6 +240,7 @@
                               <li><a href="{{ url('index.html') }}">Home</a></li>
                               <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
                               <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ route('destinations.index') }}">Destinations</a></li>
+               <li class="{{ ($activeNav ?? '') === 'activities' ? 'active' : '' }}"><a href="{{ route('activities.index') }}">Activities</a></li>
                               <li><a href="{{ url('about.html') }}">About Us</a></li>
                               <li><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>

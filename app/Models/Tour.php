@@ -95,6 +95,13 @@ class Tour extends Model
             ->orderBy('destinations.name');
     }
 
+    public function activities(): BelongsToMany
+    {
+        return $this->belongsToMany(Activity::class, 'activity_tour', 'tour_id', 'activity_id')
+            ->withTimestamps()
+            ->orderBy('activities.name');
+    }
+
     public function inquiries(): HasMany
     {
         return $this->hasMany(TourInquiry::class, 'tour_id')->latest();

@@ -284,6 +284,16 @@
                                         </div>
                                     </li>
                                 @endif
+                                @if($tour->relationLoaded('activities') && $tour->activities->isNotEmpty())
+                                    <li class="mb-2 pb-2 border-bottom">
+                                        <span class="d-block mb-1">Activities:</span>
+                                        <div class="text-dark fw-semibold" style="line-height: 1.65;">
+                                            @foreach($tour->activities as $act)
+                                                <a href="{{ route('tours.activity', $act->slug) }}" class="text-decoration-none" style="color: #144230;">{{ $act->name }}</a>@if(!$loop->last)<span class="text-muted mx-1">&middot;</span>@endif
+                                            @endforeach
+                                        </div>
+                                    </li>
+                                @endif
                                 @if($tour->category)
                                     <li class="mb-2 d-flex justify-content-between"><span>Tour Category:</span><strong class="text-dark">{{ $tour->category->name }}</strong></li>
                                 @endif

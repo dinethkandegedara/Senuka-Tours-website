@@ -20,6 +20,9 @@
         ? ($tour->destinations->isNotEmpty() ? $tour->destinations->pluck('id')->all() : ($tour->destination_id ? [$tour->destination_id] : []))
         : []
     ))->map(fn ($id) => (int) $id)->all();
+    $selActIds = collect(old('activity_ids', $isEdit ? $tour->activities->pluck('id')->all() : []))
+        ->map(fn ($id) => (int) $id)
+        ->all();
     $curCurr = old('currency', $isEdit ? $tour->currency : 'LKR');
     $curPL = old('price_label', $isEdit ? $tour->price_label : 'per_person');
     $selDiff = old('difficulty', $isEdit ? $tour->difficulty : '');
@@ -540,6 +543,30 @@
                             <div class="field-hint">Select all Sri Lanka locations visited on this tour.</div>
                         </div>
                     </div>
+
+                    {{-- Tour Activities (Multi-select) --}}
+                    @if(isset($activities) && $activities->isNotEmpty())
+                    <div class="mb-4">
+                        <label class="field-label">
+                            <span>Tour Activities &amp; Experiences</span>
+                            <a href="{{ route('admin.tour-activities.index') }}" target="_blank" class="small text-decoration-none">Manage Activities</a>
+                        </label>
+                        <div class="border rounded-3 p-2 bg-light">
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach($activities as $act)
+                                    @php $checkedAct = in_array((int) $act->id, $selActIds, true); @endphp
+                                    <label class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill border bg-white small" style="cursor: pointer;">
+                                        <input type="checkbox" name="activity_ids[]" value="{{ $act->id }}"
+                                               class="form-check-input mt-0"
+                                               {{ $checkedAct ? 'checked' : '' }}>
+                                        <span>{{ $act->name }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="field-hint">Select all activities included in this tour (used for Activity page filtering).</div>
+                    </div>
+                    @endif
 
                     {{-- Short Excerpt --}}
                     <div class="mb-4">

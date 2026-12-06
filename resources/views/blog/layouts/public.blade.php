@@ -111,6 +111,7 @@
                <li><a href="{{ url('index.html') }}">Home</a></li>
                <li><a href="{{ route('tours.index') }}">Tours</a></li>
                <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
+               <li><a href="{{ route('activities.index') }}">Activities</a></li>
                <li><a href="{{ url('about.html') }}">About Us</a></li>
                <li class="active"><a href="{{ route('blog.index') }}">Blog</a></li>
                <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -155,6 +156,7 @@
                               <li><a href="{{ url('index.html') }}">Home</a></li>
                               <li><a href="{{ route('tours.index') }}">Tours</a></li>
                               <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
+               <li><a href="{{ route('activities.index') }}">Activities</a></li>
                               <li><a href="{{ url('about.html') }}">About Us</a></li>
                               <li class="active"><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>
