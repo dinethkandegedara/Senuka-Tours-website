@@ -22,9 +22,6 @@
    @if($post->category)
    <meta property="article:section" content="{{ $post->category->name }}">
    @endif
-   @if($post->author)
-   <meta property="article:author" content="{{ $post->author->name }}">
-   @endif
 @endsection
 
 @push('styles')
@@ -136,18 +133,7 @@
                      </div>
                   </div>
                   <h1 class="postbox-title mb-30">{{ $post->title }}</h1>
-                  <div class="postbox-details-social-wrap d-flex align-items-center justify-content-between flex-wrap gap-3">
-                     <div class="d-flex align-items-center">
-                        <div class="tp-testimonial-user d-flex align-items-center mr-15">
-                           <img src="{{ asset('assets/img/testimonial/avatar.png') }}" alt="{{ $post->author?->name ?? 'Senuka Tours' }}">
-                        </div>
-                        <div class="tp-testimonial-avatar-info">
-                           <h3 class="tp-testimonial-avatar-title">{{ $post->author?->name ?? 'Senuka Tours Editorial' }}</h3>
-                           <span class="tp-testimonial-avatar-pos">
-                              {{ ($post->author && $post->author->isSuperAdmin()) ? 'Senior Travel Editor' : 'Sri Lanka Travel Specialist' }}
-                           </span>
-                        </div>
-                     </div>
+                  <div class="postbox-details-social-wrap d-flex align-items-center justify-content-end flex-wrap gap-3">
                      <div class="postbox-social tp-bounce d-flex align-items-center gap-1">
                         <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
                            <svg width="9" height="17" viewBox="0 0 9 17" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -252,22 +238,6 @@
                      </div>
                   </div>
                   @endif
-
-                  <!-- Dynamic Author Bio Box -->
-                  <div class="tp-postbox-details-author mb-40 mt-40">
-                     <div class="postbox-details-author d-flex align-items-start">
-                        <div class="postbox-details-author-img mr-30">
-                           <img src="{{ asset('assets/img/blog/postbox/image.png') }}" alt="{{ $post->author?->name ?? 'Senuka Tours' }}">
-                        </div>
-                        <div class="postbox-details-author-info">
-                           <div class="postbox-details-author-content">
-                              <span>About Author</span>
-                              <h4 class="postbox-details-author-name">{{ $post->author?->name ?? 'Senuka Tours Editorial' }}</h4>
-                              <p>Dedicated to sharing authentic Sri Lankan travel experiences, local cultural insights, sustainable wildlife adventures, and practical destination guides for curious travelers worldwide.</p>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
                </div>
             </div>
          </div>
@@ -391,7 +361,6 @@
                      <div class="tp-blog-meta-wrap mb-10">
                         <div class="tp-blog-meta d-flex flex-wrap align-items-center">
                            <span>{{ ($related->published_at ?? $related->created_at)->format('M d, Y') }}</span>
-                           <span>{{ $related->author?->name ?? 'Senuka Tours' }}</span>
                         </div>
                      </div>
                      <h3 class="tp-blog-title fw-600 mb-10">

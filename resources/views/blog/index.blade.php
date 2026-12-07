@@ -145,7 +145,6 @@
                                     @endif
                                     <div class="tp-blog-meta">
                                        <span>{{ ($post->published_at ?? $post->created_at)->format('M d, Y') }}</span>
-                                       <span>{{ $post->author?->name ?? 'Senuka Tours' }}</span>
                                     </div>
                                  </div>
                                  <h3 class="tp-blog-title fw-600">
