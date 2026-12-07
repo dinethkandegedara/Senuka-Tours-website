@@ -474,6 +474,7 @@
                               <li><a href="{{ route('tours.index') }}">Tours</a></li>
                               <li><a href="{{ url('destination.html') }}">Destinations</a></li>
                               <li><a href="{{ url('activities.html') }}">Activities</a></li>
+                              <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                               <li><a href="{{ url('about.html') }}">About Us</a></li>
                               <li><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>
