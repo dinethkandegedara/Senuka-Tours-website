@@ -45,11 +45,12 @@
 	$('.tp-select').niceSelect();
 
 	////////////////////////////////////////////////////
-	// 03. mobile menu Js
-    let tpMenuHTML = $('.tp-mobile-menu-active > ul').clone();
+	// 03. mobile menu Js (avoid duplicating if offcanvas nav already contains links)
     let tpOffcanvasMenu = $('.tp-offcanvas-menu > nav');
-
-    tpOffcanvasMenu.append(tpMenuHTML);
+    if (tpOffcanvasMenu.length && tpOffcanvasMenu.find('> ul').length === 0) {
+        let tpMenuHTML = $('.tp-mobile-menu-active > ul').first().clone();
+        tpOffcanvasMenu.append(tpMenuHTML);
+    }
 
     if($(tpOffcanvasMenu).find('.sub-menu').length != 0){
       $(tpOffcanvasMenu).find('.sub-menu').parent().append('<button class="tp-sidemenu-close"><i class="fas fa-chevron-right"></i></button>');
@@ -89,11 +90,13 @@
 	$(".tp-header-toogle").on('click',function(){
         $(".tp-offcanvas").addClass("tp-offcanvas-open");
         $(".tp-offcanvas-overlay").addClass("tp-offcanvas-overlay-open");
+        $("body").addClass("st-offcanvas-lock");
     });
 
     $(".tp-offcanvas-close-button,.tp-offcanvas-overlay").on('click',function(){
         $(".tp-offcanvas").removeClass("tp-offcanvas-open");
         $(".tp-offcanvas-overlay").removeClass("tp-offcanvas-overlay-open");
+        $("body").removeClass("st-offcanvas-lock");
     });
 
 	////////////////////////////////////////////////////

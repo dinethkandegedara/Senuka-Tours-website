@@ -51,7 +51,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=7">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=8">
    @stack('styles')
 </head>
 
@@ -99,60 +99,7 @@
    </div>
    <!-- back to top end -->
 
-   <!-- tp-offcanvas start -->
-   <div class="tp-offcanvas">
-      <div class="tp-offcanvas-header mb-30">
-         <div class="tp-offcanvas-logo">
-            <a href="{{ url('index.html') }}"><img data-width="108" width="145" src="{{ asset('assets/img/logo/logo.png') }}?v=2" alt="Senuka Tours"></a>
-         </div>
-         <div class="tp-offcanvas-close">
-            <button class="tp-offcanvas-close-button"><i class="fal fa-times"></i></button>
-         </div>
-      </div>
-      <div class="tp-header-search p-relative mb-30">
-         <form action="{{ route('blog.index') }}" method="GET">
-            <input class="tp-input" type="text" name="search" value="{{ request('search') }}" placeholder="Search travel articles...">
-            <button class="tp-header-search-btn" type="submit">
-               <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5.64267 10.7857C8.48288 10.7857 10.7853 8.48318 10.7853 5.64286C10.7853 2.80254 8.48288 0.5 5.64267 0.5C2.80245 0.5 0.5 2.80254 0.5 5.64286C0.5 8.48318 2.80245 10.7857 5.64267 10.7857Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.5 12.5L9.92871 9.92857" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
-               </svg>
-            </button>
-         </form>
-      </div>
-      <div class="tp-offcanvas-menu mb-50">
-         <nav>
-            <ul>
-               <li><a href="{{ url('index.html') }}">Home</a></li>
-               <li><a href="{{ route('tours.index') }}">Tours</a></li>
-               <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
-               <li><a href="{{ route('activities.index') }}">Activities</a></li>
-               <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
-               <li><a href="{{ url('about.html') }}">About Us</a></li>
-               <li class="active"><a href="{{ route('blog.index') }}">Blog</a></li>
-               <li><a href="{{ url('contact.html') }}">Contact</a></li>
-            </ul>
-         </nav>
-      </div>
-      <div class="tp-offcanvas-content mb-40">
-         <h3 class="tp-offcanvas-title">Explore Sri Lanka!</h3>
-         <p>Discover authentic Sri Lankan heritage, misty mountains, wildlife safaris, and tropical coastlines.</p>
-      </div>
-      <div class="tp-offcanvas-gallery mb-50">
-         <a class="popup-image" href="{{ asset('assets/img/tour/01.jpg') }}"><img src="{{ asset('assets/img/tour/01.jpg') }}" alt="tour"></a>
-         <a class="popup-image" href="{{ asset('assets/img/tour/02.jpg') }}"><img src="{{ asset('assets/img/tour/02.jpg') }}" alt="tour"></a>
-         <a class="popup-image" href="{{ asset('assets/img/tour/03.jpg') }}"><img src="{{ asset('assets/img/tour/03.jpg') }}" alt="tour"></a>
-         <a class="popup-image" href="{{ asset('assets/img/tour/04.jpg') }}"><img src="{{ asset('assets/img/tour/04.jpg') }}" alt="tour"></a>
-      </div>
-      <div class="tp-offcanvas-info mb-50">
-         <h3 class="tp-offcanvas-title">Information</h3>
-         <span><a href="tel:(406)555-0120">(406) 555-0120</a></span>
-         <span><a href="mailto:info@senukatours.lk">info@senukatours.lk</a></span>
-         <span><a href="{{ url('contact.html') }}">Colombo, Sri Lanka</a></span>
-      </div>
-   </div>
-   <div class="tp-offcanvas-overlay"></div>
-   <!-- tp-offcanvas end -->
+      @include('partials.offcanvas')
 
    <header class="tp-header-height">
       <!-- header-area-start -->
@@ -249,7 +196,7 @@
    <script src="{{ asset('assets/js/wow.min.js') }}"></script>
    <script src="{{ asset('assets/js/ajax-form.js') }}"></script>
    <script src="{{ asset('assets/js/slider-init.js') }}"></script>
-   <script src="{{ asset('assets/js/main.js') }}"></script>
+   <script src="{{ asset('assets/js/main.js?v=2') }}"></script>
    @stack('scripts')
    @include('partials.whatsapp-float')
 </body>

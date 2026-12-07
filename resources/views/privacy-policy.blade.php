@@ -28,7 +28,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/font-awesome-pro.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=7">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=8">
 
    <style>
       :root {
@@ -172,56 +172,7 @@
       </button>
    </div>
 
-   <!-- tp-offcanvas start -->
-   <div class="tp-offcanvas">
-      <div class="tp-offcanvas-header mb-30">
-         <div class="tp-offcanvas-logo">
-            <a href="{{ route('home') }}"><img data-width="175" src="{{ asset('assets/img/logo/logo.png') }}?v=3" alt="Senuka Tours"></a>
-         </div>
-         <div class="tp-offcanvas-close">
-            <button class="tp-offcanvas-close-button" aria-label="Close menu"><i class="fal fa-times"></i></button>
-         </div>
-      </div>
-      <div class="tp-header-search p-relative mb-30">
-         <form action="{{ route('tours.index') }}" method="GET">
-            <input class="tp-input" type="text" name="search" placeholder="Search Sri Lanka tours...">
-            <button class="tp-header-search-btn" type="submit" aria-label="Search tours">
-               <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M5.64267 10.7857C8.48288 10.7857 10.7853 8.48318 10.7853 5.64286C10.7853 2.80254 8.48288 0.5 5.64267 0.5C2.80245 0.5 0.5 2.80254 0.5 5.64286C0.5 8.48318 2.80245 10.7857 5.64267 10.7857Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.5 12.5L9.92871 9.92857" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
-               </svg>
-            </button>
-         </form>
-      </div>
-      <div class="tp-offcanvas-menu mb-40">
-         <nav>
-            <ul>
-               <li><a href="{{ route('home') }}">Home</a></li>
-               <li><a href="{{ route('tours.index') }}">Tours</a></li>
-               <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
-               <li><a href="{{ route('activities.index') }}">Activities</a></li>
-               <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
-               <li><a href="{{ route('about') }}">About Us</a></li>
-               <li><a href="{{ route('blog.index') }}">Blog</a></li>
-               <li><a href="{{ route('contact.index') }}">Contact</a></li>
-            </ul>
-         </nav>
-      </div>
-      <div class="tp-offcanvas-info mb-40">
-         <h3 class="tp-offcanvas-title">Contact Senuka Tours</h3>
-         <span><a href="tel:+94718075933">0718075933</a></span>
-         <span><a href="mailto:info@senukatours.lk">info@senukatours.lk</a></span>
-         <span><a href="https://wa.me/94718075933" target="_blank" rel="noopener noreferrer">WhatsApp: +94 71 807 5933</a></span>
-         <span>Siwmadura Pahala Gokarella, Gokarella, Sri Lanka 60522</span>
-      </div>
-      <div class="tp-offcanvas-social">
-         <h3 class="tp-offcanvas-title">Follow Us</h3>
-         <a href="https://www.facebook.com/share/1FrLdnYYtP/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-         <a href="https://www.instagram.com/senukatours?fqnt=eHFrYWZkdXM3eW1i" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-         <a href="https://www.tiktok.com/@senukatours5?_r=1&_t=ZS-9BzwtDVaXtx" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-      </div>
-   </div>
-   <div class="tp-offcanvas-overlay"></div>
+      @include('partials.offcanvas')
 
    <header class="tp-header-height">
       <div id="header-sticky" class="tp-header-blur tp-header-area tp-header-lg-ptb">
@@ -428,7 +379,7 @@
    <script src="{{ asset('assets/js/bootstrap-bundle.js') }}"></script>
    <script src="{{ asset('assets/js/typed.js') }}"></script>
    <script src="{{ asset('assets/js/wow.min.js') }}"></script>
-   <script src="{{ asset('assets/js/main.js') }}"></script>
+   <script src="{{ asset('assets/js/main.js?v=2') }}"></script>
    @include('partials.whatsapp-float')
 </body>
 
