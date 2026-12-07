@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\ContactInquiry;
+use App\Rules\RecaptchaV2Rule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,6 +26,7 @@ class StoreContactInquiryRequest extends FormRequest
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'consent' => ['accepted'],
             'website_url' => ['nullable', 'string', 'max:255'], // Honeypot
+            'g-recaptcha-response' => RecaptchaV2Rule::isEnabled() ? ['required', new RecaptchaV2Rule()] : ['nullable'],
         ];
     }
 
@@ -44,6 +46,7 @@ class StoreContactInquiryRequest extends FormRequest
             'message.required' => 'Please tell us about your travel plans or question.',
             'message.min' => 'Please share a few more details so we can assist you properly.',
             'consent.accepted' => 'Please confirm that Senuka Tours may use your information to respond to this enquiry.',
+            'g-recaptcha-response.required' => 'Please complete the "I\'m not a robot" reCAPTCHA verification.',
         ];
     }
 }

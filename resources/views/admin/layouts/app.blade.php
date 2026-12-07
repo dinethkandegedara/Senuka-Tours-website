@@ -497,6 +497,11 @@
                     <i class="fas fa-search-location"></i> SEO Settings
                 </a>
             @endif
+
+            <div class="sidebar-section-label">Account</div>
+            <a href="{{ route('admin.account.password') }}" class="nav-link-admin {{ request()->routeIs('admin.account.password*') ? 'active' : '' }}">
+                <i class="fas fa-key"></i> Change Password
+            </a>
         </div>
 
         <div class="sidebar-user">

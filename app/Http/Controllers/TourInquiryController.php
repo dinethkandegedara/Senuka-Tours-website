@@ -6,6 +6,7 @@ use App\Mail\TourInquiryAdminNotification;
 use App\Mail\TourInquiryCustomerAcknowledgement;
 use App\Models\Tour;
 use App\Models\TourInquiry;
+use App\Rules\RecaptchaV2Rule;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,6 +41,7 @@ class TourInquiryController extends Controller
             'contact_method' => ['required', 'string', Rule::in(array_keys(TourInquiry::CONTACT_METHODS))],
             'message' => ['nullable', 'string', 'max:2000'],
             'consent' => ['accepted'],
+            'g-recaptcha-response' => RecaptchaV2Rule::isEnabled() ? ['required', new RecaptchaV2Rule()] : ['nullable'],
         ], [
             'name.required' => 'Please enter your full name.',
             'email.required' => 'Please enter your email address.',
@@ -47,6 +49,7 @@ class TourInquiryController extends Controller
             'phone.required' => 'Please enter your phone or WhatsApp number.',
             'travel_date.after_or_equal' => 'Preferred travel date cannot be in the past.',
             'consent.accepted' => 'Please confirm that Senuka Tours may contact you regarding this inquiry.',
+            'g-recaptcha-response.required' => 'Please complete the "I\'m not a robot" reCAPTCHA verification.',
         ]);
 
         // Guard against accidental rapid duplicate submissions (same tour + email within 60 seconds)

@@ -213,10 +213,15 @@
                     Keep me signed in
                 </label>
             </div>
+            <a href="{{ route('admin.password.forgot') }}" class="fs-7 fw-semibold text-decoration-none" style="color: #144230;">
+                Forgot password?
+            </a>
         </div>
 
+        @include('partials.recaptcha-v2')
+
         <button type="submit" class="btn-submit">
-            Sign In to Control Center <i class="fas fa-arrow-right ms-1"></i>
+            Continue to 2-Step Verification <i class="fas fa-arrow-right ms-1"></i>
         </button>
     </form>
 

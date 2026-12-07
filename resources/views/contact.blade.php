@@ -955,6 +955,10 @@
                               </div>
                            </div>
 
+                           <div class="col-12">
+                              @include('partials.recaptcha-v2')
+                           </div>
+
                            <div class="col-12 pt-2">
                               <button type="submit" id="contactSubmitBtn" class="st-btn-primary w-100 w-sm-auto">
                                  <span class="btn-label">Send My Enquiry</span>

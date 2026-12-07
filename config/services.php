@@ -30,9 +30,20 @@ return [
 
     'slack' => [
         'notifications' => [
-            'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
+            'bot_user_oauth_token' => env('SLACK_BOT_USER_DEFAULT_CHANNEL') ? env('SLACK_BOT_USER_OAUTH_TOKEN') : env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+
+    'recaptcha' => [
+        'enabled' => filter_var(env('RECAPTCHA_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'site_key' => env('RECAPTCHA_SITE_KEY', ''),
+        'secret_key' => env('RECAPTCHA_SECRET_KEY', ''),
+    ],
+
+    'admin_2fa' => [
+        'enabled' => filter_var(env('ADMIN_2FA_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+        'ttl_minutes' => (int) env('ADMIN_2FA_TTL_MINUTES', 10),
     ],
 
 ];

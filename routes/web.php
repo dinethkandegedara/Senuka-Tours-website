@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\AccountPasswordController;
 use App\Http\Controllers\Admin\ActivityController as AdminActivityController;
 use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminPasswordResetController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
@@ -115,6 +117,17 @@ Route::get('/city-details.html', fn () => redirect()->route('destinations.html',
 Route::prefix('control-center-login')->group(function () {
     Route::get('/', [AdminAuthController::class, 'showLoginForm'])->name('admin.login');
     Route::post('/', [AdminAuthController::class, 'login'])->name('admin.login.submit');
+
+    // 2-Step Email OTP Verification for Admin Login
+    Route::get('/verify', [AdminAuthController::class, 'showVerifyForm'])->name('admin.login.verify');
+    Route::post('/verify', [AdminAuthController::class, 'verifyCode'])->middleware('throttle:10,1')->name('admin.login.verify.submit');
+    Route::post('/verify/resend', [AdminAuthController::class, 'resendCode'])->middleware('throttle:5,1')->name('admin.login.verify.resend');
+
+    // 2-Step Email OTP Password Reset (Before Login)
+    Route::get('/forgot-password', [AdminPasswordResetController::class, 'showForgotForm'])->name('admin.password.forgot');
+    Route::post('/forgot-password', [AdminPasswordResetController::class, 'sendResetCode'])->middleware('throttle:5,1')->name('admin.password.forgot.submit');
+    Route::get('/reset-password', [AdminPasswordResetController::class, 'showResetForm'])->name('admin.password.reset.form');
+    Route::post('/reset-password', [AdminPasswordResetController::class, 'resetPassword'])->middleware('throttle:10,1')->name('admin.password.reset.submit');
 });
 
 Route::post('control-center-logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
@@ -127,6 +140,11 @@ Route::post('control-center-logout', [AdminAuthController::class, 'logout'])->na
 Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
     // Dashboard (All active admins)
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
+
+    // Logged-In 2-Step Email Password Change (All active admins)
+    Route::get('/account/password', [AccountPasswordController::class, 'edit'])->name('admin.account.password');
+    Route::post('/account/password/send-code', [AccountPasswordController::class, 'sendCode'])->middleware('throttle:5,1')->name('admin.account.password.send-code');
+    Route::put('/account/password', [AccountPasswordController::class, 'update'])->middleware('throttle:10,1')->name('admin.account.password.update');
 
     // Super Admin Only: Admin User Management
     Route::middleware(['super.admin'])->group(function () {

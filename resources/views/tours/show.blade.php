@@ -390,6 +390,8 @@
                                         <div class="invalid-feedback" data-error="consent">@error('consent'){{ $message }}@enderror</div>
                                     </div>
 
+                                    @include('partials.recaptcha-v2')
+
                                     <button type="submit" id="btnSubmitInquiry" class="senuka-view-tour-btn w-100 py-3" style="font-size: 15px;">
                                         <span id="inquiryBtnText">Send Tour Inquiry</span>
                                         <span id="inquiryBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>

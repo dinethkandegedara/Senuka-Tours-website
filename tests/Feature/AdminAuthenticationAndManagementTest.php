@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Mail\AdminVerificationCodeMail;
 use App\Models\Permission;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class AdminAuthenticationAndManagementTest extends TestCase
@@ -41,12 +43,24 @@ class AdminAuthenticationAndManagementTest extends TestCase
             'status' => 'active',
         ]);
 
+        Mail::fake();
+
         $response = $this->post(route('admin.login.submit'), [
             'email' => 'super@example.com',
             'password' => 'password123',
         ]);
 
-        $response->assertRedirect(route('admin.dashboard'));
+        $response->assertRedirect(route('admin.login.verify'));
+        $this->assertGuest();
+
+        $code = null;
+        Mail::assertSent(AdminVerificationCodeMail::class, function (AdminVerificationCodeMail $mail) use (&$code) {
+            $code = $mail->code;
+            return $mail->hasTo('super@example.com');
+        });
+
+        $this->post(route('admin.login.verify.submit'), ['code' => $code])
+            ->assertRedirect(route('admin.dashboard'));
         $this->assertAuthenticatedAs($superAdmin);
     }
 
