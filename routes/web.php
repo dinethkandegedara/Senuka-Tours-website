@@ -216,6 +216,7 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
         Route::get('/', [AdminTourInquiryController::class, 'index'])->name('admin.inquiries.index');
         Route::get('/{inquiry}', [AdminTourInquiryController::class, 'show'])->name('admin.inquiries.show');
         Route::put('/{inquiry}', [AdminTourInquiryController::class, 'update'])->name('admin.inquiries.update');
+        Route::post('/{inquiry}/reply', [AdminTourInquiryController::class, 'reply'])->name('admin.inquiries.reply');
         Route::delete('/{inquiry}', [AdminTourInquiryController::class, 'destroy'])->name('admin.inquiries.destroy');
     });
 
@@ -224,6 +225,7 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
         Route::get('/', [AdminContactInquiryController::class, 'index'])->name('admin.contact-inquiries.index');
         Route::get('/{contactInquiry}', [AdminContactInquiryController::class, 'show'])->name('admin.contact-inquiries.show');
         Route::put('/{contactInquiry}', [AdminContactInquiryController::class, 'update'])->name('admin.contact-inquiries.update');
+        Route::post('/{contactInquiry}/reply', [AdminContactInquiryController::class, 'reply'])->name('admin.contact-inquiries.reply');
         Route::delete('/{contactInquiry}', [AdminContactInquiryController::class, 'destroy'])->name('admin.contact-inquiries.destroy');
     });
 

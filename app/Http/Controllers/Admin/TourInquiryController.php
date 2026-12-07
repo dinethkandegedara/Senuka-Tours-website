@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AdminInquiryReplyMail;
 use App\Models\Tour;
 use App\Models\TourInquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -50,9 +54,65 @@ class TourInquiryController extends Controller
 
     public function show(TourInquiry $inquiry): View
     {
-        $inquiry->load(['tour.category', 'tour.destinations', 'tour.destination']);
+        $inquiry->load(['tour.category', 'tour.destinations', 'tour.destination', 'replies.admin']);
 
         return view('admin.inquiries.show', compact('inquiry'));
+    }
+
+    public function reply(Request $request, TourInquiry $inquiry): RedirectResponse
+    {
+        $validated = $request->validate([
+            'subject' => ['required', 'string', 'max:200'],
+            'body' => ['required', 'string', 'min:3', 'max:5000'],
+        ]);
+
+        $inquiry->loadMissing('tour');
+        $subject = trim($validated['subject']);
+        $body = trim($validated['body']);
+        $referenceLabel = $inquiry->tour
+            ? "Tour Inquiry #{$inquiry->id} — {$inquiry->tour->title}"
+            : "Tour Inquiry #{$inquiry->id}";
+
+        $deliveryStatus = 'sent';
+        $deliveryError = null;
+
+        try {
+            Mail::to($inquiry->email)->send(new AdminInquiryReplyMail(
+                customerName: $inquiry->name,
+                replySubject: $subject,
+                replyBody: $body,
+                referenceLabel: $referenceLabel,
+            ));
+        } catch (\Throwable $e) {
+            $deliveryStatus = 'failed';
+            $deliveryError = $e->getMessage();
+            Log::warning('Admin tour inquiry reply email failed: ' . $e->getMessage(), [
+                'inquiry_id' => $inquiry->id,
+                'recipient' => $inquiry->email,
+            ]);
+        }
+
+        $inquiry->replies()->create([
+            'admin_user_id' => Auth::id(),
+            'recipient_email' => $inquiry->email,
+            'subject' => $subject,
+            'body' => $body,
+            'delivery_status' => $deliveryStatus,
+            'delivery_error' => $deliveryError,
+            'sent_at' => $deliveryStatus === 'sent' ? now() : null,
+        ]);
+
+        if ($deliveryStatus === 'sent' && $inquiry->status === 'new') {
+            $inquiry->update(['status' => 'contacted']);
+        }
+
+        if ($deliveryStatus === 'failed') {
+            return redirect()->route('admin.inquiries.show', $inquiry)
+                ->with('warning', "Reply was logged, but email delivery to {$inquiry->email} failed. Please verify your SMTP settings or reply via WhatsApp.");
+        }
+
+        return redirect()->route('admin.inquiries.show', $inquiry)
+            ->with('success', "Reply email sent to {$inquiry->email} and logged in reply history.");
     }
 
     public function update(Request $request, TourInquiry $inquiry): RedirectResponse

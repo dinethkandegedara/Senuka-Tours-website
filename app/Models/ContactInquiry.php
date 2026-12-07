@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
 class ContactInquiry extends Model
@@ -71,5 +72,10 @@ class ContactInquiry extends Model
         $text = rawurlencode("Hello {$this->name}, thank you for contacting Senuka Tours (Ref: {$this->reference_number}) regarding {$this->subject}.");
 
         return "https://wa.me/{$digits}?text={$text}";
+    }
+
+    public function replies(): MorphMany
+    {
+        return $this->morphMany(InquiryReply::class, 'repliable')->latest();
     }
 }

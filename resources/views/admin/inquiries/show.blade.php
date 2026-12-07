@@ -101,6 +101,15 @@
                 @endif
             </div>
         </div>
+
+        @include('admin.partials.reply-box', [
+            'replyRoute' => route('admin.inquiries.reply', $inquiry),
+            'recipientEmail' => $inquiry->email,
+            'customerName' => $inquiry->name,
+            'defaultSubject' => 'Re: Your Tour Inquiry — ' . ($inquiry->tour?->title ?? 'Senuka Tours'),
+            'whatsappUrl' => $inquiry->whatsapp_url,
+            'replies' => $inquiry->replies,
+        ])
     </div>
 
     {{-- Right Column: Status & Internal Notes --}}

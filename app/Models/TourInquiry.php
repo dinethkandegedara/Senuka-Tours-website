@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class TourInquiry extends Model
 {
@@ -66,5 +67,10 @@ class TourInquiry extends Model
         $text = rawurlencode("Hello {$this->name}, thank you for your inquiry regarding \"{$tourTitle}\" with Senuka Tours!");
 
         return "https://wa.me/{$digits}?text={$text}";
+    }
+
+    public function replies(): MorphMany
+    {
+        return $this->morphMany(InquiryReply::class, 'repliable')->latest();
     }
 }

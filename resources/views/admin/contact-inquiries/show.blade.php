@@ -59,6 +59,15 @@
                 </div>
             </div>
         </div>
+
+        @include('admin.partials.reply-box', [
+            'replyRoute' => route('admin.contact-inquiries.reply', $inquiry),
+            'recipientEmail' => $inquiry->email,
+            'customerName' => $inquiry->name,
+            'defaultSubject' => "Re: {$inquiry->subject} ({$inquiry->reference_number}) — Senuka Tours",
+            'whatsappUrl' => $inquiry->whatsapp_url,
+            'replies' => $inquiry->replies,
+        ])
     </div>
 
     <div class="col-lg-4">
