@@ -135,13 +135,10 @@
          box-shadow: 0 8px 20px rgba(20, 66, 48, 0.22);
       }
 
-      /* C. Editorial Asymmetric Masonry Grid (12-column intentional rhythm) */
+      /* C. True Zero-Gap Editorial Asymmetric Masonry */
       .st-editorial-grid {
-         display: grid;
-         grid-template-columns: repeat(12, minmax(0, 1fr));
-         grid-auto-rows: 108px;
-         grid-auto-flow: dense;
-         gap: 18px;
+         column-count: 3;
+         column-gap: 20px;
          transition: opacity 0.25s ease;
       }
       .st-editorial-grid.is-loading {
@@ -149,6 +146,12 @@
       }
       .st-masonry-item {
          position: relative;
+         display: block;
+         width: 100%;
+         margin: 0 0 20px;
+         break-inside: avoid;
+         -webkit-column-break-inside: avoid;
+         page-break-inside: avoid;
          border-radius: 16px;
          overflow: hidden;
          background: #e9efec;
@@ -156,31 +159,48 @@
          padding: 0;
          border: 0;
          text-align: left;
-         display: block;
-         width: 100%;
-         height: 100%;
          box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+         transition: transform 0.28s ease, box-shadow 0.28s ease;
+      }
+      .st-masonry-item:hover {
+         transform: translateY(-3px);
+         box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
       }
       .st-masonry-item img {
          width: 100%;
-         height: 100%;
+         height: auto;
+         max-height: 540px;
          object-fit: cover;
+         object-position: center 22%;
          display: block;
          transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
+      /* Subtle editorial aspect-ratio variation so every photo feels natural without cropping faces */
+      .st-masonry-item.st-ratio-tall img {
+         aspect-ratio: 3 / 4;
+      }
+      .st-masonry-item.st-ratio-wide img {
+         aspect-ratio: 4 / 3;
+      }
+      .st-masonry-item.st-ratio-square img {
+         aspect-ratio: 1 / 1;
+      }
+      .st-masonry-item.st-ratio-natural img {
+         aspect-ratio: auto;
+      }
       .st-masonry-item:hover img,
       .st-masonry-item:focus-visible img {
-         transform: scale(1.06);
+         transform: scale(1.05);
       }
       .st-masonry-overlay {
          position: absolute;
          inset: 0;
-         background: linear-gradient(180deg, rgba(0, 0, 0, 0.0) 35%, rgba(0, 0, 0, 0.78) 100%);
+         background: linear-gradient(180deg, rgba(0, 0, 0, 0.0) 40%, rgba(0, 0, 0, 0.80) 100%);
          opacity: 0;
          display: flex;
          flex-direction: column;
          justify-content: flex-end;
-         padding: 22px 22px 20px;
+         padding: 20px 20px 18px;
          color: #ffffff;
          transition: opacity 0.28s ease;
       }
@@ -193,7 +213,7 @@
          align-self: flex-start;
          padding: 4px 11px;
          border-radius: 999px;
-         background: rgba(210, 145, 42, 0.92);
+         background: rgba(210, 145, 42, 0.95);
          color: #ffffff;
          font-size: 11px;
          font-weight: 700;
@@ -202,7 +222,7 @@
          margin-bottom: 8px;
       }
       .st-masonry-title {
-         font-size: 17px;
+         font-size: 16.5px;
          font-weight: 700;
          line-height: 1.3;
          margin: 0 0 4px;
@@ -211,7 +231,7 @@
       .st-masonry-caption {
          font-size: 13.5px;
          line-height: 1.5;
-         color: rgba(255, 255, 255, 0.88);
+         color: rgba(255, 255, 255, 0.9);
          margin: 0;
          display: -webkit-box;
          -webkit-line-clamp: 2;
@@ -219,50 +239,29 @@
          overflow: hidden;
       }
 
-      /* Deliberate Asymmetric Editorial Pattern (12-tile cycle — never a uniform grid) */
-      .st-tile-0  { grid-column: span 7; grid-row: span 4; }
-      .st-tile-1  { grid-column: span 5; grid-row: span 5; }
-      .st-tile-2  { grid-column: span 3; grid-row: span 3; }
-      .st-tile-3  { grid-column: span 4; grid-row: span 3; }
-      .st-tile-4  { grid-column: span 5; grid-row: span 3; }
-      .st-tile-5  { grid-column: span 7; grid-row: span 4; }
-      .st-tile-6  { grid-column: span 5; grid-row: span 4; }
-      .st-tile-7  { grid-column: span 4; grid-row: span 4; }
-      .st-tile-8  { grid-column: span 8; grid-row: span 3; }
-      .st-tile-9  { grid-column: span 4; grid-row: span 3; }
-      .st-tile-10 { grid-column: span 6; grid-row: span 4; }
-      .st-tile-11 { grid-column: span 6; grid-row: span 3; }
-      .st-tile-featured { grid-column: span 7; grid-row: span 4; }
-
-      /* Tablet responsive editorial adaptation */
+      /* Tablet responsive masonry (2 columns) */
       @media (max-width: 991.98px) {
          .st-editorial-grid {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            grid-auto-rows: 96px;
-            gap: 14px;
+            column-count: 2;
+            column-gap: 16px;
          }
-         .st-tile-0, .st-tile-5, .st-tile-8, .st-tile-featured { grid-column: span 6; grid-row: span 3; }
-         .st-tile-1, .st-tile-6, .st-tile-7 { grid-column: span 3; grid-row: span 4; }
-         .st-tile-2, .st-tile-3, .st-tile-4, .st-tile-9, .st-tile-10, .st-tile-11 { grid-column: span 3; grid-row: span 3; }
+         .st-masonry-item {
+            margin-bottom: 16px;
+         }
       }
 
-      /* Mobile responsive adaptation (retains visual rhythm without forcing desktop spans) */
+      /* Mobile responsive masonry (1 clean column with natural proportions) */
       @media (max-width: 575.98px) {
          .st-editorial-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            grid-auto-rows: 105px;
-            gap: 12px;
+            column-count: 1;
+            column-gap: 0;
          }
-         .st-tile-0, .st-tile-5, .st-tile-8, .st-tile-featured { grid-column: span 2; grid-row: span 2; }
-         .st-tile-1, .st-tile-6 { grid-column: span 1; grid-row: span 3; }
-         .st-tile-2, .st-tile-3, .st-tile-4, .st-tile-7, .st-tile-9, .st-tile-10, .st-tile-11 { grid-column: span 1; grid-row: span 2; }
-         .st-masonry-overlay {
-            opacity: 1;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.0) 55%, rgba(0, 0, 0, 0.65) 100%);
-            padding: 14px;
+         .st-masonry-item {
+            margin-bottom: 16px;
          }
-         .st-masonry-title { font-size: 14px; }
-         .st-masonry-caption { display: none; }
+         .st-masonry-item img {
+            max-height: 460px;
+         }
       }
 
       /* Load More Button */
@@ -621,11 +620,15 @@
                   <div class="st-editorial-grid" id="galleryGrid">
                      @foreach($images as $idx => $img)
                         @php
-                           $tileClass = ($img->is_featured && $idx % 5 === 0) ? 'st-tile-featured' : 'st-tile-' . ($idx % 12);
+                           $ratioClass = match ($img->orientation) {
+                              'portrait' => 'st-ratio-tall',
+                              'square' => 'st-ratio-square',
+                              default => ($idx % 4 === 1 ? 'st-ratio-square' : 'st-ratio-natural'),
+                           };
                         @endphp
                         <button
                            type="button"
-                           class="st-masonry-item {{ $tileClass }}"
+                           class="st-masonry-item {{ $ratioClass }}"
                            data-index="{{ $idx }}"
                            aria-label="{{ $img->title ?: $img->alt_text }}">
                            <img
@@ -763,8 +766,10 @@
          function createTileElement(item, index) {
             var btn = document.createElement('button');
             btn.type = 'button';
-            var tileClass = (item.is_featured && index % 5 === 0) ? 'st-tile-featured' : ('st-tile-' + (index % 12));
-            btn.className = 'st-masonry-item ' + tileClass;
+            var ratioClass = item.orientation === 'portrait'
+               ? 'st-ratio-tall'
+               : (item.orientation === 'square' ? 'st-ratio-square' : (index % 4 === 1 ? 'st-ratio-square' : 'st-ratio-natural'));
+            btn.className = 'st-masonry-item ' + ratioClass;
             btn.setAttribute('data-index', String(index));
             btn.setAttribute('aria-label', item.title || item.alt_text || 'Gallery photo');
 
