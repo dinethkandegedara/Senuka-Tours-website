@@ -196,7 +196,10 @@
                         </form>
                      </div>
                      <div class="tp-header-contact ml-10 d-none d-sm-block">
-                        <a href="tel:(406)555-0120">(406) 555-0120</a>
+                        <a href="{{ route('contact.index') }}" class="st-header-cta">
+                           <span>Plan a Trip</span>
+                           <i class="fas fa-arrow-right"></i>
+                        </a>
                      </div>
                      <div class="tp-header-toogle-wrapper d-xl-none ml-10">
                         <button class="tp-header-toogle">

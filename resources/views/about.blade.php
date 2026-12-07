@@ -31,7 +31,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/font-awesome-pro.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=5">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=6">
 
    <style>
       :root {
@@ -716,6 +716,7 @@
       <div class="tp-offcanvas-info mb-40">
          <h3 class="tp-offcanvas-title">Contact Senuka Tours</h3>
          <span><a href="tel:+94718075933">071 807 5933</a></span>
+         <span><a href="mailto:info@senukatours.lk">info@senukatours.lk</a></span>
          <span><a href="https://wa.me/94718075933" target="_blank" rel="noopener noreferrer">WhatsApp: 071 807 5933</a></span>
          <span>Siwmadura Pahala Gokarella, Gokarella, Sri Lanka 60522</span>
       </div>
@@ -787,7 +788,10 @@
                         </form>
                      </div>
                      <div class="tp-header-contact ml-10 d-none d-sm-block">
-                        <a href="tel:+94718075933">071 807 5933</a>
+                        <a href="{{ route('contact.index') }}" class="st-header-cta">
+                           <span>Plan a Trip</span>
+                           <i class="fas fa-arrow-right"></i>
+                        </a>
                      </div>
                      <div class="tp-header-toogle-wrapper d-xl-none ml-10">
                         <button class="tp-header-toogle" aria-label="Open menu">
@@ -1323,6 +1327,9 @@
                            </p>
                            <span class="support d-block mb-5">Phone &amp; WhatsApp :</span>
                            <a href="tel:+94718075933" class="phone d-block mb-10">071 807 5933</a>
+                           <a href="mailto:info@senukatours.lk" class="d-block mb-10 small fw-semibold" style="color: #144230; text-decoration: none;">
+                              <i class="fas fa-envelope me-1"></i> info@senukatours.lk
+                           </a>
                            <a href="https://wa.me/94718075933" target="_blank" rel="noopener noreferrer" class="small fw-semibold" style="color: #144230; text-decoration: none;">
                               <i class="fab fa-whatsapp me-1" style="color: #25D366;"></i> Message on WhatsApp
                            </a>

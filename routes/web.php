@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController as AdminBlogPostController;
 use App\Http\Controllers\Admin\BlogTagController as AdminBlogTagController;
+use App\Http\Controllers\Admin\ContactInquiryController as AdminContactInquiryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
 use App\Http\Controllers\Admin\ModulePlaceholderController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Admin\TourCategoryController as AdminTourCategoryContro
 use App\Http\Controllers\Admin\TourController as AdminTourController;
 use App\Http\Controllers\Admin\TourInquiryController as AdminTourInquiryController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\TourController;
@@ -35,6 +37,15 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/index.html', fn () => redirect()->route('home', [], 301));
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/about.html', [HomeController::class, 'about'])->name('about.html');
+Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
+Route::get('/faq.html', [HomeController::class, 'faq'])->name('faq.html');
+Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('privacy-policy');
+Route::get('/privacy-policy.html', [HomeController::class, 'privacyPolicy'])->name('privacy-policy.html');
+Route::get('/contact', [ContactController::class, 'show'])->name('contact.index');
+Route::get('/contact.html', [ContactController::class, 'show'])->name('contact.html');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 
 // Lightweight public config endpoint for static HTML pages (contact, faq, privacy-policy)
 Route::get('/whatsapp-widget-config', function () {
@@ -206,6 +217,14 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
         Route::get('/{inquiry}', [AdminTourInquiryController::class, 'show'])->name('admin.inquiries.show');
         Route::put('/{inquiry}', [AdminTourInquiryController::class, 'update'])->name('admin.inquiries.update');
         Route::delete('/{inquiry}', [AdminTourInquiryController::class, 'destroy'])->name('admin.inquiries.destroy');
+    });
+
+    // Contact Enquiries Management (Protected strictly by manage_contact_inquiries permission; Super Admin bypasses automatically)
+    Route::prefix('contact-inquiries')->middleware(['module.permission:manage_contact_inquiries'])->group(function () {
+        Route::get('/', [AdminContactInquiryController::class, 'index'])->name('admin.contact-inquiries.index');
+        Route::get('/{contactInquiry}', [AdminContactInquiryController::class, 'show'])->name('admin.contact-inquiries.show');
+        Route::put('/{contactInquiry}', [AdminContactInquiryController::class, 'update'])->name('admin.contact-inquiries.update');
+        Route::delete('/{contactInquiry}', [AdminContactInquiryController::class, 'destroy'])->name('admin.contact-inquiries.destroy');
     });
 
     // Testimonial Management System (Protected by manage_testimonials permission; Super Admin bypasses automatically)

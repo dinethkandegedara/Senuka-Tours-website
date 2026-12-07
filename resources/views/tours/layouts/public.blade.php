@@ -39,7 +39,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=4">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=6">
    <style>
       /* Senuka Tours — Polished Tour Card Shadow, Title & View Tour Button */
       .tp-tour-item.senuka-tour-card {
@@ -317,7 +317,10 @@
                         </form>
                      </div>
                      <div class="tp-header-contact ml-10 d-none d-sm-block">
-                        <a href="tel:(406)555-0120">(406) 555-0120</a>
+                        <a href="{{ route('contact.index') }}" class="st-header-cta">
+                           <span>Plan a Trip</span>
+                           <i class="fas fa-arrow-right"></i>
+                        </a>
                      </div>
                      <div class="tp-header-toogle-wrapper d-xl-none ml-10">
                         <button class="tp-header-toogle">

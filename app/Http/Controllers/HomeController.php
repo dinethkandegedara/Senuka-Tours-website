@@ -100,4 +100,14 @@ class HomeController extends Controller
 
         return view('about', compact('destinationSlugs'));
     }
+
+    public function faq(): View
+    {
+        return view('faq');
+    }
+
+    public function privacyPolicy(): View
+    {
+        return view('privacy-policy');
+    }
 }

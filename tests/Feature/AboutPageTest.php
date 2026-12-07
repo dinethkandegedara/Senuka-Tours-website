@@ -49,12 +49,12 @@ class AboutPageTest extends TestCase
                 ->assertDontSee('235+')
                 ->assertDontSee('Award Winning')
                 ->assertDontSee('William Scott')
+                ->assertSee('mailto:info@senukatours.lk', false)
+                ->assertSee('Plan a Trip')
                 ->assertDontSee('Themepure')
                 ->assertDontSee('Established 2025')
                 ->assertDontSee('Founded in 2025')
-                ->assertDontSee('2025')
-                ->assertDontSee('mailto:', false)
-                ->assertDontSee('info@senukatours.lk');
+                ->assertDontSee('2025');
         }
     }
 }

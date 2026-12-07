@@ -423,6 +423,20 @@
                 </a>
             @endif
 
+            @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_contact_inquiries'))
+                @php
+                    $newContactInquiriesCount = \Illuminate\Support\Facades\Schema::hasTable('contact_inquiries')
+                        ? \App\Models\ContactInquiry::where('status', 'new')->count()
+                        : 0;
+                @endphp
+                <a href="{{ route('admin.contact-inquiries.index') }}" class="nav-link-admin justify-content-between {{ request()->routeIs('admin.contact-inquiries.*') ? 'active' : '' }}">
+                    <span><i class="fas fa-inbox me-2"></i> Contact Enquiries</span>
+                    @if($newContactInquiriesCount > 0)
+                        <span class="badge rounded-pill bg-warning text-dark" style="font-size: 0.7rem;">{{ $newContactInquiriesCount }}</span>
+                    @endif
+                </a>
+            @endif
+
             @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_blog'))
                 <a href="{{ route('admin.blog.index') }}" class="nav-link-admin {{ request()->routeIs('admin.blog.*') ? 'active' : '' }}">
                     <i class="fas fa-newspaper"></i> Blog Management
