@@ -64,10 +64,12 @@ class TourController extends Controller
             ->orderBy('name')
             ->get();
 
+        $seo = \App\Services\SeoManager::pageMeta('activities');
+
         return view('tours.activities', [
             'activities' => $activities,
-            'seoTitle' => 'Sri Lanka Tour Activities & Experiences | Senuka Tours',
-            'metaDescription' => 'Browse Sri Lanka wildlife safaris, scenic train rides, mountain treks, cultural heritage visits, beach snorkeling, tea tours, and culinary experiences.',
+            'seoTitle' => $seo['title'],
+            'metaDescription' => $seo['description'],
             'canonicalUrl' => route('activities.index'),
         ]);
     }
@@ -82,10 +84,12 @@ class TourController extends Controller
             ->orderBy('name')
             ->get();
 
+        $seo = \App\Services\SeoManager::pageMeta('destinations');
+
         return view('tours.destinations', [
             'destinations' => $destinations,
-            'seoTitle' => 'Sri Lanka Destinations | Explore Tour Locations | Senuka Tours',
-            'metaDescription' => 'Browse iconic Sri Lanka travel destinations—Kandy, Sigiriya, Ella, Yala, Mirissa, Trincomalee, Nuwara Eliya, and more—and filter tours by location.',
+            'seoTitle' => $seo['title'],
+            'metaDescription' => $seo['description'],
             'canonicalUrl' => route('destinations.index'),
         ]);
     }
@@ -290,10 +294,11 @@ class TourController extends Controller
             $metaDescription = $activeActivity->description ?: "Explore Sri Lanka tour packages featuring {$activeActivity->name} with Senuka Tours.";
             $canonicalUrl = route('tours.activity', $activeActivity->slug);
         } else {
+            $seo = \App\Services\SeoManager::pageMeta('tours');
             $seoTitle = $search !== ''
                 ? "Tour Search: \"{$search}\" | Senuka Tours"
-                : 'Sri Lanka Tour Packages & Curated Itineraries | Senuka Tours';
-            $metaDescription = 'Browse curated Sri Lanka cultural tours, wildlife safaris, hill-country treks, beach holidays, and multi-day itineraries by Senuka Tours.';
+                : $seo['title'];
+            $metaDescription = $seo['description'];
             $canonicalUrl = route('tours.index');
         }
 

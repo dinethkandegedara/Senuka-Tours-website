@@ -44,4 +44,42 @@ class SiteSettingController extends Controller
         return redirect()->route('admin.settings.whatsapp')
             ->with('success', 'Floating WhatsApp button settings saved successfully.');
     }
+
+    public function editSeo(): View
+    {
+        $pages = [];
+        foreach (config('seo.pages', []) as $key => $defaults) {
+            $pages[$key] = [
+                'label' => $defaults['label'] ?? ucfirst(str_replace('_', ' ', $key)),
+                'title' => SiteSetting::getValue("seo_{$key}_title", $defaults['title'] ?? ''),
+                'description' => SiteSetting::getValue("seo_{$key}_description", $defaults['description'] ?? ''),
+                'default_title' => $defaults['title'] ?? '',
+                'default_description' => $defaults['description'] ?? '',
+            ];
+        }
+
+        return view('admin.settings.seo', compact('pages'));
+    }
+
+    public function updateSeo(Request $request): RedirectResponse
+    {
+        $pageKeys = array_keys(config('seo.pages', []));
+        $rules = [];
+        foreach ($pageKeys as $key) {
+            $rules["seo.{$key}.title"] = ['nullable', 'string', 'max:120'];
+            $rules["seo.{$key}.description"] = ['nullable', 'string', 'max:250'];
+        }
+
+        $validated = $request->validate($rules);
+
+        foreach ($pageKeys as $key) {
+            $title = trim((string) ($validated['seo'][$key]['title'] ?? ''));
+            $desc = trim((string) ($validated['seo'][$key]['description'] ?? ''));
+            SiteSetting::setValue("seo_{$key}_title", $title !== '' ? $title : null);
+            SiteSetting::setValue("seo_{$key}_description", $desc !== '' ? $desc : null);
+        }
+
+        return redirect()->route('admin.settings.seo')
+            ->with('success', 'Static page SEO titles and meta descriptions saved successfully.');
+    }
 }

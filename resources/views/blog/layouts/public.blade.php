@@ -4,25 +4,36 @@
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>{{ $seoTitle ?? 'Travel Blog | Senuka Tours' }}</title>
-   <meta name="description" content="{{ $metaDescription ?? 'Explore Sri Lanka travel guides, cultural insights, adventure trails, beaches, cuisine, and travel tips from Senuka Tours.' }}">
-   @if(!empty($metaKeywords))
-   <meta name="keywords" content="{{ $metaKeywords }}">
-   @endif
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   @if(!empty($isPreview))
-   <meta name="robots" content="noindex, nofollow">
-   @else
-   <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
-   @endif
-
-   <!-- Open Graph / Social Meta -->
-   <meta property="og:site_name" content="Senuka Tours">
-   <meta property="og:type" content="{{ $ogType ?? 'website' }}">
-   <meta property="og:title" content="{{ $ogTitle ?? ($seoTitle ?? 'Travel Blog | Senuka Tours') }}">
-   <meta property="og:description" content="{{ $ogDescription ?? ($metaDescription ?? '') }}">
-   <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
-   <meta property="og:image" content="{{ $ogImage ?? asset('assets/img/blog/three/thumb.jpg') }}">
+   @php
+      $blogSchemas = [];
+      if (isset($post) && $post instanceof \App\Models\BlogPost) {
+         $blogSchemas[] = \App\Services\SeoManager::blogPostingSchema($post);
+         $blogSchemas[] = \App\Services\SeoManager::breadcrumbSchema([
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Blog', 'url' => '/blog'],
+            ['name' => $post->title, 'url' => '/blog/' . $post->slug],
+         ]);
+      } else {
+         $blogSchemas[] = \App\Services\SeoManager::breadcrumbSchema([
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Blog', 'url' => '/blog'],
+         ]);
+      }
+      $blogSeoOverrides = array_filter([
+         'title' => $seoTitle ?? null,
+         'description' => $metaDescription ?? null,
+         'keywords' => $metaKeywords ?? null,
+         'canonical' => $canonicalUrl ?? null,
+         'og_type' => $ogType ?? (isset($post) ? 'article' : 'website'),
+         'og_title' => $ogTitle ?? null,
+         'og_description' => $ogDescription ?? null,
+         'og_image' => $ogImage ?? null,
+         'noindex' => !empty($isPreview),
+         'schemas' => $blogSchemas,
+      ], fn ($v) => $v !== null);
+   @endphp
+   @include('partials.seo-head', ['seoMeta' => \App\Services\SeoManager::pageMeta('blog', $blogSeoOverrides)])
    @yield('head_meta')
 
       <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -40,7 +51,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=4">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=6">
    @stack('styles')
 </head>
 

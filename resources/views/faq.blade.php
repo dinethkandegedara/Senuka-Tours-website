@@ -4,10 +4,24 @@
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>Frequently Asked Questions | Senuka Tours — Sri Lanka Travel</title>
-   <meta name="description" content="Find clear answers to common questions about arranging private tours, airport transfers, custom itineraries, and multi-day journeys across Sri Lanka with Senuka Tours.">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="canonical" href="{{ route('faq') }}">
+   @include('partials.seo-head', [
+      'seoMeta' => \App\Services\SeoManager::pageMeta('faq', [
+         'schemas' => [
+            \App\Services\SeoManager::breadcrumbSchema([
+               ['name' => 'Home', 'url' => '/'],
+               ['name' => 'FAQ', 'url' => '/faq'],
+            ]),
+            \App\Services\SeoManager::faqPageSchema([
+               ['question' => 'How can I arrange a private tour in Sri Lanka?', 'answer' => 'You can submit your preferred travel dates, destinations, and number of travellers through our Contact page, message us on WhatsApp at +94 71 807 5933, or email us at info@senukatours.lk.'],
+               ['question' => 'Can I customize my travel itinerary?', 'answer' => 'Yes. Every journey can be tailored around the destinations, sights, and travel pace you prefer across Sri Lanka.'],
+               ['question' => 'Can I arrange a multi-day tour?', 'answer' => 'Yes. We arrange multi-day island-wide tours connecting multiple destinations across Sri Lanka with private transportation arranged throughout your journey.'],
+               ['question' => 'Do you provide airport transfers?', 'answer' => 'Yes. We provide convenient private airport transfers between the airport and your hotel or chosen destination anywhere in Sri Lanka.'],
+               ['question' => 'How can I contact Senuka Tours?', 'answer' => 'You can reach us by submitting our Contact Form, calling 0718075933, messaging us on WhatsApp at +94 71 807 5933, or emailing info@senukatours.lk.'],
+            ]),
+         ],
+      ]),
+   ])
 
    <!-- Favicons -->
    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">

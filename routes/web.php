@@ -19,6 +19,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\TourInquiryController;
 use App\Models\BlogPost;
@@ -41,6 +42,10 @@ Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/faq.html', [HomeController::class, 'faq'])->name('faq.html');
 Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/privacy-policy.html', [HomeController::class, 'privacyPolicy'])->name('privacy-policy.html');
+
+// Technical SEO Endpoints (Dynamic XML Sitemap & robots.txt)
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.index');
 Route::get('/contact.html', [ContactController::class, 'show'])->name('contact.html');
 Route::post('/contact', [ContactController::class, 'store'])
@@ -130,9 +135,11 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
         ]);
         Route::patch('users/{user}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('admin.users.toggle-status');
 
-        // Site Settings: Floating WhatsApp Button
+        // Site Settings: Floating WhatsApp Button & Static Page SEO
         Route::get('settings/whatsapp', [SiteSettingController::class, 'editWhatsApp'])->name('admin.settings.whatsapp');
         Route::put('settings/whatsapp', [SiteSettingController::class, 'updateWhatsApp'])->name('admin.settings.whatsapp.update');
+        Route::get('settings/seo', [SiteSettingController::class, 'editSeo'])->name('admin.settings.seo');
+        Route::put('settings/seo', [SiteSettingController::class, 'updateSeo'])->name('admin.settings.seo.update');
     });
 
     // Blog Management System (Protected by manage_blog permission; Super Admin bypasses automatically)

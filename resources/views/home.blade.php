@@ -1,12 +1,19 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
+<html class="no-js" lang="en">
 
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>Senuka Tours</title>
-   <meta name="description" content="">
    <meta name="viewport" content="width=device-width, initial-scale=1">
+   @include('partials.seo-head', [
+      'seoMeta' => \App\Services\SeoManager::pageMeta('home', [
+         'schemas' => [
+            \App\Services\SeoManager::organizationSchema(),
+            \App\Services\SeoManager::travelAgencySchema(),
+            \App\Services\SeoManager::webSiteSchema(),
+         ],
+      ]),
+   ])
 
    <!-- Place favicon.ico in the root directory -->
       <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -24,7 +31,7 @@
    <link rel="stylesheet" href="assets/css/range-slider.css">
    <link rel="stylesheet" href="assets/css/animate.css">
    <link rel="stylesheet" href="assets/css/spacing.css">
-   <link rel="stylesheet" href="assets/css/main.css?v=5">
+   <link rel="stylesheet" href="assets/css/main.css?v=6">
    <style>
       /* Senuka Tours — Home Tour Cards & Button Consistency */
       .tp-tour-item.senuka-tour-card {

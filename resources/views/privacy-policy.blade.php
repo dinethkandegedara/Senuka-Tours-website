@@ -4,10 +4,17 @@
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>Privacy Policy | Senuka Tours — Sri Lanka</title>
-   <meta name="description" content="Read how Senuka Tours collects, uses, and protects your personal information when you enquire about Sri Lanka tours, airport transfers, or private transportation.">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="canonical" href="{{ route('privacy-policy') }}">
+   @include('partials.seo-head', [
+      'seoMeta' => \App\Services\SeoManager::pageMeta('privacy_policy', [
+         'schemas' => [
+            \App\Services\SeoManager::breadcrumbSchema([
+               ['name' => 'Home', 'url' => '/'],
+               ['name' => 'Privacy Policy', 'url' => '/privacy-policy'],
+            ]),
+         ],
+      ]),
+   ])
 
    <!-- Favicons -->
    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">

@@ -4,25 +4,51 @@
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>{{ $seoTitle ?? 'Sri Lanka Tours | Senuka Tours' }}</title>
-   <meta name="description" content="{{ $metaDescription ?? 'Explore curated Sri Lanka tour packages, cultural heritage circuits, wildlife safaris, hill-country treks, and coastal holidays with Senuka Tours.' }}">
-   @if(!empty($metaKeywords))
-   <meta name="keywords" content="{{ $metaKeywords }}">
-   @endif
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   @if(!empty($isPreview))
-   <meta name="robots" content="noindex, nofollow">
-   @else
-   <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
-   @endif
-
-   <!-- Open Graph -->
-   <meta property="og:site_name" content="Senuka Tours">
-   <meta property="og:type" content="{{ $ogType ?? 'website' }}">
-   <meta property="og:title" content="{{ $ogTitle ?? ($seoTitle ?? 'Sri Lanka Tours | Senuka Tours') }}">
-   <meta property="og:description" content="{{ $ogDescription ?? ($metaDescription ?? '') }}">
-   <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
-   <meta property="og:image" content="{{ $ogImage ?? asset('assets/img/tour/01.jpg') }}">
+   @php
+      $tourSeoKey = match ($activeNav ?? 'tours') {
+         'destinations' => 'destinations',
+         'activities' => 'activities',
+         default => 'tours',
+      };
+      $tourSchemas = [];
+      $tourGaEvent = null;
+      if (isset($tour) && $tour instanceof \App\Models\Tour) {
+         $tourSchemas[] = \App\Services\SeoManager::touristTripSchema($tour);
+         $tourSchemas[] = \App\Services\SeoManager::breadcrumbSchema([
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => 'Tours', 'url' => '/tours'],
+            ['name' => $tour->title, 'url' => '/tours/' . $tour->slug],
+         ]);
+         $tourGaEvent = [
+            'name' => 'view_item',
+            'params' => [
+               'item_id' => $tour->slug,
+               'item_name' => $tour->title,
+               'item_category' => $tour->category?->name ?? 'Sri Lanka Tour',
+            ],
+         ];
+      } else {
+         $tourSchemas[] = \App\Services\SeoManager::breadcrumbSchema([
+            ['name' => 'Home', 'url' => '/'],
+            ['name' => ucfirst($tourSeoKey), 'url' => '/' . $tourSeoKey],
+         ]);
+      }
+      $tourSeoOverrides = array_filter([
+         'title' => $seoTitle ?? null,
+         'description' => $metaDescription ?? null,
+         'keywords' => $metaKeywords ?? null,
+         'canonical' => $canonicalUrl ?? null,
+         'og_type' => $ogType ?? 'website',
+         'og_title' => $ogTitle ?? null,
+         'og_description' => $ogDescription ?? null,
+         'og_image' => $ogImage ?? null,
+         'noindex' => !empty($isPreview),
+         'schemas' => $tourSchemas,
+         'ga_event' => $tourGaEvent,
+      ], fn ($v) => $v !== null);
+   @endphp
+   @include('partials.seo-head', ['seoMeta' => \App\Services\SeoManager::pageMeta($tourSeoKey, $tourSeoOverrides)])
 
       <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">

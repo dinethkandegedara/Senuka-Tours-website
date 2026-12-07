@@ -39,11 +39,12 @@ class BlogController extends Controller
 
         $posts = $postsQuery->paginate(self::PER_PAGE)->withQueryString();
 
+        $seo = \App\Services\SeoManager::pageMeta('blog');
         $seoTitle = $search !== ''
             ? "Search Results for \"{$search}\" | Travel Blog | Senuka Tours"
-            : 'Travel Blog & Sri Lanka Destination Guides | Senuka Tours';
+            : $seo['title'];
 
-        $metaDescription = 'Explore expert Sri Lanka travel guides, cultural heritage stories, wildlife adventures, southern beach itineraries, authentic cuisine, and travel tips from Senuka Tours.';
+        $metaDescription = $seo['description'];
         $canonicalUrl = route('blog.index');
 
         return view('blog.index', [

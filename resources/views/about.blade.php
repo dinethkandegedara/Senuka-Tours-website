@@ -1,21 +1,21 @@
-<!doctype html>
+﻿<!doctype html>
 <html class="no-js" lang="en">
 
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>About Us | Senuka Tours — Personalized Sri Lanka Travel</title>
-   <meta name="description" content="Senuka Tours offers personalized Sri Lanka tours, comfortable private transportation, airport transfers, and tailored island-wide travel experiences.">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="canonical" href="{{ route('about') }}">
-
-   <!-- Open Graph -->
-   <meta property="og:site_name" content="Senuka Tours">
-   <meta property="og:type" content="website">
-   <meta property="og:title" content="About Us | Senuka Tours — Discover Sri Lanka. Experience It Your Way.">
-   <meta property="og:description" content="Travel with comfort and explore Sri Lanka with confidence through personalized journeys, private transportation, and friendly service.">
-   <meta property="og:url" content="{{ route('about') }}">
-   <meta property="og:image" content="{{ asset('assets/img/about/hero-sri-lanka.jpg') }}">
+   @include('partials.seo-head', [
+      'seoMeta' => \App\Services\SeoManager::pageMeta('about', [
+         'schemas' => [
+            \App\Services\SeoManager::organizationSchema(),
+            \App\Services\SeoManager::breadcrumbSchema([
+               ['name' => 'Home', 'url' => '/'],
+               ['name' => 'About Us', 'url' => '/about'],
+            ]),
+         ],
+      ]),
+   ])
 
    <!-- Favicons -->
    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">

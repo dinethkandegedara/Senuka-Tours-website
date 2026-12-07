@@ -4,18 +4,18 @@
 <head>
    <meta charset="utf-8">
    <meta http-equiv="x-ua-compatible" content="ie=edge">
-   <title>Contact Us | Senuka Tours — Plan Your Sri Lankan Journey</title>
-   <meta name="description" content="Get in touch with Senuka Tours in Gokarella, Sri Lanka for personalized tours, private tourist transportation, airport transfers, and tailored itineraries.">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="canonical" href="{{ route('contact.index') }}">
-
-   <!-- Open Graph -->
-   <meta property="og:site_name" content="Senuka Tours">
-   <meta property="og:type" content="website">
-   <meta property="og:title" content="Contact Us | Senuka Tours — Let's Plan Your Sri Lankan Journey">
-   <meta property="og:description" content="Have a question, planning a trip or looking for comfortable transportation across Sri Lanka? Contact Senuka Tours today.">
-   <meta property="og:url" content="{{ route('contact.index') }}">
-   <meta property="og:image" content="{{ asset('assets/img/contact/hero-contact.jpg') }}">
+   @include('partials.seo-head', [
+      'seoMeta' => \App\Services\SeoManager::pageMeta('contact', [
+         'schemas' => [
+            \App\Services\SeoManager::travelAgencySchema(),
+            \App\Services\SeoManager::breadcrumbSchema([
+               ['name' => 'Home', 'url' => '/'],
+               ['name' => 'Contact Us', 'url' => '/contact'],
+            ]),
+         ],
+      ]),
+   ])
 
    <!-- Favicons -->
    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
