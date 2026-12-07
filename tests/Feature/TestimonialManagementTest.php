@@ -75,23 +75,18 @@ class TestimonialManagementTest extends TestCase
         $this->assertNotNull($t->avatar);
         Storage::disk('public')->assertExists($t->avatar);
 
-        // Appears dynamically on BOTH Home (/) and About Us (/about & /about.html)
+        // Appears dynamically on Home (/)
         $this->get(route('home'))
             ->assertStatus(200)
             ->assertSee('Maya Fernando')
             ->assertSee('Unforgettable 7-day Sri Lanka tour with Senuka Tours!');
 
-        $this->get('/about.html')
-            ->assertStatus(200)
-            ->assertSee('Maya Fernando');
-
-        // Toggle to draft hides it from public pages
+        // Toggle to draft hides it from Home (/)
         $this->patch(route('admin.testimonials.toggle-status', $t))->assertRedirect();
         $t->refresh();
         $this->assertSame('draft', $t->status);
 
         $this->get(route('home'))->assertDontSee('Maya Fernando');
-        $this->get('/about')->assertDontSee('Maya Fernando');
 
         // Update review and avatar replacement cleans up old avatar
         $oldAvatar = $t->avatar;

@@ -93,11 +93,11 @@ class HomeController extends Controller
 
     public function about(): View
     {
-        $testimonials = Testimonial::with('tour')
-            ->published()
-            ->ordered()
-            ->get();
+        $destinationSlugs = Destination::active()
+            ->whereIn('slug', ['ella', 'yala', 'mirissa-galle', 'kandy', 'nuwara-eliya'])
+            ->pluck('slug')
+            ->all();
 
-        return view('about', compact('testimonials'));
+        return view('about', compact('destinationSlugs'));
     }
 }
