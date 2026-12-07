@@ -90,6 +90,12 @@ return [
             'description' => 'Explore Sri Lanka travel guides, destination inspiration, travel tips, culture and advice for planning your next journey.',
             'og_image' => 'assets/img/blog/three/thumb.jpg',
         ],
+        'gallery' => [
+            'label' => 'Gallery',
+            'title' => 'Sri Lanka Travel Gallery | Senuka Tours',
+            'description' => 'Explore beautiful Sri Lankan landscapes, beaches, wildlife, culture and travel experiences in the Senuka Tours photo gallery.',
+            'og_image' => 'assets/img/breadcrumb/bg-9.jpg',
+        ],
         'contact' => [
             'label' => 'Contact Us',
             'title' => 'Contact Senuka Tours | Plan Your Sri Lanka Trip',

@@ -31,7 +31,7 @@
    <link rel="stylesheet" href="assets/css/range-slider.css">
    <link rel="stylesheet" href="assets/css/animate.css">
    <link rel="stylesheet" href="assets/css/spacing.css">
-   <link rel="stylesheet" href="assets/css/main.css?v=6">
+   <link rel="stylesheet" href="assets/css/main.css?v=7">
    <style>
       /* Senuka Tours — Home Tour Cards & Button Consistency */
       .tp-tour-item.senuka-tour-card {
@@ -398,6 +398,7 @@
                <li><a href="tours">Tours</a></li>
                <li><a href="destination.html">Destinations</a></li>
                <li><a href="activities.html">Activities</a></li>
+               <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                <li><a href="about.html">About Us</a></li>
                <li><a href="blog">Blog</a></li>
                <li><a href="contact.html">Contact</a></li>

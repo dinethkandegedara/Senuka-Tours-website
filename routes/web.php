@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\BlogTagController as AdminBlogTagController;
 use App\Http\Controllers\Admin\ContactInquiryController as AdminContactInquiryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
+use App\Http\Controllers\Admin\GalleryCategoryController as AdminGalleryCategoryController;
+use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\ModulePlaceholderController;
 use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
@@ -17,6 +19,7 @@ use App\Http\Controllers\Admin\TourController as AdminTourController;
 use App\Http\Controllers\Admin\TourInquiryController as AdminTourInquiryController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SeoController;
@@ -38,6 +41,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/index.html', fn () => redirect()->route('home', [], 301));
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/about.html', [HomeController::class, 'about'])->name('about.html');
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
+Route::get('/gallery/feed', [GalleryController::class, 'feed'])->name('gallery.feed');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 Route::get('/faq.html', [HomeController::class, 'faq'])->name('faq.html');
 Route::get('/privacy-policy', [HomeController::class, 'privacyPolicy'])->name('privacy-policy');
@@ -245,5 +250,24 @@ Route::prefix('control-center')->middleware(['admin.auth'])->group(function () {
         Route::put('/{testimonial}', [AdminTestimonialController::class, 'update'])->name('admin.testimonials.update');
         Route::patch('/{testimonial}/toggle-status', [AdminTestimonialController::class, 'toggleStatus'])->name('admin.testimonials.toggle-status');
         Route::delete('/{testimonial}', [AdminTestimonialController::class, 'destroy'])->name('admin.testimonials.destroy');
+    });
+
+    // Gallery Management System (Protected by manage_gallery permission; Super Admin bypasses automatically)
+    Route::prefix('gallery')->middleware(['module.permission:manage_gallery'])->group(function () {
+        Route::get('/', [AdminGalleryController::class, 'index'])->name('admin.gallery.index');
+        Route::get('/upload', [AdminGalleryController::class, 'create'])->name('admin.gallery.create');
+        Route::post('/upload', [AdminGalleryController::class, 'store'])->name('admin.gallery.store');
+        Route::post('/bulk', [AdminGalleryController::class, 'bulkAction'])->name('admin.gallery.bulk');
+
+        Route::get('/categories', [AdminGalleryCategoryController::class, 'index'])->name('admin.gallery.categories.index');
+        Route::post('/categories', [AdminGalleryCategoryController::class, 'store'])->name('admin.gallery.categories.store');
+        Route::get('/categories/{category}/edit', [AdminGalleryCategoryController::class, 'edit'])->name('admin.gallery.categories.edit');
+        Route::put('/categories/{category}', [AdminGalleryCategoryController::class, 'update'])->name('admin.gallery.categories.update');
+        Route::delete('/categories/{category}', [AdminGalleryCategoryController::class, 'destroy'])->name('admin.gallery.categories.destroy');
+
+        Route::get('/{galleryImage}/edit', [AdminGalleryController::class, 'edit'])->name('admin.gallery.edit');
+        Route::put('/{galleryImage}', [AdminGalleryController::class, 'update'])->name('admin.gallery.update');
+        Route::patch('/{galleryImage}/toggle-publish', [AdminGalleryController::class, 'togglePublish'])->name('admin.gallery.toggle-publish');
+        Route::delete('/{galleryImage}', [AdminGalleryController::class, 'destroy'])->name('admin.gallery.destroy');
     });
 });

@@ -75,6 +75,16 @@ class DashboardController extends Controller
             ];
         }
 
+        if ($user->isSuperAdmin() || $user->hasPermission('manage_gallery')) {
+            $data['accessibleModules'][] = [
+                'title' => 'Gallery',
+                'description' => 'Upload, organize, feature, and publish Sri Lanka travel photography.',
+                'slug' => 'manage_gallery',
+                'icon' => 'fas fa-images',
+                'route' => route('admin.gallery.index'),
+            ];
+        }
+
         if ($user->isSuperAdmin()) {
             $data['totalAdmins'] = User::count();
             $data['activeAdmins'] = User::where('status', 'active')->count();

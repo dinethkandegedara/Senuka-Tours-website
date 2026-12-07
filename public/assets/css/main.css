@@ -14326,3 +14326,68 @@ hr {
 .tp-header-contact a.st-header-cta i {
     font-size: 13px;
 }
+
+
+/* Senuka Tours — Keep Desktop Header Single-Line (Never Wrap Nav Links) */
+@media (min-width: 1200px) {
+    .tp-header-area .row.align-items-center {
+        flex-wrap: nowrap !important;
+    }
+    .tp-header-area .row.align-items-center > .col-xl-7,
+    .tp-header-area .row.align-items-center > .col-xl-8 {
+        flex: 1 1 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+    }
+    .tp-header-area .row.align-items-center > .col-xl-5,
+    .tp-header-area .row.align-items-center > .col-xl-4 {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+    .tp-header-logo.mr-60,
+    .tp-header-logo.mr-40 {
+        margin-right: 24px !important;
+        flex-shrink: 0 !important;
+    }
+    .tp-main-menu nav > ul {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 20px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .tp-main-menu nav > ul > li {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+    .tp-main-menu nav > ul > li > a {
+        white-space: nowrap !important;
+    }
+    .tp-header-search {
+        width: 190px !important;
+        flex-shrink: 0 !important;
+    }
+    .tp-header-search .tp-input {
+        width: 100% !important;
+    }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .tp-main-menu nav > ul {
+        gap: 15px !important;
+    }
+    .tp-header-logo.mr-60,
+    .tp-header-logo.mr-40 {
+        margin-right: 18px !important;
+    }
+    .tp-header-logo img {
+        max-width: 165px !important;
+    }
+    .tp-header-search {
+        width: 155px !important;
+    }
+}

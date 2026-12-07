@@ -65,7 +65,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/range-slider.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=6">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=7">
    <style>
       /* Senuka Tours — Polished Tour Card Shadow, Title & View Tour Button */
       .tp-tour-item.senuka-tour-card {
@@ -272,6 +272,7 @@
                <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
                <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ route('destinations.index') }}">Destinations</a></li>
                <li class="{{ ($activeNav ?? '') === 'activities' ? 'active' : '' }}"><a href="{{ route('activities.index') }}">Activities</a></li>
+               <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                <li><a href="{{ url('about.html') }}">About Us</a></li>
                <li><a href="{{ route('blog.index') }}">Blog</a></li>
                <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -308,6 +309,7 @@
                               <li class="{{ ($activeNav ?? 'tours') === 'tours' ? 'active' : '' }}"><a href="{{ route('tours.index') }}">Tours</a></li>
                               <li class="{{ ($activeNav ?? '') === 'destinations' ? 'active' : '' }}"><a href="{{ route('destinations.index') }}">Destinations</a></li>
                <li class="{{ ($activeNav ?? '') === 'activities' ? 'active' : '' }}"><a href="{{ route('activities.index') }}">Activities</a></li>
+                              <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                               <li><a href="{{ url('about.html') }}">About Us</a></li>
                               <li><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -387,6 +389,7 @@
                            <ul>
                               <li><a href="{{ url('about.html') }}">About Us</a></li>
                               <li><a href="{{ route('tours.index') }}">Tours</a></li>
+                              <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                               <li><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>
                            </ul>

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html class="no-js" lang="en">
 
 <head>
@@ -31,7 +31,7 @@
    <link rel="stylesheet" href="{{ asset('assets/css/font-awesome-pro.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/animate.css') }}">
    <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
-   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=6">
+   <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}?v=7">
 
    <style>
       :root {
@@ -707,6 +707,7 @@
                <li><a href="{{ route('tours.index') }}">Tours</a></li>
                <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
                <li><a href="{{ route('activities.index') }}">Activities</a></li>
+               <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                <li class="active"><a href="{{ route('about') }}">About Us</a></li>
                <li><a href="{{ route('blog.index') }}">Blog</a></li>
                <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -755,6 +756,7 @@
                               <li><a href="{{ route('tours.index') }}">Tours</a></li>
                               <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
                               <li><a href="{{ route('activities.index') }}">Activities</a></li>
+                              <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                               <li class="active"><a href="{{ route('about') }}">About Us</a></li>
                               <li><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>
@@ -1299,6 +1301,7 @@
                            <ul>
                               <li><a href="{{ route('about') }}">About Us</a></li>
                               <li><a href="{{ route('tours.index') }}">Tours</a></li>
+                              <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                               <li><a href="{{ route('blog.index') }}">Blog</a></li>
                               <li><a href="{{ url('contact.html') }}">Contact</a></li>
                            </ul>

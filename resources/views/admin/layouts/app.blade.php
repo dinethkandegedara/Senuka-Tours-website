@@ -466,6 +466,25 @@
                 </a>
             @endif
 
+            @if(Auth::user()->isSuperAdmin() || Auth::user()->hasPermission('manage_gallery'))
+                <a href="{{ route('admin.gallery.index') }}" class="nav-link-admin {{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}">
+                    <i class="fas fa-images"></i> Gallery
+                </a>
+                @if(request()->routeIs('admin.gallery.*'))
+                    <div class="ps-4 mb-2">
+                        <a href="{{ route('admin.gallery.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.gallery.index') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-th-large fs-8"></i> All Photos
+                        </a>
+                        <a href="{{ route('admin.gallery.create') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.gallery.create') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-cloud-upload-alt fs-8"></i> Upload Photos
+                        </a>
+                        <a href="{{ route('admin.gallery.categories.index') }}" class="nav-link-admin py-1 fs-8 {{ request()->routeIs('admin.gallery.categories.*') ? 'text-warning fw-semibold' : '' }}">
+                            <i class="fas fa-folder-tree fs-8"></i> Categories
+                        </a>
+                    </div>
+                @endif
+            @endif
+
             @if(Auth::user()->isSuperAdmin())
                 <div class="sidebar-section-label">Administration</div>
                 <a href="{{ route('admin.users.index') }}" class="nav-link-admin {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">

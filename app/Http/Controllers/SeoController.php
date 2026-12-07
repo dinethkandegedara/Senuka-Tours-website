@@ -19,6 +19,7 @@ class SeoController extends Controller
             ['loc' => SeoManager::absoluteUrl('/tours'), 'changefreq' => 'daily', 'priority' => '0.9'],
             ['loc' => SeoManager::absoluteUrl('/destinations'), 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => SeoManager::absoluteUrl('/activities'), 'changefreq' => 'weekly', 'priority' => '0.7'],
+            ['loc' => SeoManager::absoluteUrl('/gallery'), 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => SeoManager::absoluteUrl('/blog'), 'changefreq' => 'daily', 'priority' => '0.8'],
             ['loc' => SeoManager::absoluteUrl('/faq'), 'changefreq' => 'monthly', 'priority' => '0.6'],
             ['loc' => SeoManager::absoluteUrl('/privacy-policy'), 'changefreq' => 'yearly', 'priority' => '0.3'],
