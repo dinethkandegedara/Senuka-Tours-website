@@ -31,7 +31,7 @@
    <link rel="stylesheet" href="assets/css/range-slider.css">
    <link rel="stylesheet" href="assets/css/animate.css">
    <link rel="stylesheet" href="assets/css/spacing.css">
-   <link rel="stylesheet" href="assets/css/main.css?v=8">
+   <link rel="stylesheet" href="assets/css/main.css?v=9">
    <style>
       /* Senuka Tours — Home Tour Cards & Button Consistency */
       .tp-tour-item.senuka-tour-card {
@@ -129,6 +129,52 @@
          width: 100%;
          object-fit: cover;
          border-radius: 14px;
+      }
+      /* Home Hero Mobile View Fixes */
+      @media (max-width: 991.98px) {
+         .tp-header-5,
+         #header-sticky.tp-header-5 {
+            z-index: 99 !important;
+         }
+         .tp-hero-5-bg {
+            padding-top: 28px !important;
+            padding-bottom: 28px !important;
+         }
+         .tp-hero-5-subtitle {
+            position: relative !important;
+            top: -8px !important;
+            margin-bottom: 14px !important;
+            transform: none !important;
+            line-height: 1.4 !important;
+            font-size: 12.5px !important;
+            letter-spacing: 0.08em !important;
+         }
+         .tp-hero-5-title {
+            font-size: clamp(38px, 10.5vw, 50px) !important;
+            line-height: 1.14 !important;
+            margin-top: 0 !important;
+            margin-bottom: 14px !important;
+         }
+         .tp-hero-5-dec {
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            margin-bottom: 22px !important;
+         }
+         .tp-hero-5-gallery {
+            max-height: 360px !important;
+            overflow: hidden !important;
+            margin-top: 8px !important;
+         }
+         .tp-hero-5-gallery .tp-gallery-item {
+            margin-bottom: 10px !important;
+         }
+         .tp-hero-5-gallery .tp-gallery-item img {
+            height: auto !important;
+            aspect-ratio: 4 / 3 !important;
+            width: 100% !important;
+            object-fit: cover !important;
+            border-radius: 10px !important;
+         }
       }
       /* About Us & Why Choose Us */
       .senuka-about-wrap {
@@ -1092,7 +1138,6 @@
                         <div class="tp-blog-5-content">
                            <div class="tp-blog-meta mb-5">
                               <span>{{ optional($post->published_at)->format('M d, Y') }}</span>
-                              <span>{{ $post->author?->name ?? 'Senuka Tours' }}</span>
                            </div>
                            <h2 class="tp-blog-5-title fw-600 mb-0">
                               <a href="{{ route('blog.show', $post->slug) }}" class="common-underline">{{ $post->title }}</a>
